@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>初中学习笔记:语文 数学 英语 物理 化学</title>
+<style>
+:root{--c:#4f46e5;--bg:#f5f5ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:#1e293b;line-height:1.7}
+header{background:var(--c);color:#fff;padding:14px 24px;position:sticky;top:0;z-index:5}
+header h1{margin:0 0 8px;font-size:20px}
+#tabs button{border:none;background:#ffffff33;color:#fff;padding:7px 16px;border-radius:18px;cursor:pointer;font-size:15px;margin:2px}
+#tabs button.on{background:#fff;color:var(--c);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:12px;padding:14px 20px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
+.bar{height:10px;background:#e2e8f0;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+details{background:#fff;border-radius:10px;margin-bottom:8px;padding:6px 16px;box-shadow:0 1px 3px #0001}
+summary{cursor:pointer;font-weight:700;padding:6px 0;font-size:16px}
+details ul{margin:4px 0 10px;padding-left:22px}
+li{margin:3px 0}li.w{color:#b45309;list-style:none;margin-left:-18px}
+.tag{display:inline-block;font-size:12px;background:#e0e7ff;color:#3730a3;border-radius:10px;padding:0 8px;margin-right:6px}
+.btn{border:1px solid var(--c);background:#fff;color:var(--c);padding:5px 14px;border-radius:8px;cursor:pointer;font-size:14px;margin:2px}
+.btn.fill{background:var(--c);color:#fff}
+input[type=search]{padding:7px 12px;border:1px solid #94a3b8;border-radius:8px;font-size:15px;width:260px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 12px}
+th,td{border:1px solid #cbd5e1;padding:5px 9px;text-align:left;vertical-align:top}
+th{background:#e0e7ff}
+h3{color:var(--c);margin:18px 0 6px}
+.qa{border:2px solid var(--c);border-radius:12px;padding:18px;min-height:110px;background:#fff;cursor:pointer;text-align:center;font-size:17px}
+.hide{display:none}
+b{color:#be123c}
+@media print{header,.noprint{display:none!important}details{box-shadow:none;border:1px solid #ccc}details>*{display:block}}
+@media(max-width:800px){html{-webkit-text-size-adjust:100%}img,svg,video,canvas{max-width:100%;height:auto}table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}input,select,textarea{font-size:16px!important;max-width:100%;min-width:0!important}input[type=search],input[type=text]{width:100%}button,.btn,summary{min-height:36px}header{padding:10px 12px!important}#tabs,.tabs{overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}.wrap{padding:12px!important}section{padding:16px!important}nav h1{margin-right:6px!important}pre{max-width:100%}}</style>
+</head>
+<body>
+<header><h1>📚 初中学习笔记(七~九年级)</h1><div id="tabs"></div></header>
+<main>
+<div class="card noprint">
+<input type="search" id="q" placeholder="搜索知识点,如:勾股定理 / 被动语态 / 浮力…">
+<button class="btn" id="expand">展开全部</button><button class="btn" id="collapse">折叠全部</button><button class="btn" id="pr">🖨 打印本科</button>
+<div style="margin-top:8px"><div class="bar"><i id="pb" style="width:0"></i></div><span id="pt" style="font-size:13px;color:#64748b"></span></div>
+</div>
+<div id="view"></div>
+<div class="card noprint">
+<b style="color:inherit">💾 学习记录备份</b>:
+<button class="btn fill" id="bkx">导出备份</button><button class="btn" id="bki">导入备份</button><input type="file" id="bkf" accept=".json" class="hide">
+<span style="font-size:13px;color:#64748b">(记录:每个知识点的“已掌握”勾选与速记卡片进度,保存在本浏览器)</span>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+/* 数据格式:topics:[年级,标题,[要点...]],以“⚠”开头的是易错点;tables:[标题,[表头],[[行]]];qa:[问,答] */
+const S={
+'语文':{topics:[
+['7-9','字音字形易错',[
+`**常考读音**:处理 chǔ、模样 mú、载歌载舞 zài、提防 dī、恰当 qià、应届 yīng、倔强 jiàng、给予 jǐ、血 xiě(口语)/ xuè(书面)、勉强 qiǎng。`,
+`**多音字**:行(xíng / háng)、重(zhòng / chóng)、长(cháng / zhǎng)、传(chuán / zhuàn)、曲(qū / qǔ)、调(diào / tiáo)、少(shǎo / shào)。`,
+`**易错字形**:再接再厉(厉)、不容置疑(置)、迫不及待、提纲挈领、莫名其妙、脍炙人口、心无旁骛、自暴自弃、一诺千金、震耳欲聋、坐无虚席。`,
+`⚠ 辨析字形先辨义:如“的、地、得”“做、作”“座、坐”“带、戴”。形近字靠偏旁表义记忆。`]],
+['7-9','标点符号',[
+`**句号、问号、叹号**:陈述、疑问、感叹。**逗号**表句内停顿,**分号**表并列分句或复句内层次,**顿号**表词语间并列停顿。`,
+`**冒号**:提示下文或总结上文;**引号**:引用、强调、特殊含义(讽刺、否定)。**省略号**:省略、声音断续、意思未尽。`,
+`**破折号**:解释说明、话题转换、声音延长、递进。**书名号**:书、篇、报刊、影视作品名。`,
+`⚠ 引用完整的话,句末标点在引号内;引用的只是句子的一部分,句末标点在引号外。顿号不用在书名号与引号之间(并列书名号之间可省略顿号)。`]],
+['7-9','修辞手法',[
+`**比喻**:本体、喻体、比喻词(像、如、仿佛;是),使描写生动形象。**拟人**:把物当人写,生动形象、富有感情。`,
+`**排比**:三个或以上结构相似、语气一致的句子,增强气势。**夸张**:故意言过其实,突出特征、增强感染力。`,
+`**对偶**:字数相等、结构相同、意义相关。**反问**:无疑而问,答案在反面,加强语气。**设问**:自问自答,引起注意。`,
+`**对比**:两种事物对照,突出特点。**反复**:相同词句多次出现,强调感情。`,
+`⚠ 答题格式:**手法 + 结合内容分析 + 表达效果/情感**。不要只写手法名称。`]],
+['7-9','病句六大类型',[
+`**语序不当**:词语、分句顺序错(如“逐步”“不断”“大力”的位置;多层定语顺序)。`,
+`**搭配不当**:主谓、动宾、修饰语与中心语搭配不当;一面对两面(“能否…是…关键”)。`,
+`**成分残缺**:缺主语(常见于“通过…使…”“在…下”)、缺宾语。**成分赘余**:同义重复(大约…左右、约…多)。`,
+`**结构混乱**:两种句式杂糅(“…是…造成的”与“…是由于…”)。**表意不明**:有歧义、指代不清。`,
+`**不合逻辑**:否定不当(防止…不再)、自相矛盾(绝对、可能)、并列不当、因果不当。`,
+`⚠ 修改要尽量“少改动”。判断顺序:先看句子主干(主谓宾),再看修饰成分和关联词。`]],
+['7-9','文学常识',[
+`**先秦**:《诗经》第一部诗歌总集(305篇,风雅颂);《论语》孔子弟子记录言行;《孟子》;《庄子》;《左传》《战国策》。`,
+`**汉**:司马迁《史记》(第一部纪传体通史,“无韵之离骚”)。**唐**:李白(诗仙)、杜甫(诗圣,“三吏三别”)、白居易(《琵琶行》《卖炭翁》)、王维(诗佛)。`,
+`**宋**:唐宋八大家(韩愈、柳宗元、欧阳修、苏洵、苏轼、苏辙、王安石、曾巩);豪放派苏轼、辛弃疾,婉约派李清照、柳永。`,
+`**现当代**:鲁迅《呐喊》《彷徨》《朝花夕拾》;老舍《骆驼祥子》《茶馆》;朱自清《背影》《荷塘月色》;冰心《繁星》《春水》;艾青、臧克家诗歌。`,
+`**外国**:莎士比亚(《哈姆雷特》)、海明威(《老人与海》)、雨果(《悲惨世界》)、托尔斯泰、契诃夫、莫泊桑、儒勒·凡尔纳。`]],
+['7-9','文言文基础',[
+`**一词多义**:如“以”(用、因为、认为);“之”(的、代词、助词、到);“而”(并列、转折、承接、修饰)。`,
+`**古今异义**:妻子(妻子和儿女)、走(跑)、去(离开)、江(长江)、河(黄河)、非常(不寻常)、因此(因而)。`,
+`**通假字**:说(悦)、女(汝)、知(智)、共(供)、早(蚤)、无(毋)。**词类活用**:名词作动词、形容词作动词、使动、意动。`,
+`**特殊句式**:判断句(“…者…也”)、被动句(“为…所”“见…于”)、倒装句(宾语前置“何陋之有”、状语后置“于”字结构)、省略句。`,
+`**翻译六字诀**:留(专有名词照抄)、删(无义虚词)、换(古词换今词)、调(调语序)、补(补省略)、变(灵活变通)。直译为主,意译为辅。`,
+`⚠ 解释实词先联系上下文,再用组词法、对称法、语法分析法辅助判断。`]],
+['7-9','重点篇目与名句',[
+`**《论语》**:学而时习之,不亦说乎?三人行,必有我师焉。知之者不如好之者,好之者不如乐之者。学而不思则罔,思而不学则殆。`,
+`**《岳阳楼记》**(范仲淹):不以物喜,不以己悲;先天下之忧而忧,后天下之乐而乐。**《醉翁亭记》**(欧阳修):醉翁之意不在酒,在乎山水之间也。`,
+`**《出师表》**(诸葛亮):先帝创业未半而中道崩殂;“鞠躬尽瘁,死而后已”出自《后出师表》。**《桃花源记》**(陶渊明):阡陌交通,鸡犬相闻。`,
+`**《爱莲说》**(周敦颐):出淤泥而不染,濯清涟而不妖。**《陋室铭》**(刘禹锡):斯是陋室,惟吾德馨。`,
+`**《生于忧患,死于安乐》**(孟子):天将降大任于是人也,必先苦其心志,劳其筋骨…。**《曹刿论战》**:一鼓作气,再而衰,三而竭。`,
+`**《邹忌讽齐王纳谏》**:邹忌由自己与徐公比美的经历,类比齐王受蒙蔽之深,讽谏齐王广开言路;名句:王之蔽甚矣。`]],
+['7-9','古诗词鉴赏',[
+`**常见意象**:月(思乡)、柳(离别)、杜鹃(悲苦)、鸿雁(思乡思亲)、菊(高洁)、梅(坚贞)、长亭(送别)、孤舟(漂泊)。`,
+`**表达技巧**:借景抒情、托物言志、虚实结合、动静结合、白描、用典、对比、烘托、象征。`,
+`**常见情感**:思乡怀人、羁旅愁思、忧国忧民、怀才不遇、建功立业、闲适恬淡、送别友情、咏史怀古。`,
+`**炼字题**:说明字的意思 + 描写的画面 + 表达的情感/效果。**鉴赏题**:从内容、手法、情感三方面作答。`,
+`⚠ 看题目、注释、作者生平和写作背景,是判断情感的重要依据。`]],
+['7-9','记叙文阅读',[
+`**六要素**:时间、地点、人物、起因、经过、结果。**顺序**:顺叙、倒叙、插叙(作用:设置悬念、补充背景、丰富内容)。`,
+`**人物描写**:语言、动作、神态、心理、外貌、细节;**环境描写**:自然环境(渲染气氛、烘托心情、推动情节)、社会环境(交代背景)。`,
+`**表达方式**:叙述、描写、抒情、议论、说明。**线索**:人/物/事/情感/时间地点,作用:贯穿全文、使结构严谨。`,
+`**句子含义题**:字面义 + 深层义(表达感情或揭示主旨)。**标题含义**:字面义 + 内容 + 主旨。`,
+`**主旨**:通过什么事,表现了人物什么品质,表达了作者什么感情/揭示了什么道理。`]],
+['7-9','说明文阅读',[
+`**说明对象**与**特征**(事物型:形状、构造、功能;事理型:原理、成因)。`,
+`**说明方法**:举例子、列数字、作比较、分类别、下定义、打比方、作诠释、画图表、引用。作用:具体说明/准确说明…的特征。`,
+`**说明顺序**:时间顺序、空间顺序、逻辑顺序(由主到次、由表及里、由现象到本质、由总到分)。`,
+`**说明语言**:准确性(限制词:大约、几乎、可能、很多)、生动性(修辞、拟人)。`,
+`⚠ 判断词语能否删去:不能,因为…“限制词”表…,删去后句意变为绝对化,不符合事实,体现了说明文语言的准确性。`]],
+['7-9','议论文阅读',[
+`**三要素**:论点、论据、论证。**论点**位置:标题、开头、结尾、中间段首/段尾句;常含“应该、必须、要…”。`,
+`**论据**:事实论据(事例、数据)、道理论据(名言、公理)。**论证方法**:举例论证、道理论证、对比论证、比喻论证;作用:增强说服力。`,
+`**论证结构**:总分总、并列式、递进式、对照式。**常见结构**:提出问题(引论)→分析问题(本论)→解决问题(结论)。`,
+`⚠ 论点要是**判断句**,不能是词语或疑问句;论据要能证明论点,不能是论点的重复。`]],
+['7-9','阅读答题通用技巧',[
+`**词语作用**:表面意思 + 表达效果(如“竟”表示出乎意料)。**句子赏析**:手法 + 内容 + 效果;或用词精准 + 具体意义。`,
+`**段落作用**:开头(点题、设置悬念、引出下文、渲染气氛、总领全文);中间(承上启下、过渡);结尾(总结全文、点明主旨、照应开头、深化主题、余味悠长)。`,
+`**概括段意/内容**:记叙文用“谁 + 做什么/怎样了”;说明文用“说明了 + 对象 + 特征”;议论文用“论证了…观点”。`,
+`**开放题**:观点明确 + 结合文本 + 联系自己生活或社会,言之有据。`,
+`⚠ 分值对应得分点:几分答几点,宁多勿少,条理分明(①②③)。`]],
+['7-9','作文写作',[
+`**审题**:抓住题眼,明确文体、范围、人称、情感倾向。**立意**:小切口、深挖掘,避免空话。`,
+`**结构**:开头点题 → 主体用具体事例展开(细节 + 环境 + 心理)→ 结尾升华/呼应。叙事忌流水账,应“详略得当”。`,
+`**开头**:开门见山、设置悬念、引用名言、环境烘托。**结尾**:点题升华、首尾呼应、含蓄深长、抒情议论。`,
+`**素材**:亲情(小事细节)、成长(挫折与蜕变)、坚持(梦想与行动)、责任(担当)、诚信、感恩、传承。`,
+`⚠ 忌:跑题、套作、无事件、全文议论、字迹潦草。字数不够和错别字会扣分。`]],
+['7-9','名著导读(部编版)',[
+`**《朝花夕拾》**(鲁迅):回忆性散文集,《从百草园到三味书屋》《藤野先生》《阿长与〈山海经〉》。`,
+`**《骆驼祥子》**(老舍):祥子“三起三落”,悲剧揭示旧社会把人变成“鬼”。**《西游记》**(吴承恩):神魔小说,九九八十一难。`,
+`**《水浒传》**(施耐庵):“官逼民反”,逼上梁山。**《红星照耀中国》**(斯诺):纪实作品,反映中国共产党和红军长征。`,
+`**《海底两万里》**(凡尔纳):科幻小说,尼摩船长。**《简·爱》**(夏洛蒂·勃朗特):平等与独立。**《儒林外史》**(吴敬梓):讽刺小说。`,
+`**《昆虫记》**(法布尔)、**《钢铁是怎样炼成的》**(奥斯特洛夫斯基,保尔·柯察金)、**《艾青诗选》**、**《傅雷家书》**。`]]
+],
+tables:[
+['常用修辞答题模板',['手法','答题要点'],[['比喻','把…比作…,生动形象地写出了…的特点'],['拟人','赋予…以人的…,生动形象地表现了…'],['排比','增强语势,强调…,表达了…的感情'],['夸张','突出…的特点,增强感染力'],['反问','加强语气,强调…,表达强烈的感情']]]
+],
+qa:[
+['《岳阳楼记》的作者是谁?名句?','范仲淹;先天下之忧而忧,后天下之乐而乐。'],
+['“三顾茅庐”出自哪部作品?','《三国演义》(罗贯中);刘备三次拜访诸葛亮。'],
+['议论文的三要素?','论点、论据、论证。'],
+['说明方法有哪些?','举例子、列数字、作比较、分类别、下定义、打比方、作诠释、引用等。'],
+['《朝花夕拾》是谁的作品?体裁?','鲁迅;回忆性散文集。'],
+['记叙文常见的顺序?','顺叙、倒叙、插叙。'],
+['“唐宋八大家”包括谁?','韩愈、柳宗元、欧阳修、苏洵、苏轼、苏辙、王安石、曾巩。'],
+['《骆驼祥子》中祥子的结局?','由勤劳要强的青年沦为麻木堕落的“行尸走肉”,是社会的悲剧。'],
+['古诗中“月”常表达什么情感?','思乡、怀人。'],
+['病句六种类型?','语序不当、搭配不当、成分残缺或赘余、结构混乱、表意不明、不合逻辑。']
+]},
+'数学':{topics:[
+['七上','有理数',[
+`**相反数**:只有符号不同(a 与 −a);**绝对值**:|a| 表示数轴上到原点的距离,|a|≥0;**倒数**:乘积为 1。`,
+`**运算法则**:同号相加取相同符号;异号相加取绝对值大的符号,再相减;减法 = 加相反数;乘除同号得正、异号得负;先乘方,再乘除,最后加减,有括号先算括号。`,
+`**科学记数法**:a×10ⁿ,1≤|a|<10。**近似数**:四舍五入到某位(精确度)。`,
+`⚠ 0 没有倒数;(−2)² = 4,−2² = −4;有理数分类要不重不漏。`]],
+['七上','整式的加减',[
+`**单项式**:系数、次数(所有字母指数之和);**多项式**:项数、次数(最高次项的次数);整式 = 单项式 + 多项式。`,
+`**同类项**:字母相同且相同字母指数也相同;合并同类项:系数相加,字母及指数不变。`,
+`**去括号**:括号前是“+”,里面各项不变号;“−”则各项都变号。`,
+`⚠ 化简求值:先化简再代入,代入负数要加括号。`]],
+['七上','一元一次方程',[
+`**解法五步**:去分母、去括号、移项(变号)、合并同类项、系数化为 1。`,
+`**应用题思路**:找等量关系,设未知数。**行程**:路程 = 速度×时间;**工程**:工作量 = 效率×时间;**利润**:利润 = 售价 − 进价,利润率 = 利润 ÷ 进价;**配套**:一套的比例关系。`,
+`⚠ 去分母时,不含分母的项也要乘最小公倍数;移项要变号;检验解是否符合实际意义。`]],
+['七上','几何图形初步',[
+`**直线**:两点确定一条直线;**线段**:两点之间,线段最短;**中点**:AM = MB = ½AB。`,
+`**角**:1° = 60′,1′ = 60″;**余角**:和为 90°;**补角**:和为 180°;同角(等角)的余角(补角)相等。`,
+`**角平分线**:把角分成相等的两部分。`,
+`⚠ 线段、射线、直线的区分与表示;角度计算注意度分秒进位。`]],
+['七下','相交线与平行线',[
+`**对顶角相等**;**垂线**:过一点有且只有一条直线与已知直线垂直;垂线段最短。`,
+`**三线八角**:同位角、内错角、同旁内角。**平行线判定**:同位角相等 / 内错角相等 / 同旁内角互补 ⇒ 两直线平行;性质反之。`,
+`**平移**:图形的大小、形状不变,对应点连线平行(或在同一直线上)且相等。`,
+`⚠ 平行线性质与判定不要混:已知平行 → 用性质;要证平行 → 用判定。`]],
+['七下','实数',[
+`**平方根**:x² = a,则 x = ±√a(a≥0);**算术平方根** √a ≥ 0;**立方根**:x³ = a,则 x = ∛a(任何数都有唯一立方根)。`,
+`**无理数**:无限不循环小数(如 π、√2);**实数** = 有理数 + 无理数,与数轴上的点一一对应。`,
+`**估算**:夹逼法,如 3² = 9 < 10 < 16 = 4²,故 3 < √10 < 4。`,
+`⚠ 4 的平方根是 ±2,而 √4 = 2;负数没有平方根。`]],
+['七下','平面直角坐标系',[
+`**象限**:第一(+,+)、第二(−,+)、第三(−,−)、第四(+,−);坐标轴上的点不属于任何象限。`,
+`**到轴的距离**:到 x 轴距离 = |纵坐标|;到 y 轴距离 = |横坐标|。`,
+`**平移**:向右加横、向左减横;向上加纵、向下减纵(点的坐标变化:右加左减,上加下减)。`,
+`**对称**:关于 x 轴对称(横坐标不变,纵坐标变相反数);关于 y 轴对称(纵坐标不变,横坐标变相反数);关于原点对称(两个都变相反数)。`]],
+['七下','二元一次方程组与不等式',[
+`**解方程组**:代入消元法、加减消元法;目的:消元,化二元为一元。`,
+`**不等式性质**:两边同加(减)同一数,不等号方向不变;两边同乘(除)正数,不变;**同乘(除)负数,不等号方向改变**。`,
+`**不等式组**:同大取大、同小取小、大小小大中间找、大大小小无解。`,
+`⚠ 解集在数轴上:“>”“<”用空心圆圈,“≥”“≤”用实心点。应用题要设元、列方程(组)、检验。`]],
+['八上','三角形与全等三角形',[
+`**三边关系**:两边之和大于第三边,两边之差小于第三边。**内角和 180°**;**外角** = 不相邻两内角之和。`,
+`**多边形**:内角和 (n−2)×180°,外角和 360°;正多边形每个外角 = 360°÷n。`,
+`**全等判定**:SSS、SAS、ASA、AAS;直角三角形还有 HL。⚠ **没有 SSA**,也没有 AAA。`,
+`**常用辅助线**:倍长中线、截长补短、作垂线、构造全等。**角平分线性质**:角平分线上的点到角两边距离相等。`]],
+['八上','轴对称与等腰三角形',[
+`**轴对称**:对称轴垂直平分对应点连线;**线段垂直平分线**上的点到两端点距离相等。`,
+`**等腰三角形**:两底角相等;“三线合一”(底边上的中线、高、顶角平分线重合)。**等边三角形**:三边相等,三角均为 60°。`,
+`**含 30° 角的直角三角形**:30° 所对的直角边等于斜边的一半。`,
+`**最短路径(将军饮马)**:作对称点,连线与对称轴的交点即为所求。`]],
+['八上','整式乘除与因式分解',[
+`**幂运算**:aᵐ·aⁿ = aᵐ⁺ⁿ;(aᵐ)ⁿ = aᵐⁿ;(ab)ⁿ = aⁿbⁿ;aᵐ÷aⁿ = aᵐ⁻ⁿ;a⁰ = 1(a≠0);a⁻ⁿ = 1/aⁿ。`,
+`**乘法公式**:平方差 (a+b)(a−b) = a²−b²;完全平方 (a±b)² = a²±2ab+b²。`,
+`**因式分解**:一提(公因式)、二套(公式)、三十字相乘、四分组;必须分解到不能再分。`,
+`⚠ 因式分解与整式乘法互为逆运算;注意首项为负先提负号。`]],
+['八上','分式',[
+`**基本性质**:分子分母同乘(除)同一个不为 0 的整式,值不变。**运算**:通分、约分;除法变乘法。`,
+`**分式方程**:去分母化为整式方程,**必须检验**,使分母为 0 的根是增根。`,
+`⚠ 分式有意义 ⇔ 分母 ≠ 0;值为 0 ⇔ 分子 = 0 且分母 ≠ 0。`]],
+['八下','二次根式与勾股定理',[
+`**二次根式**:√a(a≥0);性质:(√a)² = a,√(a²) = |a|;最简二次根式:被开方数不含分母和能开尽方的因数。`,
+`**运算**:√a·√b = √(ab);√a/√b = √(a/b);加减先化最简再合并同类二次根式;分母有理化。`,
+`**勾股定理**:直角三角形两直角边 a、b,斜边 c,则 a²+b² = c²;**逆定理**:三边满足 a²+b² = c² 则是直角三角形。`,
+`**常见勾股数**:(3,4,5)(5,12,13)(8,15,17)(7,24,25)及其倍数。`]],
+['八下','平行四边形与特殊四边形',[
+`**平行四边形**:对边平行且相等、对角相等、对角线互相平分。判定:两组对边分别平行/相等、一组对边平行且相等、对角线互相平分。`,
+`**矩形**:有一个角是直角;对角线相等。**菱形**:四边相等;对角线互相垂直且平分一组对角。**正方形**:既是矩形又是菱形。`,
+`**三角形中位线**:平行于第三边,且等于第三边的一半。直角三角形斜边上的中线等于斜边的一半。`]],
+['八下','一次函数',[
+`**一次函数** y = kx + b(k≠0);k>0 时图象上升,y 随 x 增大而增大;k<0 时下降;b 为 y 轴上的截距。`,
+`**正比例函数** y = kx,图象过原点。**待定系数法**:已知两点(或一点 + 条件)求 k、b。`,
+`**与方程、不等式**:y = 0 时的 x 值即方程 kx+b = 0 的解;图象在 x 轴上方时 kx+b>0。**平移**:上加下减(b),左加右减(x)。`,
+`⚠ 注意自变量取值范围;两直线平行 ⇔ k 相等;垂直 ⇔ k₁k₂ = −1(拓展)。`]],
+['八下','数据分析',[
+`**平均数**:总和 ÷ 个数;**加权平均数**;**中位数**:排序后居中的数(偶数个取中间两数平均);**众数**:出现次数最多。`,
+`**方差** s² = [(x₁−x̄)² + … + (xₙ−x̄)²] ÷ n:方差越大,数据波动越大;越小越稳定。`,
+`⚠ 中位数要先排序;众数可能不止一个。`]],
+['九上','一元二次方程',[
+`**一般式** ax²+bx+c = 0(a≠0)。**解法**:直接开平方、配方法、公式法、因式分解法。`,
+`**求根公式** x = [−b ± √(b²−4ac)] ÷ 2a;**判别式** Δ = b²−4ac:Δ>0 两不等实根;Δ=0 两相等实根;Δ<0 无实根。`,
+`**韦达定理**:x₁+x₂ = −b/a,x₁x₂ = c/a。**增长率**:a(1+x)ⁿ = b。`,
+`⚠ 二次项系数 a≠0;用公式法先化为一般式;应用题的根要检验是否符合实际。`]],
+['九上','二次函数',[
+`**一般式** y = ax²+bx+c;**顶点式** y = a(x−h)²+k,顶点 (h,k);**顶点坐标** (−b/2a,(4ac−b²)/4a);对称轴 x = −b/2a。`,
+`**开口**:a>0 向上(有最小值),a<0 向下(有最大值)。**与 x 轴交点**:Δ>0 两个,Δ=0 一个,Δ<0 无。`,
+`**平移**:左加右减(括号内),上加下减(括号外)。**增减性**:以对称轴分界。`,
+`⚠ 解析式选择:三点用一般式,顶点用顶点式,与 x 轴两交点用交点式 y = a(x−x₁)(x−x₂)。最值问题要看自变量范围。`]],
+['九上','旋转与圆',[
+`**旋转**:对应点到旋转中心距离相等,旋转角相等;**中心对称**:对应点连线过对称中心且被平分。`,
+`**垂径定理**:垂直于弦的直径平分弦且平分弦所对的弧。**圆周角**:同弧所对的圆周角等于圆心角的一半;直径所对的圆周角是直角;圆内接四边形对角互补。`,
+`**切线**:切线垂直于过切点的半径;判定:过半径外端且垂直于半径。**切线长定理**:从圆外一点引两条切线,长度相等。`,
+`**弧长** l = nπr/180;**扇形面积** S = nπr²/360 = ½lr;**圆锥侧面积** S = πrl。`]],
+['九上','概率初步',[
+`**概率** P = 事件发生的结果数 ÷ 所有等可能结果数,0 ≤ P ≤ 1;必然事件 P=1,不可能事件 P=0。`,
+`**列表法 / 画树状图**:求两步或以上的等可能事件概率;放回与不放回要区分。`,
+`**频率估计概率**:试验次数很大时,频率稳定在某个值附近。`]],
+['九下','反比例函数与相似',[
+`**反比例函数** y = k/x(k≠0);k>0 图象在一、三象限,k<0 在二、四象限;**k 的几何意义**:图象上一点向两轴作垂线所得矩形面积 = |k|。`,
+`**相似三角形**判定:AA、SAS(两边成比例且夹角相等)、SSS。**性质**:对应角相等,对应边成比例;周长比 = 相似比,面积比 = 相似比的平方。`,
+`**平行线分线段成比例**;**位似**:对应点连线交于一点,相似比 = 位似比。`]],
+['九下','锐角三角函数',[
+`在 Rt△ABC(∠C=90°)中:sinA = 对边/斜边;cosA = 邻边/斜边;tanA = 对边/邻边。`,
+`**特殊角**:sin30° = ½,cos30° = √3/2,tan30° = √3/3;sin45° = √2/2,tan45° = 1;sin60° = √3/2,cos60° = ½,tan60° = √3。`,
+`**应用**:仰角、俯角、坡度 i = 垂直高度 / 水平宽度、方向角;关键是构造直角三角形。`]],
+['九下','投影与视图',[
+`**三视图**:主视图(从前面看)、左视图(从左面看)、俯视图(从上面看);长对正、高平齐、宽相等。`,
+`**平行投影**:太阳光线;**中心投影**:灯光;由三视图想象立体图形(柱、锥、球)并计算表面积、体积。`]],
+['7-9','数学思想与易错总结',[
+`**数形结合**:用图象/数轴辅助解题;**分类讨论**:等腰三角形的腰与底、点的位置、绝对值、参数范围。`,
+`**转化思想**:化未知为已知(消元、降次);**方程与函数思想**:建立模型求解。`,
+`⚠ 常见易错:去括号变号、移项变号、不等式乘负数、分式方程漏检验、分类讨论漏解、忘记写单位和答。`]],
+["竞赛","整数性质与整除",["**奇偶性**:奇±奇=偶,奇±偶=奇,奇×奇=奇;偶数×任何整数=偶数。常用于证明“不可能”类问题(如开关、棋盘、加减符号)。","**质数与合数**:2 是唯一的偶质数;大于 1 的整数分解成质因数的方式唯一(算术基本定理);判断 n 是否为质数,只需试除不超过 √n 的质数。","**因数个数**:n = p₁^a₁ · p₂^a₂ ··· pₖ^aₖ,则正因数个数 = (a₁+1)(a₂+1)···(aₖ+1);因数之和 = ∏(1 + p + ··· + p^a)。","**gcd 与 lcm**:gcd(a,b) × lcm(a,b) = ab;辗转相除法 gcd(a,b) = gcd(b, a mod b)。","**整除特征**:被 2、5 看末位;被 4、25 看末两位;被 8、125 看末三位;被 3、9 看数字和;被 11 看奇偶位数字和之差;被 7、11、13 看末三位与前面数之差。","**完全平方数**:个位只能是 0、1、4、5、6、9;模 4 余 0 或 1;模 3 余 0 或 1;相邻两个完全平方数之间没有平方数;奇数个正因数 ⇔ 是完全平方数。","**阶乘末尾零的个数**:n! 末尾 0 的个数 = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + ···(如 100! 末尾有 24 个 0)。","**同余**:a ≡ b (mod m) ⇔ m | (a−b);同余可加、可减、可乘、可乘方;末位规律:2ⁿ 个位按 2、4、8、6 循环,3ⁿ 按 3、9、7、1 循环,7ⁿ 按 7、9、3、1 循环。","⚠ 证明某数不是平方数 / 无整数解,常考虑模 3、模 4、模 5 余数或奇偶分析。"]],
+["竞赛","代数恒等变形与求和技巧",["**立方公式**:a³ + b³ = (a+b)(a² − ab + b²);a³ − b³ = (a−b)(a² + ab + b²);(a±b)³ = a³ ± 3a²b + 3ab² ± b³。","**重要恒等式**:a³ + b³ + c³ − 3abc = (a+b+c)(a² + b² + c² − ab − bc − ca);若 a+b+c = 0,则 a³ + b³ + c³ = 3abc。","**对称式变形**:a² + b² = (a+b)² − 2ab;a³ + b³ = (a+b)³ − 3ab(a+b);(a−b)² = (a+b)² − 4ab;1/a + 1/b = (a+b)/(ab)。","**(a+b+c)²** = a² + b² + c² + 2(ab + bc + ca)。","**因式分解技巧**:拆项、添项、分组、换元、主元法、十字相乘、待定系数法;x⁴ + 4 = (x² + 2x + 2)(x² − 2x + 2)(Sophie Germain)。","**裂项相消**:1/(n(n+1)) = 1/n − 1/(n+1);1/(n(n+k)) = (1/k)(1/n − 1/(n+k));如 1/(1×2) + ··· + 1/(99×100) = 1 − 1/100 = 99/100。","**数列求和**:等差 Sₙ = n(a₁+aₙ)/2;等比 Sₙ = a₁(1−qⁿ)/(1−q);1 + 2 + ··· + n = n(n+1)/2;1² + 2² + ··· + n² = n(n+1)(2n+1)/6;1³ + 2³ + ··· + n³ = [n(n+1)/2]²。","**根式化简**:√(a ± 2√b) = √m ± √n(m + n = a,mn = b);分母有理化;整体代换。","⚠ 恒等变形时注意分母不为 0、根号内非负、绝对值要讨论符号。"]],
+["竞赛","不等式与最值",["**基本不等式**:a² + b² ≥ 2ab;(a+b)/2 ≥ √(ab)(a,b ≥ 0),等号当且仅当 a = b;a + b ≥ 2√(ab) 常用于“和定积最大、积定和最小”。","**三元**:a² + b² + c² ≥ ab + bc + ca;(a+b+c)/3 ≥ ∛(abc)(a,b,c ≥ 0)。","**柯西不等式**:(a² + b²)(c² + d²) ≥ (ac + bd)²,等号当 a/c = b/d。","**绝对值不等式**:| |a| − |b| | ≤ |a ± b| ≤ |a| + |b|。","**二次函数最值**:y = ax² + bx + c 在对称轴处取最值;有范围时比较端点与顶点;**一次函数**在区间端点取最值。","**几何最值**:两点之间线段最短;垂线段最短;将军饮马(轴对称);三角形两边之和大于第三边;圆内弦的最大值是直径。","**绝对值几何意义**:|x − a| + |x − b| 的最小值为 |a − b|(x 在 a、b 之间时取到)。","⚠ 使用均值不等式必须验证:各项为正、和或积为定值、等号能取到。"]],
+["竞赛","方程、根的问题与不定方程",["**一元二次方程**:韦达 x₁ + x₂ = −b/a,x₁x₂ = c/a;x₁² + x₂² = (x₁+x₂)² − 2x₁x₂;|x₁ − x₂| = √Δ / |a|;Δ = b² − 4ac。","**根的分布**:一元二次方程两根都为正 ⇔ Δ ≥ 0,x₁+x₂ > 0,x₁x₂ > 0;一正一负 ⇔ x₁x₂ < 0。","**整数根问题**:利用判别式为完全平方数、韦达定理、因式分解、奇偶性、整除来限定范围。","**二元一次不定方程** ax + by = c:有整数解 ⇔ gcd(a,b) | c;若 (x₀,y₀) 是一组特解,通解 x = x₀ + (b/d)t,y = y₀ − (a/d)t(d = gcd(a,b))。","**分式方程**:换元法、倒数法、裂项;必须检验增根。**绝对值方程**:分段讨论或几何意义。","**方程组**:整体代换、消元、对称性;含参问题要分类讨论。","**不定方程常用技巧**:因式分解(如 xy + x + y = 5 ⇒ (x+1)(y+1) = 6)、模同余、大小估计、奇偶分析。"]],
+["竞赛","平面几何:定理与公式",["**角平分线定理**:AD 平分 ∠A,则 BD/DC = AB/AC;**射影定理**(直角三角形斜边上的高 CD):CD² = AD·DB,AC² = AD·AB,BC² = BD·AB。","**重心**:三条中线交点,把每条中线分成 2:1;重心到顶点的距离是到对边中点距离的 2 倍。**内心**:角平分线交点,到三边距离相等;**外心**:垂直平分线交点,到三顶点距离相等;**垂心**:三条高交点。","**欧拉线**:外心 O、重心 G、垂心 H 共线,且 HG = 2GO。","**面积公式**:S = ½ah = ½ab·sinC = √[p(p−a)(p−b)(p−c)](海伦,p = (a+b+c)/2) = rp(r 为内切圆半径) = abc/(4R)。","**内切圆与外接圆**:一般三角形 r = 2S/(a+b+c);直角三角形 r = (a+b−c)/2,外接圆半径 R = c/2。","**正弦定理** a/sinA = b/sinB = c/sinC = 2R;**余弦定理** c² = a² + b² − 2ab·cosC。","**圆幂定理**:相交弦 PA·PB = PC·PD;割线 PA·PB = PC·PD;切割线 PT² = PA·PB。","**圆内接四边形**:对角互补,外角等于内对角;**四点共圆判定**:对角互补、同弦所对的角相等、外角等于内对角。**托勒密定理**:圆内接四边形 AC·BD = AB·CD + AD·BC。","**梅涅劳斯定理**:直线截 △ABC 的三边(或延长线)于 D、E、F,则 (AF/FB)·(BD/DC)·(CE/EA) = 1。**塞瓦定理**:AD、BE、CF 共点 ⇔ (AF/FB)·(BD/DC)·(CE/EA) = 1。","**面积比**:等高三角形面积比 = 底之比;等底三角形面积比 = 高之比;相似三角形面积比 = 相似比²;**共边定理**与**蝴蝶定理**求面积比。","**格点多边形面积(Pick 定理)**:S = I + B/2 − 1(I 为内部格点数,B 为边界格点数)。","**常用辅助线**:连接中点作中位线、倍长中线、作平行线构造相似、截长补短、旋转构造全等、作高、延长角平分线、构造辅助圆。","⚠ 梅涅劳斯定理用比例的“乘积 = 1”;注意比的方向和线段(有向 / 无向)顺序。"]],
+["竞赛","组合计数与逻辑推理",["**加法原理**:分类,各类方法数相加;**乘法原理**:分步,各步方法数相乘。","**排列** A(n,m) = n!/(n−m)!;**组合** C(n,m) = n!/(m!(n−m)!),C(n,m) = C(n,n−m);**圆排列** (n−1)!;**相邻**用捆绑法,**不相邻**用插空法;**相同元素分组**用插板法(把 n 个相同球分成 k 组,每组至少一个:C(n−1,k−1))。","**容斥原理**:|A ∪ B| = |A| + |B| − |A ∩ B|;|A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |B∩C| − |C∩A| + |A∩B∩C|。","**抽屉原理(鸽巢原理)**:把 n+1 个物体放入 n 个抽屉,至少有一个抽屉有 2 个以上;一般地,把 m 个物体放入 n 个抽屉,至少有一个抽屉含有不少于 ⌈m/n⌉ 个物体。","**握手问题**:n 个人两两握手,共 n(n−1)/2 次;单循环赛场次同理。**错位排列**:D₁ = 0,D₂ = 1,D₃ = 2,D₄ = 9。","**操作与不变量**:找每次操作后不变的量(奇偶性、模余数、和、积);**染色法**:棋盘覆盖(如缺角棋盘不能用多米诺骨牌覆盖)。**极端原理**、**构造法**、**反证法**。","**逻辑推理**:真假话问题用假设法;表格法;排除法。","⚠ 计数时注意“重复”与“遗漏”;分类标准要统一,各类不重不漏。"]],
+["竞赛","竞赛常用解题方法",["**构造法**:构造具体例子证明存在性、构造辅助函数 / 图形。**反证法**:假设结论不成立,推出矛盾。**数学归纳法**:验证 n=1 成立,假设 n=k 成立推出 n=k+1 成立。","**待定系数法**、**换元法**、**配方法**、**整体代换**、**特殊值法**(取特殊值验证,填空选择快速判断)。","**分类讨论**:不重不漏;**数形结合**:用函数图象、几何图形辅助;**从简单做起,找规律**。","**极端原理**:考虑最大 / 最小元素;**逐步调整法**:每次调整使目标量向最值靠近。","**估算与夹逼**:确定整数解范围;**对称性**:利用对称消元,简化计算。","⚠ 竞赛题答案常要求“证明”或“写出所有可能”,书写要完整严谨,别漏情况。"]]
+],
+tables:[
+['常用公式速查',['类别','公式'],[
+['乘法公式','(a+b)(a−b)=a²−b²;(a±b)²=a²±2ab+b²'],
+['勾股定理','a²+b²=c²'],
+['多边形','内角和 (n−2)×180°;外角和 360°'],
+['圆','C=2πr;S=πr²;l=nπr/180;S扇=nπr²/360'],
+['圆柱','侧面积 2πrh;体积 πr²h;表面积 2πr²+2πrh'],
+['圆锥','侧面积 πrl;体积 ⅓πr²h'],
+['一元二次方程','x=[−b±√(b²−4ac)]/2a;x₁+x₂=−b/a;x₁x₂=c/a'],
+['二次函数顶点','(−b/2a,(4ac−b²)/4a)']]],
+['特殊角三角函数值',['角','sin','cos','tan'],[['30°','1/2','√3/2','√3/3'],['45°','√2/2','√2/2','1'],['60°','√3/2','1/2','√3']]],
+["竞赛常用数值表",["类别","内容"],[["平方数 1~25","1,4,9,16,25,36,49,64,81,100,121,144,169,196,225,256,289,324,361,400,441,484,529,576,625"],["立方数 1~10","1,8,27,64,125,216,343,512,729,1000"],["2 的幂","2¹=2,2²=4,2³=8,2⁴=16,2⁵=32,2⁶=64,2⁷=128,2⁸=256,2⁹=512,2¹⁰=1024"],["100 以内质数","2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97"],["常用勾股数","(3,4,5)(5,12,13)(8,15,17)(7,24,25)(20,21,29)(9,40,41)"],["阶乘","1!=1,2!=2,3!=6,4!=24,5!=120,6!=720,7!=5040,8!=40320,10!=3628800"]]],
+["竞赛公式速查",["公式","内容"],[["平方差 / 立方和差","a²−b²=(a+b)(a−b);a³±b³=(a±b)(a²∓ab+b²)"],["三元恒等式","a³+b³+c³−3abc=(a+b+c)(a²+b²+c²−ab−bc−ca)"],["求和公式","1+…+n=n(n+1)/2;1²+…+n²=n(n+1)(2n+1)/6;1³+…+n³=[n(n+1)/2]²"],["均值不等式","(a+b)/2≥√(ab);a²+b²≥2ab(a,b≥0)"],["韦达定理","x₁+x₂=−b/a,x₁x₂=c/a"],["海伦公式","S=√[p(p−a)(p−b)(p−c)],p=(a+b+c)/2"],["正弦 / 余弦定理","a/sinA=2R;c²=a²+b²−2ab·cosC"],["圆幂定理","相交弦、割线、切割线:PA·PB=PC·PD,PT²=PA·PB"],["梅涅劳斯 / 塞瓦","(AF/FB)(BD/DC)(CE/EA)=1"],["Pick 定理","S=I+B/2−1"],["排列组合","A(n,m)=n!/(n−m)!;C(n,m)=n!/(m!(n−m)!)"],["容斥原理","|A∪B|=|A|+|B|−|A∩B|"]]]
+],
+qa:[
+['全等三角形判定?','SSS、SAS、ASA、AAS、HL(直角三角形)。没有 SSA。'],
+['一元二次方程根的判别式?','Δ=b²−4ac:>0 两不等实根,=0 两相等实根,<0 无实根。'],
+['二次函数 y=ax²+bx+c 的对称轴?','x=−b/(2a)。'],
+['勾股数常见几组?','3,4,5;5,12,13;8,15,17;7,24,25。'],
+['不等式两边乘以负数?','不等号方向改变。'],
+['圆周角定理?','同弧所对圆周角等于圆心角的一半;直径所对的圆周角是直角。'],
+['相似三角形面积比?','等于相似比的平方。'],
+['tan45°、sin30°、cos60°?','1;1/2;1/2。'],
+['反比例函数 k 的几何意义?','图象上一点向两轴作垂线,所围矩形面积为 |k|。'],
+['平方差公式?','(a+b)(a−b)=a²−b²。']
+]},
+'英语':{vocab:[
+['学校与学习',`school|学校
+classroom|教室
+teacher|教师
+student|学生
+subject|学科
+lesson|课
+homework|家庭作业
+exam|考试
+library|图书馆
+playground|操场
+dictionary|词典
+notebook|笔记本
+grade|年级;成绩
+knowledge|知识
+progress|进步
+mistake|错误
+practice|练习
+review|复习
+prepare|准备
+borrow|借入`],
+['家庭与人物',`parent|父亲或母亲
+grandparent|祖父母
+uncle|叔叔;舅舅
+aunt|阿姨;姑妈
+cousin|堂(表)兄弟姐妹
+neighbor|邻居
+friend|朋友
+classmate|同学
+baby|婴儿
+adult|成年人
+child|孩子
+lady|女士
+gentleman|绅士
+guest|客人
+stranger|陌生人`],
+['饮食与健康',`breakfast|早餐
+lunch|午餐
+supper|晚餐
+vegetable|蔬菜
+fruit|水果
+meat|肉
+rice|米饭
+noodle|面条
+dumpling|饺子
+healthy|健康的
+hungry|饥饿的
+thirsty|口渴的
+delicious|美味的
+diet|饮食
+medicine|药
+fever|发烧
+cough|咳嗽
+headache|头痛
+exercise|锻炼
+sleep|睡觉`],
+['天气与自然',`weather|天气
+sunny|晴朗的
+cloudy|多云的
+rainy|下雨的
+windy|有风的
+snowy|下雪的
+temperature|温度
+season|季节
+spring|春天
+summer|夏天
+autumn|秋天
+winter|冬天
+mountain|山
+river|河
+lake|湖
+forest|森林
+sea|海
+sky|天空
+earth|地球
+environment|环境`],
+['动物与植物',`animal|动物
+panda|熊猫
+monkey|猴子
+elephant|大象
+tiger|老虎
+rabbit|兔子
+bird|鸟
+fish|鱼
+insect|昆虫
+tree|树
+flower|花
+grass|草
+leaf|叶子
+seed|种子
+plant|种植;植物`],
+['日常动词',`arrive|到达
+borrow|借入
+build|建造
+carry|携带
+catch|抓住
+change|改变
+choose|选择
+decide|决定
+explain|解释
+invite|邀请
+join|加入
+keep|保持
+learn|学习
+miss|想念;错过
+pass|传递;通过
+protect|保护
+receive|收到
+save|节省;拯救
+share|分享
+solve|解决
+spend|花费
+wait|等待
+wake|醒来
+wish|希望
+worry|担心`],
+['形容词',`afraid|害怕的
+angry|生气的
+bored|厌烦的
+brave|勇敢的
+careful|仔细的
+clever|聪明的
+dangerous|危险的
+difficult|困难的
+excited|兴奋的
+famous|著名的
+friendly|友好的
+funny|有趣的
+lazy|懒惰的
+lucky|幸运的
+polite|有礼貌的
+popular|受欢迎的
+proud|自豪的
+quiet|安静的
+serious|严肃的
+special|特别的
+useful|有用的
+tired|疲劳的
+wonderful|极好的`],
+['交通与地点',`bus|公共汽车
+subway|地铁
+train|火车
+plane|飞机
+ship|轮船
+bicycle|自行车
+station|车站
+airport|机场
+hospital|医院
+museum|博物馆
+bank|银行
+supermarket|超市
+post office|邮局
+cinema|电影院
+restaurant|餐厅
+street|街道
+corner|拐角
+bridge|桥
+traffic|交通
+map|地图`],
+['职业与社会',`doctor|医生
+nurse|护士
+farmer|农民
+worker|工人
+driver|司机
+engineer|工程师
+scientist|科学家
+policeman|警察
+reporter|记者
+writer|作家
+singer|歌手
+actor|演员
+cook|厨师
+manager|经理
+volunteer|志愿者`],
+['时间与数量',`always|总是
+usually|通常
+often|经常
+sometimes|有时
+never|从不
+already|已经
+yet|还(没);已经
+ago|以前
+suddenly|突然
+finally|最后
+quickly|迅速地
+slowly|缓慢地
+together|一起
+alone|独自
+almost|几乎
+enough|足够的
+several|几个
+both|两者都
+either|两者之一
+among|在…之中`],
+['衣物与日用品',`shirt|衬衫
+sweater|毛衣
+jacket|夹克
+skirt|裙子
+dress|连衣裙
+jeans|牛仔裤
+shoes|鞋
+socks|袜子
+hat|帽子
+scarf|围巾
+glove|手套
+umbrella|雨伞
+backpack|背包
+wallet|钱包
+watch|手表
+glasses|眼镜
+towel|毛巾
+toothbrush|牙刷
+key|钥匙
+mirror|镜子`],
+['家居与房间',`bedroom|卧室
+bathroom|浴室
+kitchen|厨房
+living room|客厅
+garden|花园
+balcony|阳台
+window|窗户
+door|门
+wall|墙
+floor|地板
+stair|楼梯
+sofa|沙发
+desk|书桌
+chair|椅子
+bed|床
+lamp|灯
+fridge|冰箱
+clock|钟
+curtain|窗帘
+shelf|架子`],
+['运动与爱好',`basketball|篮球
+football|足球
+volleyball|排球
+tennis|网球
+badminton|羽毛球
+swimming|游泳
+running|跑步
+hiking|远足
+fishing|钓鱼
+painting|绘画
+dancing|跳舞
+singing|唱歌
+chess|象棋
+collect|收集
+hobby|爱好
+match|比赛
+team|队
+win|赢
+lose|输
+champion|冠军`],
+['节日与文化',`festival|节日
+holiday|假期
+birthday|生日
+Christmas|圣诞节
+Spring Festival|春节
+Mid-Autumn Festival|中秋节
+Halloween|万圣节
+gift|礼物
+present|礼物;现在
+card|卡片
+party|聚会
+celebrate|庆祝
+tradition|传统
+custom|习俗
+culture|文化
+history|历史
+ancient|古代的
+temple|寺庙
+palace|宫殿
+dragon|龙`],
+['科技与媒体',`computer|电脑
+internet|互联网
+email|电子邮件
+website|网站
+online|在线的
+software|软件
+mobile phone|手机
+camera|相机
+television|电视
+radio|收音机
+newspaper|报纸
+magazine|杂志
+photo|照片
+video|视频
+robot|机器人
+machine|机器
+invent|发明
+technology|科技
+science|科学
+experiment|实验`],
+['购物与金钱',`shop|商店;购物
+price|价格
+cost|花费
+pay|支付
+cheap|便宜的
+expensive|昂贵的
+sale|出售;促销
+bill|账单
+money|钱
+coin|硬币
+bargain|讨价还价
+customer|顾客
+market|市场
+buy|买
+sell|卖
+size|尺码`],
+['旅游与住宿',`travel|旅行
+trip|旅行
+tour|参观
+tourist|游客
+hotel|旅馆
+ticket|票
+passport|护照
+luggage|行李
+journey|旅程
+guide|导游
+sightseeing|观光
+abroad|在国外
+foreign|外国的
+visit|参观
+camp|露营
+beach|海滩
+island|岛屿
+view|景色
+adventure|冒险
+souvenir|纪念品`],
+['情感与性格',`happy|快乐的
+sad|悲伤的
+glad|高兴的
+worried|担心的
+nervous|紧张的
+surprised|惊讶的
+shy|害羞的
+kind|善良的
+honest|诚实的
+patient|耐心的
+generous|慷慨的
+creative|有创造力的
+confident|自信的
+curious|好奇的
+lonely|孤独的
+jealous|嫉妒的
+hard-working|勤奋的
+helpful|有帮助的
+cheerful|开朗的`],
+['常用名词(一)',`idea|主意
+plan|计划
+problem|问题
+question|问题
+answer|答案
+reason|原因
+result|结果
+chance|机会
+experience|经历
+story|故事
+news|新闻
+report|报告
+message|信息
+information|信息
+advice|建议
+rule|规则
+habit|习惯
+dream|梦想
+future|未来
+life|生活`],
+['常用名词(二)',`air|空气
+water|水
+fire|火
+energy|能量
+power|力量
+light|光
+sound|声音
+space|空间;太空
+moon|月亮
+star|星星
+sun|太阳
+wind|风
+rain|雨
+snow|雪
+cloud|云
+land|土地
+city|城市
+village|村庄
+country|国家;乡村
+world|世界`],
+['常用动词(二)',`agree|同意
+allow|允许
+ask|问
+begin|开始
+believe|相信
+break|打破
+call|呼叫
+care|关心
+climb|攀登
+count|数
+cry|哭
+cut|切
+dance|跳舞
+draw|画
+drive|驾驶
+enjoy|喜欢
+feel|感觉
+fill|填满
+forget|忘记`],
+['常用动词(三)',`guess|猜
+hope|希望
+imagine|想象
+introduce|介绍
+laugh|笑
+lead|带领
+lend|借出
+lie|撒谎
+listen|听
+move|移动
+need|需要
+notice|注意到
+offer|提供
+open|打开
+order|点餐
+pick|挑选
+prefer|更喜欢
+promise|承诺
+push|推`],
+['介词副词连词',`about|关于
+above|在…上方
+across|穿过
+against|反对
+along|沿着
+around|围绕
+behind|在…后面
+between|在…之间
+beyond|超出
+during|在…期间
+except|除…之外
+inside|在…里面
+outside|在…外面
+through|穿过
+toward|朝向
+unless|除非
+until|直到
+while|当…时
+although|尽管
+because|因为`],
+['进阶动词(一)',`achieve|实现
+admire|钦佩
+advise|建议
+afford|负担得起
+announce|宣布
+apologize|道歉
+appear|出现
+attract|吸引
+avoid|避免
+behave|表现
+benefit|使受益
+bother|打扰
+calm|使平静
+cancel|取消
+compare|比较
+complete|完成
+concern|关心
+consider|考虑
+continue|继续
+control|控制`],
+['进阶动词(二)',`create|创造
+damage|损害
+describe|描述
+destroy|破坏
+develop|发展
+discover|发现
+discuss|讨论
+divide|划分
+encourage|鼓励
+escape|逃跑
+examine|检查
+expect|期待
+express|表达
+force|强迫
+gain|获得
+growth|增长
+hurry|匆忙
+improve|改善
+include|包括
+increase|增加`],
+['进阶动词(三)',`influence|影响
+inform|通知
+insist|坚持
+lack|缺乏
+manage|设法;管理
+mention|提到
+obey|服从
+operate|操作
+organize|组织
+perform|表演
+persuade|说服
+pollute|污染
+predict|预测
+prevent|阻止
+provide|提供
+realize|意识到
+recognize|认出
+reduce|减少
+refuse|拒绝`],
+['进阶形容词',`active|积极的
+available|可获得的
+awful|糟糕的
+basic|基本的
+central|中心的
+certain|确定的
+common|常见的
+correct|正确的
+crowded|拥挤的
+current|当前的
+daily|日常的
+dead|死的
+deep|深的
+different|不同的
+direct|直接的
+dirty|脏的
+double|双倍的
+dry|干燥的
+due|预期的`],
+['进阶形容词(二)',`equal|平等的
+electric|电的
+empty|空的
+entire|整个的
+exact|准确的
+fair|公平的
+false|错误的
+fast|快的
+final|最终的
+fine|好的
+flat|平的
+fresh|新鲜的
+general|一般的
+global|全球的
+gentle|温柔的
+huge|巨大的
+ill|生病的
+important|重要的
+independent|独立的`],
+['抽象名词',`ability|能力
+attention|注意
+behavior|行为
+belief|信念
+courage|勇气
+danger|危险
+decision|决定
+difference|差异
+direction|方向
+education|教育
+effort|努力
+emotion|情感
+fear|害怕
+freedom|自由
+friendship|友谊
+health|健康
+honor|荣誉
+imagination|想象力`],
+['社会与环境',`accident|事故
+activity|活动
+advantage|优势
+century|世纪
+community|社区
+condition|条件
+crime|犯罪
+disease|疾病
+disaster|灾难
+earthquake|地震
+flood|洪水
+government|政府
+law|法律
+peace|和平
+pollution|污染
+population|人口
+poverty|贫穷
+recycle|回收`],
+['常用短语(一)',`look for|寻找
+look after|照顾
+look up|查阅
+look forward to|期待
+get up|起床
+get on|上车
+get off|下车
+get along with|与…相处
+give up|放弃
+give out|分发
+put on|穿上
+put off|推迟
+put up|张贴
+take off|脱下;起飞
+take care of|照顾
+take part in|参加
+turn on|打开
+turn off|关掉
+turn down|调小;拒绝
+turn up|调大;出现`],
+['常用短语(二)',`be good at|擅长
+be afraid of|害怕
+be proud of|以…为荣
+be interested in|对…感兴趣
+be ready for|为…做好准备
+be late for|迟到
+be used to|习惯于
+be famous for|因…出名
+be different from|与…不同
+be full of|充满
+be able to|能够
+be worried about|担心
+be busy with|忙于
+be angry with|对…生气
+be kind to|对…友好
+a lot of|许多
+a few|一些
+a little|一点
+as soon as|一…就
+as well as|以及`],
+['写作连接词',`first|首先
+second|其次
+then|然后
+next|接下来
+besides|此外
+however|然而
+therefore|因此
+so|所以
+but|但是
+also|也
+instead|代替
+anyway|无论如何
+in fact|事实上
+for example|例如
+in my opinion|在我看来
+on the other hand|另一方面
+in conclusion|总之
+at last|最后
+after all|毕竟`],
+['易混词辨析(一)',`hear|听见
+see|看见
+look|看
+say|说(内容)
+speak|说(语言)
+tell|告诉
+talk|交谈
+bring|带来
+take|带走
+fun|乐趣
+sometime|某个时候
+some times|几次
+beside|在旁边`],
+['易混词辨析(二)',`quite|相当
+later|后来
+latter|后者
+loose|松的
+principal|校长
+principle|原则
+whether|是否
+its|它的
+it's|它是
+their|他们的
+there|那里`],
+['学科词汇(课堂常用)',`chemistry|化学
+physics|物理
+biology|生物
+geography|地理
+politics|政治
+math|数学
+Chinese|语文
+English|英语
+art|美术
+music|音乐
+PE|体育
+computer science|信息技术
+lab|实验室
+equation|方程
+triangle|三角形
+circle|圆
+square|正方形;平方
+dynasty|朝代`],
+['阅读完形常考词',`actually|实际上
+immediately|立即
+probably|大概
+perhaps|也许
+exactly|确切地
+especially|尤其
+carefully|仔细地
+since|自从;因为
+as|当…时;因为
+though|虽然
+so that|以便`],
+['情景交际常用语',`Excuse me|打扰一下
+Sorry|对不起
+Thanks a lot|多谢
+You're welcome|不客气
+Pardon|请再说一遍
+Never mind|没关系
+Good luck|祝你好运
+Congratulations|祝贺
+Take care|保重
+Be careful|当心
+Help yourself|请随便吃
+How about|……怎么样
+What about|……怎么样
+Why not|为什么不
+Of course|当然
+No problem|没问题
+That sounds great|听起来不错
+I'm afraid not|恐怕不行
+It depends|看情况
+I'd love to|我很乐意`],
+['数词与序数',`third|第三
+fifth|第五
+eighth|第八
+ninth|第九
+twelfth|第十二
+twentieth|第二十
+hundred|百
+thousand|千
+million|百万
+half|一半
+quarter|四分之一
+twice|两次
+once|一次
+dozen|一打
+pair|一对
+couple|一对
+number|数字`],
+['地理与方位',`north|北
+south|南
+east|东
+west|西
+left|左
+right|右
+straight|笔直地
+near|附近
+far|远
+crossing|十字路口
+cross|穿过
+turn|转弯
+continent|大洲
+ocean|海洋
+desert|沙漠
+valley|山谷
+coast|海岸
+capital|首都
+border|边界`],
+['健康与医疗',`sick|病的
+pain|疼痛
+tooth|牙齿
+toothache|牙痛
+stomachache|胃痛
+cold|感冒
+flu|流感
+dentist|牙医
+rest|休息
+bandage|绷带
+injury|受伤
+blood|血
+heart|心脏
+lung|肺
+skin|皮肤
+bone|骨头
+muscle|肌肉`],
+['职业与工作',`job|工作
+work|工作
+office|办公室
+company|公司
+factory|工厂
+boss|老板
+officer|官员
+lawyer|律师
+pilot|飞行员
+artist|艺术家
+musician|音乐家
+designer|设计师
+programmer|程序员
+secretary|秘书
+salesman|推销员
+waiter|服务员
+fireman|消防员
+businessman|商人`]
+],topics:[
+['7-9','一般时态(现在 / 过去 / 将来)',[
+`**一般现在时**:经常性动作、客观事实;第三人称单数动词加 -s/-es;否定用 don't/doesn't + 动词原形。标志词:often、usually、always、every day。`,
+`**一般过去时**:过去发生的动作;动词过去式(规则 -ed,不规则要背);否定用 didn't + 原形。标志词:yesterday、last week、ago、in 2020。`,
+`**一般将来时**:will + 动词原形 / be going to + 动词原形(已有打算或有迹象)。标志词:tomorrow、next week、soon。`,
+`⚠ 以“if / when / as soon as”引导的时间、条件状语从句,主句用将来时,从句用**一般现在时**(主将从现)。`]],
+['7-9','进行时与完成时',[
+`**现在进行时**:am/is/are + doing,表示现在正在进行或现阶段持续。标志词:now、at the moment、Look!、Listen!`,
+`**过去进行时**:was/were + doing,表示过去某一时刻正在进行;常与 when / while 连用。`,
+`**现在完成时**:have/has + 过去分词。①已完成的动作对现在有影响(already、yet、just、ever、never);②从过去持续到现在(for + 时间段、since + 时间点)。`,
+`**过去完成时**:had + 过去分词,表示“过去的过去”。`,
+`⚠ **瞬间动词**(buy、die、come、go、join、leave 等)不能与 for/since 连用,要换成状态动词(have、be dead、be in/at、be a member of)。have been to(去过)/ have gone to(去了未回)。`]],
+['7-9','被动语态',[
+`**构成**:be + 过去分词。一般现在 am/is/are done;一般过去 was/were done;将来 will be done;现在完成 has/have been done;含情态动词 can/must be done。`,
+`**用法**:不知道/不需要说明动作执行者,或强调动作承受者。**by + 执行者** 可保留或省略。`,
+`⚠ 不及物动词没有被动语态(happen、take place);感官动词主动形式表被动含义:The cloth feels soft.`,
+`⚠ **使役/感官动词**变被动后,省略的 to 要补上:I saw him go. → He was seen to go.`]],
+['7-9','非谓语动词',[
+`**不定式 to do**:作目的、宾语(want、hope、decide、plan、learn、agree、refuse + to do)、宾补(ask / tell / want sb. to do)。`,
+`**动名词 doing**:enjoy、finish、mind、practice、keep、avoid、suggest、consider + doing;介词后用 doing;作主语。`,
+`**后面两者都可,意义不同**:stop doing(停止做)/ stop to do(停下来去做);remember/forget doing(记得/忘记做过)/ to do(记得/忘记去做);try doing(试着做)/ try to do(努力做)。`,
+`**感官动词 + 宾语 + do / doing**:see sb. do(看到全过程)/ doing(正在做)。**let / make / have sb. do**。`]],
+['7-9','情态动词',[
+`**can**:能力、许可;**could**:can 过去式或委婉请求;**may / might**:许可、推测(可能);**must**:必须、肯定推测(一定);**mustn't**:禁止;**needn't**:不必;**should / ought to**:应该。`,
+`**had better + do**:最好做(否定 had better not do);**would like to do**:想要。`,
+`⚠ must 的一般疑问句肯定回答 Yes, must;否定回答 No, needn't(不能用 mustn't)。情态动词后接动词原形。`]],
+['7-9','名词、冠词、代词、数词',[
+`**可数名词复数**:一般加 -s;以 s、x、ch、sh 结尾加 -es;辅音 + y 变 y 为 i 加 -es;不规则:man→men,child→children,foot→feet,tooth→teeth,mouse→mice。`,
+`**冠词**:a/an(泛指,an 用于元音音素);the(特指、上文已提、世上独一无二、序数词/最高级前、乐器前);零冠词(三餐、球类、学科、季节等)。`,
+`**代词**:人称、物主(形容词性 my / 名词性 mine)、反身(myself)、不定(some / any、something、anyone、nobody)。`,
+`**数词**:基数词、序数词(first、second、third、fifth、ninth、twelfth);分数:分子基数词,分母序数词(分子大于 1 时分母加 s);hundred、thousand 前有具体数字时不加 s。`]],
+['7-9','形容词与副词',[
+`**比较级**:A + 谓语 + 比较级 + than + B;**最高级**:the + 最高级 + of / in ...;**同级** as ... as。`,
+`**规则变化**:一般 +er/est;以 e 结尾 +r/st;辅音 + y 变 i 加 er/est;重读闭音节双写末尾字母(big→bigger)。多音节词用 more / most。`,
+`**不规则**:good/well → better → best;bad/ill → worse → worst;many/much → more → most;little → less → least;far → farther/further。`,
+`**常见结构**:the + 比较级,the + 比较级(越…越…);比较级 + and + 比较级(越来越…);one of the + 最高级 + 复数名词。`,
+`⚠ 修饰比较级用 much / a lot / even / still / far / a little,不用 very;修饰原级用 very。enough 放在形容词后。`]],
+['7-9','介词与连词',[
+`**时间介词**:at(点钟、具体时刻)、on(具体某天、某天的上下午)、in(月份、年份、季节、上下午)、for(一段时间)、since(自从)、by(到…为止)。`,
+`**连词**:and(并列)、but(转折)、or(选择)、so(因此,不与 because 连用)、although / though(尽管,不与 but 连用)、because(因为)、unless(除非 = if not)、while(同时,而)。`,
+`**固定搭配**:be good at、be interested in、be afraid of、be proud of、depend on、look forward to doing、be used to doing、pay for、spend on。`]],
+['7-9','宾语从句',[
+`**引导词**:that(可省略)、if / whether(是否)、疑问词(what、who、when、where、why、how)。`,
+`**三要素**:①**语序**用陈述句语序;②**时态**:主句现在时,从句按需要;主句过去时,从句用相应的过去时态(客观真理例外,用一般现在时);③**连词**。`,
+`**例**:I don't know where he lives.(not: where does he live)`,
+`⚠ 主句的主语是 I/we 且谓语为 think / believe / suppose 时,否定要转移到主句:I don't think it will rain.`]],
+['7-9','状语从句',[
+`**时间**:when、while、as、before、after、since、until、as soon as;**条件**:if、unless;**原因**:because、since、as;**结果**:so ... that、such ... that;**让步**:although、though、even if;**目的**:so that、in order that。`,
+`**so ... that** 与 **such ... that**:so + 形容词/副词 + that;such + (a/an) + 形容词 + 名词 + that。`,
+`⚠ 状语从句中表将来用一般现在时。not ... until 表示“直到…才”。`]],
+['7-9','定语从句',[
+`**先行词**与**关系词**:指人 who / whom / that;指物 which / that;表所属 whose;表地点 where;表时间 when;表原因 why。`,
+`**只用 that**:先行词是 all、everything、something、nothing、much 等不定代词;先行词被最高级、序数词、only、very 修饰;先行词既有人又有物。`,
+`**只用 which**:非限制性定语从句(有逗号);介词 + which。`,
+`⚠ 关系代词在从句中作主语时,谓语动词的数与先行词一致。`]],
+['7-9','特殊句型',[
+`**祈使句**:动词原形开头,否定用 Don't + do;可加 please。`,
+`**感叹句**:What + (a/an) + 形容词 + 名词 + (主谓)!How + 形容词/副词 + (主谓)!`,
+`**反意疑问句**:前肯后否,前否后肯;I am → aren't I;祈使句附加 will you;Let's → shall we;there be → isn't there。`,
+`**倒装**:so + be/助动词/情态动词 + 主语(也一样);neither / nor + 助动词 + 主语(也不);Not only ... but also(就近原则)。`,
+`**强调句**:It is / was + 被强调部分 + that / who + 其他。`]],
+['7-9','不规则动词表',[
+`**A-A-A**:cut / cut / cut,put / put / put,let / let / let,read / read / read,hurt / hurt / hurt。`,
+`**A-B-B**:buy / bought / bought,bring / brought / brought,teach / taught / taught,catch / caught / caught,feel / felt / felt,keep / kept / kept,leave / left / left,build / built / built,hear / heard / heard,sell / sold / sold,sleep / slept / slept,win / won / won,find / found / found,tell / told / told。`,
+`**A-B-C**:be / was(were) / been,go / went / gone,do / did / done,see / saw / seen,eat / ate / eaten,take / took / taken,give / gave / given,write / wrote / written,speak / spoke / spoken,break / broke / broken,begin / began / begun,sing / sang / sung,drink / drank / drunk,fly / flew / flown,grow / grew / grown,know / knew / known,draw / drew / drawn。`,
+`**A-B-A**:come / came / come,run / ran / run,become / became / become。`]],
+['7-9','阅读与完形技巧',[
+`**阅读**:先读题再读文;细节题回文定位;推断题找依据不过度推测;主旨题看首尾段和重复词;词义猜测看上下文、构词法、同义/反义信号词。`,
+`**完形填空**:先通读全文把握大意;注意上下文逻辑关系词(but、however、so、because);固定搭配与词义辨析;填完再通读检查。`,
+`**七选五/任务型**:先看选项的衔接词和代词(this、that、they),再看空前空后的逻辑关系。`,
+`⚠ 不要因为不认识一个单词就停下来,保持节奏,优先抓关键句。`]],
+['7-9','写作模板',[
+`**书信格式**:Dear ...,/ 正文 / Yours,(署名);正文三段:目的 → 内容 → 期望。`,
+`**常用句型**:I'm writing to + do ...;I would like to ...;In my opinion ...;First of all / Secondly / Finally;What's more;In a word / In conclusion。`,
+`**建议类**:You'd better ...;Why not ...?;It is important to ...;I suggest that you should ...。`,
+`**步骤**:审题(人称、时态、字数)→ 列要点 → 写句子 → 加连接词 → 检查拼写、时态、标点。`]]
+],
+tables:[
+['时态速查',['时态','结构','标志词'],[
+['一般现在','do / does','often, usually, every day'],
+['一般过去','did / 过去式','yesterday, ago, last ...'],
+['一般将来','will do / be going to do','tomorrow, next ...'],
+['现在进行','am/is/are doing','now, at the moment'],
+['过去进行','was/were doing','at that time, while'],
+['现在完成','have/has done','already, yet, for, since'],
+['过去完成','had done','by the end of last ...'],
+['过去将来','would do / was going to do','the next day']]]
+],
+qa:[
+['现在完成时的构成?','have / has + 过去分词。'],
+['“主将从现”是什么意思?','if / when 等引导的时间、条件状语从句中,主句用将来时,从句用一般现在时。'],
+['被动语态的构成?','be + 过去分词。'],
+['stop doing 和 stop to do 的区别?','stop doing 停止做某事;stop to do 停下来去做另一件事。'],
+['宾语从句的语序?','陈述句语序。'],
+['比较级前能用 very 吗?','不能,用 much / a lot / even / still 等。'],
+['I am 的反意疑问句附加部分?','aren\'t I?'],
+['定语从句中必须用 that 的情况?','先行词是不定代词、被最高级/序数词/only 修饰,或既有人又有物。'],
+['so ... that 与 such ... that?','so + 形容词/副词;such + (a/an) + 形容词 + 名词。'],
+['at / on / in 表时间?','at 点钟;on 具体某天;in 月、年、季节、上下午。']
+]},
+'物理':{topics:[
+['八上','机械运动',[
+`**运动与静止**:相对于参照物的位置变化叫机械运动;参照物选择不同,结论不同。`,
+`**速度** v = s/t;单位 m/s、km/h,1 m/s = 3.6 km/h。**匀速直线运动**:速度不变;**平均速度** = 总路程 ÷ 总时间(不是速度的平均值)。`,
+`**长度测量**:读数估读到分度值的下一位,记录要有单位;误差不可避免,可减小(多次测量取平均值),错误可避免。`]],
+['八上','声现象',[
+`声音由**物体振动**产生,传播需要**介质**(真空不能传声);声速:空气(15℃)约 340 m/s,固体 > 液体 > 气体。`,
+`**三要素**:音调(频率)、响度(振幅、距离)、音色(材料、结构)。**超声波**:高于 20000 Hz;**次声波**:低于 20 Hz。`,
+`**噪声控制**:声源处(消声)、传播过程中(隔声)、人耳处(耳塞)。回声测距:s = vt/2。`]],
+['八上','光现象',[
+`**光的直线传播**:影子、小孔成像、日食月食;光速 c = 3×10⁸ m/s(真空)。`,
+`**光的反射**:反射角 = 入射角,三线共面,法线居中;**平面镜成像**:正立、等大的虚像,像与物到镜面距离相等,连线垂直于镜面。`,
+`**光的折射**:光从空气斜射入水(玻璃)中,折射角小于入射角;垂直入射不偏折;光路可逆。`,
+`**光的色散**:白光分解为红橙黄绿蓝靛紫;**色光三原色**:红、绿、蓝;**颜料三原色**:红、黄、蓝(品红、青、黄)。`]],
+['八上','透镜及其应用',[
+`**凸透镜**对光有会聚作用;**凹透镜**对光有发散作用。**焦距** f。`,
+`**成像规律**:u>2f 倒立缩小实像(照相机);u=2f 倒立等大实像;f<u<2f 倒立放大实像(投影仪);u<f 正立放大虚像(放大镜)。`,
+`**口诀**:“一倍焦距分虚实,二倍焦距分大小”;物近像远像变大。**近视眼**:晶状体太厚,用凹透镜矫正;**远视眼**:用凸透镜矫正。`]],
+['八上','物态变化',[
+`**六种变化**:熔化(吸热)、凝固(放热)、汽化(吸热:蒸发、沸腾)、液化(放热)、升华(吸热)、凝华(放热)。`,
+`**晶体**熔化过程温度不变(有熔点);**非晶体**没有固定熔点。**沸腾**:达到沸点并继续吸热,温度不变。`,
+`**生活现象**:雾、露(液化)、霜、雪(凝华)、冰冻衣服变干(升华)、樟脑丸变小(升华)。`]],
+['八上','质量与密度',[
+`**质量**:物体所含物质的多少,不随位置、形状、状态改变。**天平**使用:放平、调零、左物右码。`,
+`**密度** ρ = m/V;水的密度 1.0×10³ kg/m³ = 1 g/cm³。**测固体密度**:用天平测 m,用量筒(排水法)测 V。`,
+`⚠ 密度是物质的特性,与质量、体积无关;冰熔化成水,质量不变,体积变小,密度变大。`]],
+['八下','力与运动',[
+`**力**:物体对物体的作用,力的作用是相互的;三要素:大小、方向、作用点;**弹力**(弹簧测力计)、**重力** G = mg(g = 9.8 N/kg,常取 10 N/kg,方向竖直向下)、**摩擦力**。`,
+`**牛顿第一定律**:一切物体在不受力时,总保持静止或匀速直线运动状态;惯性是物体保持原有运动状态的性质(只与质量有关)。`,
+`**二力平衡**:大小相等、方向相反、作用在同一直线、同一物体上。平衡状态:静止或匀速直线运动。`,
+`**摩擦力**:大小与压力、接触面粗糙程度有关;滑动摩擦力方向与相对运动方向相反。`,
+`⚠ 惯性不是力,不能说“受到惯性”;平衡力与相互作用力的区别:是否作用在同一物体上。`]],
+['八下','压强',[
+`**压强** p = F/S,单位 Pa;增大压强:增大压力或减小受力面积。**液体压强** p = ρgh,同种液体同一深度各方向压强相等。`,
+`**连通器**:茶壶、船闸、锅炉水位计;**大气压**:托里拆利实验测出 1 标准大气压 = 760 mmHg = 1.013×10⁵ Pa;高度越高,大气压越小。`,
+`**流体压强**:流速大的地方压强小(飞机升力、并列行驶的船)。`]],
+['八下','浮力',[
+`**阿基米德原理** F浮 = ρ液 g V排 = G排。**称重法**:F浮 = G − F拉。**平衡法**:漂浮、悬浮 F浮 = G物。`,
+`**物体浮沉**:ρ物 < ρ液 上浮至漂浮;ρ物 = ρ液 悬浮;ρ物 > ρ液 下沉。轮船:增大排水体积;潜水艇:改变自重。`,
+`⚠ 浮力大小只与液体密度和排开液体体积有关,与物体浸没深度无关。`]],
+['八下','功、功率与机械能',[
+`**功** W = Fs(力和距离方向一致);**功率** P = W/t = Fv;**机械效率** η = W有/W总 < 1。`,
+`**杠杆平衡条件** F₁L₁ = F₂L₂;省力杠杆(L₁>L₂,费距离)、费力杠杆(L₁<L₂,省距离)、等臂杠杆。`,
+`**滑轮**:定滑轮(不省力,改变力的方向);动滑轮(省一半力,费距离);滑轮组:F = (G物 + G动)/n,s = nh。`,
+`**机械能** = 动能(质量、速度) + 势能(重力势能:质量、高度;弹性势能:形变);动能与势能可相互转化,只有动能和势能转化时机械能守恒。`,
+`⚠ 使用任何机械都不省功。`]],
+['九上','内能与热机',[
+`**分子热运动**:扩散现象说明分子在不停地做无规则运动;温度越高越剧烈。**内能**:改变方式——做功和热传递(等效)。`,
+`**比热容** c:水的比热容 4.2×10³ J/(kg·℃);热量 Q = cmΔt;燃料燃烧 Q = mq。`,
+`**热机**四冲程:吸气、压缩(机械能→内能)、做功(内能→机械能)、排气;热机效率 η = W有/Q放。`,
+`**能量守恒定律**:能量既不会凭空消灭,也不会凭空产生,只会从一种形式转化为另一种形式,或从一个物体转移到另一个物体,总量不变。`]],
+['九上','电流与电路',[
+`**电荷**:同种电荷相互排斥,异种电荷相互吸引;摩擦起电;**导体**(金属、人体、大地、盐水)、**绝缘体**。`,
+`**串联**:电流处处相等,I = I₁ = I₂;一个断开全断。**并联**:干路电流等于各支路电流之和,I = I₁ + I₂;各支路互不影响。`,
+`**电流表**:串联,“+”进“−”出,不能直接接电源;**电压表**:并联,量程选择由大到小试触。`,
+`**电压**:串联 U = U₁ + U₂;并联 U = U₁ = U₂。**电阻**:与材料、长度、横截面积、温度有关;长度越长、横截面积越小,电阻越大。`]],
+['九上','欧姆定律',[
+`**欧姆定律** I = U/R;导体中的电流跟导体两端的电压成正比,跟导体的电阻成反比。`,
+`**串联电路**:R = R₁ + R₂,分压 U₁:U₂ = R₁:R₂。**并联电路**:1/R = 1/R₁ + 1/R₂,分流 I₁:I₂ = R₂:R₁。`,
+`**伏安法测电阻**:原理 R = U/I;滑动变阻器作用:保护电路、改变电压电流;多次测量取平均值减小误差。`,
+`⚠ 电阻是导体本身的性质,不能说“电阻与电压成正比”。动态电路分析:先判断串并联,再判断电表测量对象。`]],
+['九下','电功与电功率',[
+`**电功** W = UIt = Pt;1 kW·h = 3.6×10⁶ J。**电功率** P = W/t = UI = I²R = U²/R。`,
+`**额定功率**与**实际功率**:灯泡亮度取决于实际功率;实际电压 < 额定电压时 P实 < P额。`,
+`**焦耳定律** Q = I²Rt;电热器、电饭煲是纯电阻电路,电能全部转化为内能。`,
+`**家庭电路**:火线、零线、地线;保险丝(熔断);**安全用电**:不接触低压带电体,不靠近高压带电体;三孔插座的地线接用电器外壳。`]],
+['九下','电与磁',[
+`**磁体**:同名磁极相斥,异名磁极相吸;磁场方向、磁感线(外部从 N 到 S)。**奥斯特实验**:电流周围存在磁场。`,
+`**电磁铁**:电流越大、线圈匝数越多,磁性越强;应用:电磁继电器、电铃。**通电螺线管**极性用右手螺旋定则判断。`,
+`**电动机**:通电导体在磁场中受力(电能→机械能);**发电机**:电磁感应,闭合电路一部分导体做切割磁感线运动产生感应电流(机械能→电能)。`]],
+['九下','能源与信息',[
+`**能源分类**:一次能源(煤、石油、天然气、风、太阳能)与二次能源(电);可再生(太阳能、风能、水能)与不可再生(化石能源、核能)。`,
+`**核能**:核裂变(原子弹、核电站)、核聚变(氢弹、太阳)。**电磁波**:传播不需要介质,真空中 c = 3×10⁸ m/s;波速 = 波长 × 频率(c = λf)。`]],
+["竞赛","运动学进阶:相遇追及与相对运动",["**平均速度** = 总路程 ÷ 总时间(不是速度的平均);往返路程相同、去速 v₁ 回速 v₂ 时,平均速度 = 2v₁v₂/(v₁+v₂)。","**相遇**:相向而行 t = s/(v₁+v₂);**追及**:同向而行 t = s/(v₁−v₂);**相对速度**:同向相减、反向相加。","**过桥 / 火车**:完全通过桥 s = L桥 + L车;人在车上看对面火车,相对速度 = 两车速度之和(迎面)。","**流水行船**:顺水 v = v船 + v水,逆水 v = v船 − v水;船在静水中速度是 (v顺 + v逆)/2。","**图像法**:s-t 图的斜率表示速度,两线交点表示相遇;v-t 图线下面积表示路程。","**回声测距**:s = vt/2;**鸣笛后听到回声**问题:声音走的路程与车走的路程之和等于 2 倍到障碍物的距离(车向障碍物行驶时)。","⚠ 竞赛题常见“多次往返”“相对静止”“参考系转换”,可换参考系把复杂运动变简单(如以水流为参考系)。"]],
+["竞赛","密度与浮力进阶",["**混合物密度**:ρ = (m₁ + m₂)/(V₁ + V₂);等质量混合:ρ = 2ρ₁ρ₂/(ρ₁+ρ₂);等体积混合:ρ = (ρ₁+ρ₂)/2。","**空心判断**:比较密度、体积或质量;空心部分体积 V空 = V总 − m/ρ物。","**浮力四种求法**:称重法 F浮 = G − F;压力差法;阿基米德原理 F浮 = ρ液gV排;平衡法(漂浮悬浮 F浮 = G)。","**冰块熔化**:冰漂浮于水面,熔化后水面**不变**;冰中含石块 / 木块等情况,看沉浮变化分析。**液面升降**:Δh = ΔV排/S容。","**密度计**:漂浮,F浮 = G 不变,液体密度越大,浸入越浅(刻度上小下大)。**潜水艇**靠改变自身重力实现沉浮。","**浸入深度**与浮力:未浸没前 V排 增大,浮力增大;浸没后浮力不变。","**容器底受力**:柱形容器中,液体对容器底压力 F = G液(竖直壁);放入漂浮物后增加的压力 = 物体重力。","⚠ 注意“物体放入后液体是否溢出”“是否沉底受支持力”;称重法 F拉 变小是浮力引起的。"]],
+["竞赛","压强进阶",["**固体压强**:p = F/S;叠放物体分别分析:对地面压力等于总重力,受力面积是接触面积。**柱体压强** p = ρgh(均匀柱体可用)。","**液体压强**:p = ρgh(h 是深度);液体对容器底部的压力 F = pS,不一定等于液体重力(上宽下窄 / 上窄下宽)。","**连通器**:同种液体静止时,各容器液面相平;U 形管两侧不同液体:ρ₁h₁ = ρ₂h₂(同一水平面压强相等)。","**帕斯卡定律**(液压机):F₁/S₁ = F₂/S₂;**大气压**:托里拆利实验 p₀ = ρ水银gh,约 76 cm 汞柱,≈ 1.01×10⁵ Pa,可支持约 10.3 m 水柱。","**流体压强与流速**:流速大压强小(飞机升力、喷雾器、并列行驶的船相吸)。","**抽气吸盘 / 吸管**:利用大气压,压强差 Δp 产生作用力 F = ΔpS。","⚠ 计算压强先判断是固体还是液体,先求压力再求压强(固体),先求压强再求压力(液体)。"]],
+["竞赛","杠杆、滑轮与机械效率",["**杠杆**:F₁L₁ = F₂L₂;**最小力**:使动力臂最长(支点到作用点的连线为力臂);**动态平衡**:分析力臂变化(如缓慢抬起木杆,重力力臂变化)。","**滑轮组**:n 为承担物重的绳子段数;F = (G物 + G动)/n(不计绳重摩擦),s = nh,v绳 = nv物。","**机械效率**:η = W有/W总 = G物h/(Fs) = G物/(nF)(滑轮组);增大物重或减轻动滑轮重可提高效率。**斜面**:η = Gh/(Fs),F = (Gh + f s)/s。","**功率**:P = W/t = Fv;汽车匀速行驶 F = f,P = fv。","**功的原理**:使用任何机械都不省功。","**多级机械组合**:先分析每个机械的受力,再逐级计算;**浮力 + 杠杆**综合题:先求浮力,再按杠杆平衡求解。","⚠ 动滑轮重、摩擦、绳重是否忽略,注意条件;计算有用功要与目的对应(提升物体 W有 = Gh)。"]],
+["竞赛","热学进阶",["**热量**:Q = cmΔt;**燃料热值**:Q = mq(固液),Q = Vq(气体);**热平衡方程**:Q吸 = Q放(无热损失)。","**混合温度**:t = (c₁m₁t₁ + c₂m₂t₂)/(c₁m₁ + c₂m₂)(两物体热平衡后的末温)。","**热机效率**:η = W有/Q放 = W有/(mq);**加热效率**:η = Q吸/Q放。","**比热容**:水的比热容大(4.2×10³ J/(kg·℃)),所以调节气温、作冷却剂和取暖;沙石比热容小,温度变化快。","**熔化与凝固图像**:晶体有水平段(熔点);沸腾图像:水平段对应沸点;吸热但温度不升的过程。**蒸发**:吸热致冷;影响因素:温度、表面积、通风。","**物态变化应用**:冰块使温度降低(熔化吸热)、干冰(升华吸热)、高压锅(沸点随气压升高)。","⚠ 热量计算要注意温度变化量 Δt 的取法,以及“升高到”与“升高了”的区别。"]],
+["竞赛","光学进阶",["**平面镜成像**:像与物到镜面距离相等、连线垂直镜面、等大正立虚像;人走近镜子,**像的大小不变**;人以速度 v 靠近镜面,像相对人的速度为 2v。**全身镜**:镜高至少为人身高的一半,与距离无关。","**光路作图**:利用像与物对称、光路可逆;**小孔成像**:倒立实像,像的大小与物距像距有关。","**凸透镜成像公式**(竞赛常用):1/u + 1/v = 1/f;放大率 m = v/u。**成实像时物与像的最小距离** = 4f(此时 u = v = 2f)。","**像的移动**:物体靠近透镜(u 减小,在 u>f 时),像远离透镜,像变大;**遮挡透镜一部分**:仍成完整的像,亮度变暗。","**透镜组合**:先对第一个透镜成像,所成像作为第二个透镜的物。","**折射**:光从空气斜射入水中,折射角小于入射角;**视深**:水中物体看起来变浅;**光的色散与物体颜色**:不透明物体的颜色由反射的色光决定,透明物体的颜色由透过的色光决定。","⚠ 光路问题必须画图,标清法线、入射角、反射角、折射角。"]],
+["竞赛","电学进阶(一):电路分析与等效电阻",["**串联**:I 相等,U 与 R 成正比分压;**并联**:U 相等,I 与 R 成反比分流;并联总电阻 R = R₁R₂/(R₁+R₂);n 个相同电阻 R₀ 并联 R = R₀/n。","**等效电阻**:电流表看作导线,电压表看作断路(理想);短路的电阻可去掉;**对称电路**中等电势点可连接或断开;**桥式电路**平衡时中间支路无电流。","**无限网络**:利用自相似性列方程求等效电阻;**立方体电路**:利用对称性求相邻顶点、面对角线、体对角线间的电阻。","**故障判断**:电流表无示数、电压表有示数 → 与电压表并联的部分断路;灯不亮且电流表有示数 → 灯短路 / 实际功率太小。","**动态电路**:滑片移动 → 总电阻变化 → 总电流 → 各部分电压电流功率;**电表示数比值**的变化,看比值是否等于某个定值电阻。","**电表改装**:电流表并联分流电阻扩大量程;电流表串联分压电阻改装成电压表。","⚠ 先画等效电路再列方程;电表是否理想,要看题设;开关闭合断开前后电路结构不同。"]],
+["竞赛","电学进阶(二):电功率与电源",["**电功率**:P = UI = I²R = U²/R;串联时 P 与 R 成正比;并联时 P 与 R 成反比。**额定值**:灯泡电阻 R = U额²/P额(忽略温度影响),实际功率 P实 = U实²/R。","**电热**:Q = I²Rt;非纯电阻电路(电动机):P总 = UI,P热 = I²R,P机械 = UI − I²R。","**电源有内阻**:U路 = E − Ir;外电阻等于内阻时输出功率最大 P最大 = E²/(4r)。","**最大功率问题**:定值电阻 R₀ 与滑动变阻器 R 串联,当 R = R₀ 时,滑动变阻器的功率最大 P = U²/(4R₀)。","**两灯串并联**:额定电压相同、功率不同的灯串联,功率小的灯电阻大、更亮(串联时);并联时功率大的灯更亮。","**测电阻**:伏安法(内接 / 外接带来的误差);**等效替代法**、**双电流表**、**双电压表**法;**测小灯泡功率**:调节滑动变阻器使电压为额定值。","**家庭电路**:用电器总功率不能超过电能表允许值(P ≤ UI);熔丝选择:额定电流略大于正常工作电流。","⚠ 灯泡电阻随温度变化,题目若明确“不考虑温度影响”才能当定值。"]],
+["竞赛","竞赛解题方法与易错",["**控制变量法**、**等效替代法**、**转换法**、**类比法**、**图像法**(U-I、s-t、v-t、F-L)、**估算法**(密度、功率、质量估算:成年人质量约 60 kg、一层楼高约 3 m、人步行速度约 1.1 m/s)。","**假设法与极端法**:假设某量为零或无穷大判断趋势;**比例法**:涉及多个变量的比例关系,抓不变量(如压力、电压、电流)。","**量纲分析**:检查结果的单位是否符合物理量,是排错的利器。","**受力分析顺序**:先重力,再弹力(拉、压、支持),再摩擦力;画出受力示意图。","**综合题思路**:先定性分析(判断状态),再列方程(平衡、守恒),最后计算并检验是否合理。","⚠ 竞赛题表述较长,先画图、标出已知量,再选对公式;注意单位统一(g、kg,cm、m,h、s)。"]]
+],
+tables:[
+['物理公式速查',['物理量','公式','单位/备注'],[
+['速度','v = s/t','m/s'],
+['密度','ρ = m/V','kg/m³;水 1.0×10³'],
+['重力','G = mg','g = 10 N/kg(或 9.8)'],
+['压强','p = F/S;p = ρgh','Pa'],
+['浮力','F浮 = ρ液gV排;F浮 = G − F拉','N'],
+['功 / 功率','W = Fs;P = W/t = Fv','J / W'],
+['机械效率','η = W有/W总','小于 1'],
+['杠杆','F₁L₁ = F₂L₂',''],
+['热量','Q = cmΔt;Q = mq','水 c = 4.2×10³ J/(kg·℃)'],
+['欧姆定律','I = U/R','A、V、Ω'],
+['电功率','P = UI = I²R = U²/R','W'],
+['电功 / 电热','W = UIt;Q = I²Rt','J']]],
+["常用物理常量表",["常量","数值"],[["水的密度","1.0×10³ kg/m³"],["冰的密度","0.9×10³ kg/m³"],["酒精、煤油密度","0.8×10³ kg/m³"],["铝 / 铁 / 铜密度","2.7×10³ / 7.9×10³ / 8.9×10³ kg/m³"],["水银密度","13.6×10³ kg/m³"],["空气密度","约 1.29 kg/m³"],["水的比热容","4.2×10³ J/(kg·℃)"],["煤油、冰的比热容","2.1×10³ J/(kg·℃)"],["铝 / 铁 / 铜比热容","0.88×10³ / 0.46×10³ / 0.39×10³ J/(kg·℃)"],["汽油热值","约 4.6×10⁷ J/kg"],["光速 / 声速","3×10⁸ m/s / 340 m/s(15℃ 空气)"],["标准大气压","1.01×10⁵ Pa = 76 cm 汞柱 ≈ 10.3 m 水柱"],["g","9.8 N/kg(常取 10 N/kg)"],["单位换算","1 kW·h = 3.6×10⁶ J;1 m/s = 3.6 km/h;1 L = 10⁻³ m³"]]],
+["竞赛物理公式速查",["内容","公式"],[["平均速度 / 往返","v = s总/t总;v = 2v₁v₂/(v₁+v₂)"],["相遇 / 追及","t = s/(v₁+v₂);t = s/(v₁−v₂)"],["混合密度","ρ = (m₁+m₂)/(V₁+V₂)"],["浮力","F浮 = ρ液gV排 = G − F"],["液体压强 / 液压机","p = ρgh;F₁/S₁ = F₂/S₂"],["杠杆 / 滑轮组","F₁L₁ = F₂L₂;F = (G+G动)/n,s = nh"],["机械效率","η = W有/W总 = G/(nF)"],["热量 / 热平衡","Q = cmΔt;Q吸 = Q放"],["透镜公式","1/u + 1/v = 1/f;m = v/u"],["并联电阻","R = R₁R₂/(R₁+R₂)"],["电功率 / 电热","P = UI = I²R = U²/R;Q = I²Rt"],["最大功率","R = R₀ 时 P最大 = U²/(4R₀)"]]]
+],
+qa:[
+['声音在真空中能传播吗?','不能,声音传播需要介质。'],
+['凸透镜成像规律(u>2f)?','倒立、缩小的实像,应用:照相机。'],
+['阿基米德原理?','浸在液体中的物体受到的浮力等于它排开液体所受的重力 F浮=ρ液gV排。'],
+['牛顿第一定律内容?','一切物体在没有受到力的作用时,总保持静止状态或匀速直线运动状态。'],
+['串联电路电流、电压规律?','电流处处相等;总电压等于各部分电压之和。'],
+['并联电路电流、电压规律?','干路电流等于各支路电流之和;各支路电压相等。'],
+['杠杆平衡条件?','动力×动力臂 = 阻力×阻力臂,即 F₁L₁=F₂L₂。'],
+['电动机与发电机原理区别?','电动机:通电导体在磁场中受力;发电机:电磁感应。'],
+['水的比热容?','4.2×10³ J/(kg·℃)。'],
+['液体压强公式?','p = ρgh。']
+]},
+'化学':{topics:[
+['九上','物质的变化与性质',[
+`**物理变化**:没有新物质生成(形状、状态改变);**化学变化**:有新物质生成,常伴随发光放热、颜色变化、沉淀、气体生成。`,
+`**物理性质**:颜色、状态、气味、熔点、沸点、密度、硬度、溶解性、导电性;**化学性质**:可燃性、氧化性、还原性、稳定性、酸碱性。`,
+`**常见仪器**:试管、烧杯、酒精灯、集气瓶、锥形瓶、量筒、托盘天平、漏斗、玻璃棒。**基本操作**:取用药品(“三不”:不尝、不闻、不摸)、加热、过滤。`,
+`⚠ 酒精灯用外焰加热;用完用灯帽盖灭,不能吹灭;不能向燃着的酒精灯里添加酒精。`]],
+['九上','空气与氧气',[
+`**空气成分**(体积分数):N₂ 78%、O₂ 21%、稀有气体 0.94%、CO₂ 0.03%、其他 0.03%。`,
+`**氧气性质**:无色无味,不易溶于水,密度比空气略大;助燃性、氧化性。**燃烧现象**:硫(蓝紫色火焰,在空气中淡蓝色)、铁丝(火星四射,生成黑色固体)、红磷(大量白烟)、镁(耀眼白光)。`,
+`**实验室制氧气**:①2H₂O₂ =(MnO₂)= 2H₂O + O₂↑;②2KMnO₄ =(△)= K₂MnO₄ + MnO₂ + O₂↑;③2KClO₃ =(MnO₂,△)= 2KCl + 3O₂↑。`,
+`**催化剂**:改变反应速率,而本身的质量和化学性质在反应前后不变。**收集**:排水法(纯净)、向上排空气法(干燥);验满用带火星的木条放在瓶口。`,
+`⚠ 加热高锰酸钾试管口要放一团棉花;试管口略向下倾斜;实验结束先撤导管后熄灯。铁丝燃烧瓶底放少量水或细沙。`]],
+['九上','水与自然界',[
+`**水的净化**:沉淀、过滤、吸附(活性炭)、蒸馏(净化程度最高);**硬水**(含较多可溶性钙镁化合物)用**肥皂水**区分,泡沫少的是硬水;煮沸可降低硬度。`,
+`**电解水**:2H₂O =(通电)= 2H₂↑ + O₂↑;正极氧气、负极氢气,体积比 1:2(“正氧负氢,氢二氧一”);说明水由氢、氧元素组成。`,
+`**氢气**:可燃性,点燃前必须验纯;燃烧产物只有水。`]],
+['九上','分子、原子与元素',[
+`**分子**:保持物质化学性质的最小粒子;**原子**:化学变化中的最小粒子;化学变化中分子可分,原子不可分。`,
+`**原子结构**:原子核(质子 + 中子) + 核外电子;质子数 = 核电荷数 = 核外电子数;**离子**:得失电子形成(阳离子失电子,阴离子得电子)。`,
+`**元素**:具有相同质子数(核电荷数)的一类原子的总称。地壳中含量前四位:O、Si、Al、Fe。`,
+`**元素周期表**:原子序数 = 质子数;横行是周期,纵行是族。最外层电子数 < 4 易失电子,> 4 易得电子,= 8(氦为 2)为稳定结构。`]],
+['九上','化学式与化合价',[
+`**常见化合价**:K、Na、H、Ag +1;Ca、Mg、Ba、Zn、Cu(常见)+2;Al +3;Fe +2/+3;Cl −1(氯化物);O −2;S −2。`,
+`**原子团**:OH⁻(−1)、NO₃⁻(−1)、SO₄²⁻(−2)、CO₃²⁻(−2)、NH₄⁺(+1)、PO₄³⁻(−3)。`,
+`**化学式书写**:正价前负价后,化合价代数和为 0;**相对分子质量**、**元素质量比**、**质量分数**:某元素质量分数 = (该元素相对原子质量 × 原子个数 ÷ 相对分子质量) × 100%。`,
+`⚠ 单质中元素化合价为 0。`]],
+['九上','质量守恒定律与化学方程式',[
+`**质量守恒定律**:参加化学反应的各物质的质量总和 = 反应后生成的各物质的质量总和。原因:反应前后原子的种类、数目、质量不变。`,
+`**方程式书写**:左写反应物,右写生成物;配平(使两边各原子数相等);注明条件和气体↑、沉淀↓符号。`,
+`**化学方程式的含义**:质的方面(反应物、生成物、条件);量的方面(粒子个数比、质量比)。`,
+`**计算步骤**:设 → 写 → 找 → 列 → 答;代入的是**纯净物**的质量。`,
+`⚠ 有气体生成的实验验证质量守恒,要在**密闭容器**中进行。`]],
+['九上','碳和碳的氧化物',[
+`**碳单质**:金刚石(硬度大)、石墨(软、导电)、C₆₀;物理性质不同是因为碳原子排列方式不同。**化学性质**:稳定性、可燃性、还原性(C + 2CuO =(高温)= 2Cu + CO₂↑)。`,
+`**实验室制 CO₂**:CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑;固液常温型,向上排空气法收集;验满:燃着的木条放在瓶口;**检验**:通入澄清石灰水变浑浊。`,
+`**CO₂ 性质**:不燃烧也不支持燃烧,密度比空气大;与水反应生成碳酸(CO₂ + H₂O = H₂CO₃)。**用途**:灭火、温室肥料、干冰人工降雨。`,
+`**CO**:有毒(与血红蛋白结合)、可燃(2CO + O₂ =(点燃)= 2CO₂)、还原性(3CO + Fe₂O₃ =(高温)= 2Fe + 3CO₂)。`]],
+['九上','燃料与燃烧',[
+`**燃烧条件**:可燃物、与氧气(空气)接触、温度达到着火点,三者缺一不可。**灭火原理**:清除可燃物、隔绝氧气、降温到着火点以下。`,
+`**化石燃料**:煤、石油、天然气(主要成分甲烷 CH₄:CH₄ + 2O₂ =(点燃)= CO₂ + 2H₂O);**新能源**:氢能、太阳能、风能、地热能。`,
+`⚠ 可燃性气体点燃前要验纯(甲烷、氢气、一氧化碳);煤气泄漏不要开灯,先关阀开窗。`]],
+['九下','金属与金属材料',[
+`**金属性质**:有金属光泽、导电导热、延展性;合金(生铁、钢)硬度比纯金属大、熔点低、抗腐蚀。`,
+`**金属活动性顺序**:K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au。**规律**:前面的金属能置换出酸中的氢(不用浓硫酸、硝酸);前面的金属能把后面的金属从其盐溶液中置换出来(K、Ca、Na 除外)。`,
+`**铁的冶炼**:3CO + Fe₂O₃ =(高温)= 2Fe + 3CO₂。**铁生锈**:铁与氧气、水共同作用;防锈:涂油漆、镀金属、保持干燥。`,
+`**置换反应**:单质 + 化合物 → 新单质 + 新化合物,如 Fe + CuSO₄ = FeSO₄ + Cu;Zn + H₂SO₄ = ZnSO₄ + H₂↑。`]],
+['九下','溶液',[
+`**溶液**:均一、稳定的混合物;溶质 + 溶剂;水是最常见的溶剂。**溶解时**:NaOH、浓硫酸放热,NH₄NO₃ 吸热,NaCl 温度变化不明显。`,
+`**饱和溶液**:一定温度下、一定量溶剂里不能再溶解该溶质的溶液;**溶解度**:一定温度下,100 g 溶剂里达到饱和时溶解的溶质质量。`,
+`**溶质质量分数** = 溶质质量 ÷ 溶液质量 × 100%;**稀释**:稀释前后溶质质量不变。**配制溶液**步骤:计算、称量(量取)、溶解、装瓶贴标签。`,
+`⚠ 溶解度曲线:大多数固体溶解度随温度升高增大(KNO₃ 明显),NaCl 变化不大,Ca(OH)₂ 随温度升高而减小。`]],
+['九下','酸、碱、盐',[
+`**酸**(H⁺ + 酸根):使紫色石蕊变红、无色酚酞不变色;与活泼金属、金属氧化物、碱、某些盐反应。**浓硫酸**:吸水性、腐蚀性,稀释时酸入水并不断搅拌。`,
+`**碱**(金属离子 + OH⁻):使紫色石蕊变蓝、酚酞变红;NaOH 俗名烧碱、火碱、苛性钠,易潮解;Ca(OH)₂ 俗名熟石灰、消石灰。`,
+`**中和反应**:酸 + 碱 = 盐 + 水,如 NaOH + HCl = NaCl + H₂O;应用:改良酸性土壤、治疗胃酸过多。`,
+`**pH**:7 中性,< 7 酸性,> 7 碱性;用 pH 试纸测定,不能先润湿。`,
+`**常见盐**:NaCl(食盐)、Na₂CO₃(纯碱、苏打)、NaHCO₃(小苏打)、CaCO₃(大理石、石灰石)。`,
+`**复分解反应**条件:生成沉淀、气体或水。**溶解性口诀**:钾钠铵盐硝酸盐都可溶;盐酸盐除氯化银;硫酸盐除硫酸钡;碳酸盐、碱大多不溶(钾钠钡溶、钙微溶)。`]],
+['九下','物质检验与化学与生活',[
+`**离子检验**:CO₃²⁻(加稀盐酸,产生气体通入澄清石灰水变浑浊);Cl⁻(AgNO₃ + 稀硝酸,白色沉淀);SO₄²⁻(Ba²⁺ + 稀硝酸,白色沉淀);NH₄⁺(与碱共热,产生使湿润红色石蕊试纸变蓝的气体)。`,
+`**六大营养素**:蛋白质、糖类、油脂、维生素、无机盐、水;**化肥**:氮肥(叶)、磷肥(根、果)、钾肥(茎、抗倒伏)。`,
+`**环境保护**:温室效应(CO₂)、酸雨(SO₂、NO₂)、白色污染(塑料);**化学元素与健康**:缺钙(骨质疏松)、缺铁(贫血)、缺碘(甲状腺肿大)、缺锌(发育不良)。`]]
+],
+tables:[
+['重要化学方程式',['反应','方程式'],[
+['过氧化氢制氧','2H₂O₂ =(MnO₂)= 2H₂O + O₂↑'],
+['电解水','2H₂O =(通电)= 2H₂↑ + O₂↑'],
+['氢气燃烧','2H₂ + O₂ =(点燃)= 2H₂O'],
+['碳燃烧','C + O₂ =(点燃)= CO₂'],
+['铁丝燃烧','3Fe + 2O₂ =(点燃)= Fe₃O₄'],
+['红磷燃烧','4P + 5O₂ =(点燃)= 2P₂O₅'],
+['实验室制 CO₂','CaCO₃ + 2HCl = CaCl₂ + H₂O + CO₂↑'],
+['CO₂ 检验','CO₂ + Ca(OH)₂ = CaCO₃↓ + H₂O'],
+['湿法炼铜','Fe + CuSO₄ = FeSO₄ + Cu'],
+['炼铁','3CO + Fe₂O₃ =(高温)= 2Fe + 3CO₂'],
+['中和反应','NaOH + HCl = NaCl + H₂O'],
+['碳酸钠与盐酸','Na₂CO₃ + 2HCl = 2NaCl + H₂O + CO₂↑'],
+['NaOH 吸收 CO₂','2NaOH + CO₂ = Na₂CO₃ + H₂O']]]
+],
+qa:[
+['空气中氧气的体积分数?','约 21%。'],
+['电解水正负极产物及体积比?','正极氧气、负极氢气,体积比 1:2。'],
+['燃烧的三个条件?','可燃物、与氧气接触、温度达到着火点。'],
+['金属活动性顺序?','K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au。'],
+['如何检验二氧化碳?','通入澄清石灰水,变浑浊。'],
+['稀释浓硫酸的操作?','把浓硫酸沿器壁缓慢倒入水中,并用玻璃棒不断搅拌。'],
+['质量守恒定律的微观原因?','反应前后原子的种类、数目、质量都不变。'],
+['pH 与酸碱性关系?','pH<7 酸性,=7 中性,>7 碱性。'],
+['硬水和软水怎么区分?','加肥皂水,泡沫少、浮渣多的是硬水。'],
+['催化剂的特点?','改变反应速率,自身质量和化学性质在反应前后不变。']
+]},
+'生物':{topics:[
+['七上','生物与生物圈',[
+`**生物的特征**:需要营养、能呼吸、能排出废物、能对外界刺激作出反应、能生长和繁殖、具有遗传和变异、由细胞构成(病毒除外)。`,
+`**生态系统**:生物部分(生产者——绿色植物;消费者——动物;分解者——细菌、真菌) + 非生物部分(阳光、空气、水、温度、土壤等)。`,
+`**食物链**:从生产者开始,箭头指向捕食者(如 草 → 兔 → 狐),不含分解者和非生物部分。**能量流动**:单向流动、逐级递减(约 10%~20% 传给下一营养级)。`,
+`**生物圈**:地球上所有生物及其生存环境的总和,包括大气圈底部、水圈大部、岩石圈表面。**生物富集**:有毒物质沿食物链逐级积累,营养级越高含量越多。`,
+`⚠ 生态系统具有一定的**自我调节能力**,但有限;食物链中任一环节改变都会影响整体。`]],
+['七上','细胞是生命活动的基本单位',[
+`**显微镜**:放大倍数 = 目镜倍数 × 物镜倍数;先低倍后高倍;对光用低倍物镜;下降镜筒眼睛看物镜(防压碎装片),上升镜筒眼睛看目镜;高倍镜下只能调**细准焦螺旋**。`,
+`成像是**倒像**(上下左右都颠倒):装片偏哪个方向,就向哪个方向移动才能使物像移到视野中央。`,
+`**植物细胞**:细胞壁、细胞膜、细胞质、细胞核、液泡、叶绿体(部分);**动物细胞**:无细胞壁、液泡和叶绿体。**细胞膜**控制物质进出;**细胞核**含遗传物质;**线粒体**(呼吸作用、能量转换器)、**叶绿体**(光合作用)。`,
+`**细胞分裂**:细胞核先分裂,细胞质再分,形成两个新细胞(遗传物质先复制再均分);**细胞分化**形成不同**组织**(上皮、肌肉、神经、结缔)。**结构层次**:细胞 → 组织 → 器官 → 系统 → 人体;植物:细胞 → 组织 → 器官 → 植物体(无系统)。`,
+`⚠ 细胞分裂使细胞数目增多,细胞生长使体积增大,细胞分化形成不同组织。`]],
+['七上','绿色植物的生活',[
+`**种子萌发条件**:外界——适宜温度、一定水分、充足空气;自身——胚完整且有生命力、度过休眠期、有供胚发育的营养物质。`,
+`**种子结构**:双子叶植物(种皮、胚[胚芽、胚轴、胚根、子叶]);单子叶植物还有**胚乳**(营养贮存在胚乳)。胚根发育成根,胚芽发育成茎和叶。`,
+`**光合作用**:二氧化碳 + 水 →(光、叶绿体)→ 有机物(淀粉) + 氧气;场所叶绿体,条件光;**呼吸作用**:有机物 + 氧气 → 二氧化碳 + 水 + 能量;场所线粒体,时时刻刻都在进行。`,
+`**蒸腾作用**:水分以气体状态从叶片**气孔**散失(气孔由保卫细胞控制);作用:拉动水分运输、降低叶片温度、促进水循环。`,
+`**根的吸水**:根尖成熟区(根毛区)吸收水分和无机盐;**导管**运输水和无机盐(自下而上),**筛管**运输有机物(自上而下)。`,
+`⚠ 验证光合作用的实验步骤:暗处理 → 光照 → 酒精脱色(水浴加热) → 滴碘液 → 观察(变蓝说明有淀粉)。`]],
+['七下','人体的营养与消化',[
+`**六大营养素**:糖类(主要供能)、脂肪(备用能源)、蛋白质(构建和修复)、维生素、无机盐、水。**缺乏症**:缺维生素 A(夜盲症)、B₁(脚气病)、C(坏血病)、D(佝偻病);缺钙(骨质疏松)、铁(贫血)、碘(甲状腺肿大)。`,
+`**消化系统**:消化道(口腔、咽、食道、胃、小肠、大肠、肛门)和消化腺(唾液腺、胃腺、肝脏、胰腺、肠腺)。`,
+`**消化过程**:口腔(唾液淀粉酶把淀粉分解为麦芽糖)→ 胃(胃液初步消化蛋白质)→ **小肠**(消化和吸收的主要场所;胆汁乳化脂肪,胰液、肠液消化糖类、蛋白质、脂肪)。`,
+`**小肠适于吸收**:长(5~6 米)、有皱襞和小肠绒毛(表面积大)、绒毛壁和毛细血管壁薄(一层上皮细胞)。`]],
+['七下','人体的呼吸与血液循环',[
+`**呼吸道**:鼻、咽、喉、气管、支气管(清洁、温暖、湿润空气);**肺**是气体交换的场所,**肺泡**壁薄(一层细胞)、外包毛细血管。`,
+`**呼吸运动**:吸气时肋间肌、膈肌收缩,胸廓扩大,肺内气压低于外界;呼气时相反。`,
+`**血液**:血浆(运载血细胞、运输养料和废物)、红细胞(含血红蛋白,运输氧)、白细胞(吞噬病菌,防御)、血小板(止血、凝血)。`,
+`**血管**:动脉(壁厚、弹性大、血流快、把血液送出心脏)、静脉(有瓣膜,把血液送回心脏)、毛细血管(壁薄、管径小、红细胞单行通过,物质交换场所)。`,
+`**心脏**:四腔(左右心房、左右心室),心室壁比心房厚,左心室壁最厚。**体循环**:左心室 → 主动脉 → 全身 → 上下腔静脉 → 右心房;**肺循环**:右心室 → 肺动脉 → 肺 → 肺静脉 → 左心房(动脉血变静脉血、静脉血变动脉血)。`,
+`⚠ 动脉里不一定流动脉血(如肺动脉流静脉血)。输血以输同型血为原则;O 型为万能输血者(只在紧急情况)。`]],
+['七下','人体内废物的排出与神经、内分泌',[
+`**泌尿系统**:肾脏(形成尿液)、输尿管、膀胱、尿道。**肾单位** = 肾小体(肾小球 + 肾小囊) + 肾小管;**肾小球滤过**(形成原尿)、**肾小管重吸收**(葡萄糖全部被吸收)→ 尿液。`,
+`**神经调节**:基本方式是**反射**,结构基础是**反射弧**:感受器 → 传入神经 → 神经中枢 → 传出神经 → 效应器(缺一不可)。**条件反射**需大脑皮层参与(如望梅止渴),**非条件反射**生来就有(如膝跳反射)。`,
+`**激素调节**:生长激素(幼年缺乏患侏儒症,过多患巨人症)、甲状腺激素(缺碘患大脖子病,幼年缺乏患呆小症)、胰岛素(缺乏患糖尿病)。`,
+`**眼和耳**:视觉形成在大脑皮层;近视由晶状体过度变凸,用凹透镜矫正。`]],
+['八上','动物的类群与行为',[
+`**无脊椎动物**:腔肠动物(水螅)、扁形动物(涡虫)、线形动物(蛔虫)、环节动物(蚯蚓)、软体动物(蜗牛)、节肢动物(昆虫、蜘蛛;体表有外骨骼)。`,
+`**脊椎动物**:鱼类(鳃呼吸、用鳍游泳)、两栖类(幼体鳃、成体肺和皮肤)、爬行类(体表覆盖鳞片或甲,卵生)、鸟类(体表羽毛、前肢变翼、气囊辅助呼吸)、哺乳类(胎生哺乳、体温恒定)。`,
+`**动物行为**:先天性行为(生来就有)、学习行为(通过生活经验和学习获得);社会行为(分工合作、等级,如蜜蜂、蚂蚁)。`,
+`⚠ 蝙蝠是哺乳动物,鲸是哺乳动物,不是鱼。`]],
+['八上','细菌、真菌、病毒与生物多样性',[
+`**细菌**:单细胞,无成形细胞核(原核生物),靠分裂繁殖;**真菌**:有成形细胞核(酵母菌单细胞,霉菌、蘑菇多细胞),孢子繁殖。`,
+`**病毒**:无细胞结构,由蛋白质外壳和内部遗传物质组成,只能寄生在活细胞里;分为动物、植物、细菌(噬菌体)病毒。`,
+`**应用**:酿酒、制作酸奶泡菜(乳酸菌无氧发酵)、发面(酵母菌)、抗生素;**分类单位**:界、门、纲、目、科、属、种(最基本单位是种,越小相似度越高)。`,
+`**生物多样性**:物种多样性、遗传(基因)多样性、生态系统多样性;**保护**:就地保护(自然保护区,最有效)、迁地保护、法制教育。`]],
+['八下','生物的生殖、发育与遗传',[
+`**无性生殖**:不经两性生殖细胞结合,如扦插、嫁接(接穗与砧木的形成层要紧密结合)、组织培养;**有性生殖**:经过精子和卵细胞结合形成受精卵。`,
+`**昆虫发育**:完全变态(卵 → 幼虫 → 蛹 → 成虫,如家蚕、蝴蝶);不完全变态(卵 → 若虫 → 成虫,如蝗虫、蟋蟀);**两栖类**:体外受精、变态发育;**鸟类**:卵黄(营养)、胚盘(发育成胚胎)。`,
+`**人的生殖**:受精卵在输卵管形成,在子宫内膜着床,通过胎盘和脐带与母体进行物质交换;**青春期**:身高体重突增,性发育和性成熟。`,
+`**遗传物质**:染色体由 DNA 和蛋白质组成;**基因**是有遗传效应的 DNA 片段;人体体细胞有 23 对(46 条)染色体,生殖细胞 23 条;**性别决定**:男性 XY、女性 XX,生男生女机会均等(1:1)。`,
+`**显性与隐性**:显性基因(大写 A)控制显性性状,隐性基因(小写 a);Aa 表现显性;aa 才表现隐性;近亲结婚后代患遗传病概率增大。`,
+`⚠ 变异分可遗传变异(遗传物质改变)和不可遗传变异(环境引起)。`]],
+['八下','生物的进化与健康地生活',[
+`**进化证据**:化石(越古老越简单低等、越晚近越复杂高等);**达尔文自然选择**:过度繁殖、生存斗争、遗传变异、适者生存。人类起源于**森林古猿**。`,
+`**传染病**:三个环节——传染源、传播途径、易感人群;预防措施:控制传染源、切断传播途径、保护易感人群。`,
+`**免疫**:非特异性免疫(皮肤黏膜、杀菌物质和吞噬细胞)与特异性免疫(抗体和淋巴细胞,针对特定病原体);**疫苗**属抗原,可刺激产生抗体。`,
+`**艾滋病**:HIV 通过血液、性接触、母婴传播,不会通过握手、共餐、蚊虫叮咬传播。**安全用药**:OTC(非处方药)、遵医嘱;**急救**:120、心肺复苏、止血。`,
+`⚠ 健康的生活方式:合理营养、坚持锻炼、不吸烟、不酗酒、拒绝毒品、心理健康。`]]
+],
+tables:[
+['光合作用与呼吸作用对比',['比较','光合作用','呼吸作用'],[
+['场所','叶绿体','线粒体(所有活细胞)'],
+['原料','二氧化碳、水','有机物、氧气'],
+['产物','有机物、氧气','二氧化碳、水'],
+['能量','储存能量(光能→化学能)','释放能量'],
+['条件','有光','有光无光均可']]],
+['人体八大系统',['系统','功能'],[
+['运动系统','运动、支持、保护'],['消化系统','消化食物、吸收营养'],['呼吸系统','气体交换'],['循环系统','运输物质'],
+['泌尿系统','排出废物'],['神经系统','调节(反射)'],['内分泌系统','激素调节'],['生殖系统','繁衍后代']]]
+],
+qa:[
+['光合作用的场所和原料?','叶绿体;二氧化碳和水。'],
+['呼吸作用的场所?','线粒体。'],
+['食物链的起点是什么?','生产者(绿色植物)。'],
+['消化和吸收的主要场所?','小肠。'],
+['反射弧包括哪五部分?','感受器、传入神经、神经中枢、传出神经、效应器。'],
+['人体体细胞的染色体数目?','23 对(46 条)。'],
+['生男生女的概率?','相等,各 50%(男 XY、女 XX)。'],
+['血液中运输氧的是什么?','红细胞中的血红蛋白。'],
+['传染病流行的三个环节?','传染源、传播途径、易感人群。'],
+['最基本的分类单位?','种。']
+]}
+};
+
+/* 章节练习:[题, [选项], 答案下标, 解析] */
+const P={
+'语文':[
+['“白发三千丈”运用的修辞手法是',['比喻','拟人','夸张','排比'],2,'故意言过其实,突出愁绪之深,是夸张。'],
+['“倔强”的正确读音是',['jué qiáng','jué jiàng','juè jiàng','jué jiāng'],1,'“倔强”读 jué jiàng。'],
+['“先天下之忧而忧,后天下之乐而乐”出自',['《岳阳楼记》','《醉翁亭记》','《出师表》','《桃花源记》'],0,'范仲淹《岳阳楼记》。'],
+['“地球的表面积约为 5.1 亿平方千米”运用的说明方法是',['举例子','列数字','作比较','下定义'],1,'用具体数据说明,是列数字。'],
+['议论文的三要素是',['论点、论据、论证','时间、地点、人物','起因、经过、结果','开端、发展、高潮'],0,'议论文三要素:论点、论据、论证。'],
+['《朝花夕拾》的作者是',['老舍','巴金','鲁迅','朱自清'],2,'鲁迅的回忆性散文集。'],
+['“通过这次活动,使我增长了见识。”这句话的毛病是',['语序不当','缺少主语','搭配不当','成分赘余'],1,'“通过…使…”导致主语残缺,应删去“通过”或“使”。'],
+['《论语》是',['孔子本人所著','孔子弟子及再传弟子记录孔子言行的书','孟子所著','老子所著'],1,'《论语》是语录体著作,由孔子弟子及再传弟子编纂。']],
+'数学':[
+['计算 |−3| + (−2)² =',['1','7','−1','5'],1,'3 + 4 = 7。'],
+['方程 3x − 2 = 7 的解是',['x = 1','x = 3','x = 5','x = −3'],1,'3x = 9,x = 3。'],
+['下列三条线段能构成直角三角形的是',['2,3,4','3,4,5','4,5,6','5,6,7'],1,'3²+4² = 5²。'],
+['方程 x² − 5x + 6 = 0 的根是',['2 和 3','−2 和 −3','1 和 6','−1 和 −6'],0,'(x−2)(x−3) = 0。'],
+['二次函数 y = (x−1)² + 2 的顶点坐标是',['(1, 2)','(−1, 2)','(1, −2)','(−1, −2)'],0,'顶点式 y = a(x−h)²+k 的顶点是 (h, k)。'],
+['(a + b)(a − b) =',['a² + b²','a² − b²','a² − 2ab + b²','a² + 2ab + b²'],1,'平方差公式。'],
+['六边形的内角和是',['540°','720°','900°','360°'],1,'(6−2)×180° = 720°。'],
+['sin30° 的值是',['1/2','√3/2','√2/2','1'],0,'特殊角:sin30° = 1/2。'],
+['100! 的末尾有多少个连续的 0?(竞赛)',['20','24','25','26'],1,'⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = 24。'],
+['2²⁰²⁴ 的个位数字是(竞赛)',['2','4','6','8'],2,'2ⁿ 个位以 2、4、8、6 循环,2024 是 4 的倍数,个位为 6。'],
+['若 a + b = 5,ab = 3,则 a² + b² =(竞赛)',['19','25','13','31'],0,'a² + b² = (a+b)² − 2ab = 25 − 6 = 19。'],
+['1/(1×2) + 1/(2×3) + … + 1/(99×100) =(竞赛)',['99/100','1','100/99','98/99'],0,'裂项相消:1 − 1/100 = 99/100。'],
+['10 个人两两握手一次,共握手几次?(竞赛)',['45','90','50','100'],0,'C(10,2) = 10×9/2 = 45。'],
+['直角边 3、4,斜边 5 的直角三角形的内切圆半径是(竞赛)',['1','2','1.5','0.5'],0,'r = (a + b − c)/2 = (3 + 4 − 5)/2 = 1。']],
+'英语':[
+['She ___ to school every day.',['go','goes','going','went'],1,'一般现在时,主语是第三人称单数,动词加 -es。'],
+['I have lived here ___ 2010.',['for','since','in','at'],1,'since + 时间点,与现在完成时连用。'],
+['The window ___ by Tom yesterday.',['broke','was broken','is broken','has broken'],1,'一般过去时的被动语态:was / were + 过去分词。'],
+['If it ___ tomorrow, we will stay at home.',['rains','will rain','rained','rain'],0,'主将从现:条件状语从句用一般现在时。'],
+['I don\'t know where ___.',['does he live','he lives','did he live','lives he'],1,'宾语从句用陈述句语序。'],
+['He is ___ than his brother.',['tall','taller','tallest','the taller'],1,'有 than,用比较级。'],
+['The boy ___ is standing there is my brother.',['which','who','whom','whose'],1,'先行词是人,在从句中作主语,用 who(或 that)。'],
+['Would you mind ___ the window?',['open','to open','opening','opened'],2,'mind 后接动名词。']],
+'物理':[
+['声音不能在哪种环境中传播?',['水','空气','真空','钢铁'],2,'声音传播需要介质,真空不能传声。'],
+['凸透镜成倒立、缩小的实像时,物距满足',['u > 2f','f < u < 2f','u < f','u = f'],0,'照相机的成像原理:u > 2f。'],
+['一个物体质量 2 kg,体积 4×10⁻³ m³,它的密度是',['0.5×10³ kg/m³','2×10³ kg/m³','8 kg/m³','0.5 kg/m³'],0,'ρ = m/V = 2 ÷ 0.004 = 500 kg/m³。'],
+['阿基米德原理的表达式是',['F浮 = ρ液gV排','F浮 = ρ物gV物','F浮 = G物','F浮 = mg'],0,'浮力等于排开液体的重力。'],
+['R₁ = 10 Ω 与 R₂ = 20 Ω 串联,总电阻为',['10 Ω','20 Ω','30 Ω','15 Ω'],2,'串联 R = R₁ + R₂。'],
+['功率的国际单位是',['J','W','N','Pa'],1,'功率单位瓦特(W)。'],
+['下列做法属于增大压强的是',['书包带做得宽些','刀刃磨得很薄','坦克装履带','铁轨下垫枕木'],1,'减小受力面积可增大压强。'],
+['家庭电路中各用电器的连接方式是',['串联','并联','混联','都可以'],1,'并联,互不影响。'],
+['甲乙两地相距 s,往返速度分别为 v₁ 和 v₂,则往返平均速度为(竞赛)',['(v₁+v₂)/2','2v₁v₂/(v₁+v₂)','√(v₁v₂)','v₁v₂/(v₁+v₂)'],1,'总路程 2s,总时间 s/v₁ + s/v₂,故 v = 2v₁v₂/(v₁+v₂)。'],
+['漂浮在水面上的冰块完全熔化后,水面高度(竞赛)',['上升','下降','不变','无法确定'],2,'冰漂浮时排开水的重力 = 冰的重力;熔化成水后体积刚好等于排开水的体积。'],
+['n 个阻值均为 R 的电阻并联,总电阻为(竞赛)',['nR','R/n','R/n²','n/R'],1,'并联等值:R总 = R/n。'],
+['人以 1 m/s 的速度走向平面镜,像相对人的速度是(竞赛)',['1 m/s','2 m/s','0.5 m/s','0'],1,'像与人的距离每秒减少 2 m。'],
+['R₁ = 6 Ω 与 R₂ = 3 Ω 并联,总电阻是(竞赛)',['9 Ω','2 Ω','4.5 Ω','1.5 Ω'],1,'R = 6×3/(6+3) = 2 Ω。'],
+['焦距 10 cm 的凸透镜成实像时,物与光屏之间的最小距离是(竞赛)',['20 cm','30 cm','40 cm','50 cm'],2,'u = v = 2f 时距离最小,为 4f = 40 cm。'],
+['滑轮组承担物重的绳子 n = 3,G = 300 N,拉力 F = 125 N,机械效率是(竞赛)',['75%','80%','60%','90%'],1,'η = G/(nF) = 300/375 = 80%。']],
+'化学':[
+['空气中体积分数最大的气体是',['氧气','氮气','二氧化碳','稀有气体'],1,'氮气约占 78%。'],
+['下列变化属于化学变化的是',['冰融化','铁生锈','酒精挥发','玻璃破碎'],1,'铁生锈有新物质生成。'],
+['电解水时,正极产生的气体是',['氢气','氧气','氮气','二氧化碳'],1,'正氧负氢,氢二氧一。'],
+['稀释浓硫酸的正确操作是',['把水倒入浓硫酸中','把浓硫酸沿器壁缓慢倒入水中并不断搅拌','两者混合即可','先加热水再加酸'],1,'酸入水,边倒边搅拌。'],
+['能使紫色石蕊溶液变红的是',['NaOH 溶液','稀盐酸','食盐水','澄清石灰水'],1,'酸性溶液使紫色石蕊变红。'],
+['下列金属中活动性最强的是',['Cu','Fe','Zn','Mg'],3,'顺序:Mg > Zn > Fe > Cu。'],
+['质量守恒定律的微观原因是',['分子种类不变','原子的种类、数目、质量不变','元素种类改变','物质总质量改变'],1,'化学反应前后原子不变。'],
+['检验二氧化碳应使用',['带火星的木条','燃着的木条','澄清石灰水','酚酞溶液'],2,'CO₂ 使澄清石灰水变浑浊。']],
+'生物':[
+['生态系统的组成包括',['生产者、消费者、分解者','生物部分和非生物部分','动物和植物','阳光、空气、水'],1,'生态系统 = 生物部分 + 非生物部分。'],
+['光合作用的场所是',['线粒体','叶绿体','细胞核','液泡'],1,'叶绿体是光合作用的场所。'],
+['消化和吸收的主要场所是',['胃','口腔','小肠','大肠'],2,'小肠长、表面积大、壁薄,是主要场所。'],
+['下列血管中,血流速度最慢的是',['动脉','静脉','毛细血管','主动脉'],2,'毛细血管管径最小、血流最慢,利于物质交换。'],
+['反射弧中接受刺激的结构是',['效应器','感受器','神经中枢','传出神经'],1,'感受器接受刺激并产生神经冲动。'],
+['人体体细胞中染色体的数目是',['23 条','23 对','46 对','2 对'],1,'23 对(46 条)。'],
+['昆虫的不完全变态发育经过的时期是',['卵、幼虫、蛹、成虫','卵、若虫、成虫','幼虫、蛹、成虫','卵、蛹、成虫'],1,'如蝗虫:卵 → 若虫 → 成虫。'],
+['下列属于特异性免疫的是',['皮肤的屏障作用','吞噬细胞吞噬病菌','接种疫苗产生抗体','溶菌酶杀菌'],2,'抗体只针对特定病原体,属特异性免疫。']]
+};
+/* 中考复习清单 */
+const CK={
+'语文':['字音字形、标点、病句修改过一遍','常见修辞手法及答题模板','文言文实词、虚词、特殊句式整理','课内文言文翻译与重点句背诵','古诗文名句默写(全部篇目)','古诗词鉴赏:意象、手法、情感','记叙文 / 说明文 / 议论文阅读答题套路','名著导读:人物、情节、主题','作文:审题立意、素材、开头结尾各准备 3 个'],
+'数学':['【竞赛】整除、奇偶、同余与完全平方数性质','【竞赛】恒等变形、裂项求和与均值不等式','【竞赛】韦达定理、整数根与不定方程','【竞赛】梅涅劳斯、塞瓦、圆幂定理与面积比','【竞赛】计数原理、容斥、抽屉与不变量','有理数与整式运算过关','一元一次、二元一次方程(组)与不等式(组)','因式分解与分式运算、分式方程检验','全等三角形、等腰三角形、勾股定理证明与计算','平行四边形与特殊四边形的判定与性质','一次函数、反比例函数、二次函数图象与性质','一元二次方程判别式与韦达定理','圆:垂径定理、圆周角、切线、弧长扇形','相似三角形与锐角三角函数应用','统计与概率:平均数、方差、树状图'],
+'英语':['八种时态结构与标志词','被动语态与非谓语动词','三大从句:宾语、状语、定语','情态动词与特殊句型(倒装、强调、感叹)','不规则动词表默写','中考核心词汇与短语(课标 1600 词)','完形填空与阅读限时训练','书面表达模板与高分句型','听力:每天 10 分钟精听'],
+'物理':['【竞赛】相遇追及、相对运动、平均速度','【竞赛】密度与浮力综合(空心、冰熔化、液面升降)','【竞赛】液体压强、连通器、液压机','【竞赛】杠杆最小力、滑轮组与机械效率','【竞赛】等效电阻、动态电路、电功率最大值','机械运动、声、光、物态变化基础概念','透镜成像规律与应用','密度、压强、浮力综合计算','力与运动:二力平衡、牛顿第一定律','功、功率、机械效率、杠杆滑轮计算','比热容与热值计算','串并联电路规律与欧姆定律动态分析','电功率与焦耳定律计算、安全用电','电与磁:电动机与发电机原理','实验题:探究凸透镜成像、测密度、伏安法'],
+'化学':['物质变化与性质、实验基本操作','氧气、二氧化碳的制取、收集、检验','原子结构、元素周期表、化合价与化学式','化学方程式书写与配平、质量守恒计算','金属活动性顺序与置换反应','溶液:溶解度曲线、质量分数计算','酸碱盐:性质、中和反应、复分解条件','离子检验与物质鉴别、除杂','推断题与实验探究题'],
+'生物':['生物与环境、生态系统与食物链','显微镜使用与细胞结构','种子萌发、光合作用、呼吸作用、蒸腾作用','消化、呼吸、循环、泌尿系统结构与功能','神经调节与激素调节','动物的主要类群与行为','细菌、真菌、病毒与分类','生殖发育与遗传变异(基因、染色体、显隐性)','传染病、免疫与安全用药','实验:探究种子萌发、光合作用产生淀粉、探究影响因素'] };
+/* ===== 渲染 ===== */
+const SUBJ=Object.keys(S);
+let cur=SUBJ[0];
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+let done=new Set(store.get('jzDone',[]));
+const key=(s,i)=>s+'#'+i;
+function progress(){
+  const ts=S[cur].topics,n=ts.filter((t,i)=>done.has(key(cur,i))).length;
+  $('pb').style.width=(n/ts.length*100)+'%';$('pt').textContent=cur+':已掌握 '+n+' / '+ts.length+' 个知识点';
+}
+let qaCur=null,qaShow=false;
+function render(){
+  const q=$('q').value.trim().toLowerCase(),sub=S[cur];let h='';
+  const ts=sub.topics.map((t,i)=>({t,i})).filter(({t})=>!q||(t[1]+t[2].join('')).toLowerCase().includes(q));
+  h+='<h3>📖 知识点笔记</h3>'+(ts.length?'':'<p>没有匹配的知识点。</p>');
+  ts.forEach(({t,i})=>{
+    h+='<details data-i="'+i+'"'+(q?' open':'')+'><summary><span class="tag">'+t[0]+'</span>'+esc(t[1])+' <label class="noprint" style="font-weight:400;font-size:13px;float:right" onclick="event.stopPropagation()"><input type="checkbox" data-d="'+i+'" '+(done.has(key(cur,i))?'checked':'')+'> 已掌握</label></summary><ul>'+
+      t[2].map(p=>'<li'+(p.startsWith('⚠')?' class="w"':'')+'>'+fmt(p)+'</li>').join('')+'</ul></details>';
+  });
+  if(!q){
+    sub.tables.forEach(tb=>{h+='<h3>📋 '+esc(tb[0])+'</h3><table><tr>'+tb[1].map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+tb[2].map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>'});
+    if(sub.vocab){h+='<h3>🔤 单词表(初中核心词汇)</h3><div class="noprint" style="margin-bottom:6px"><button class="btn" id="vhide">'+(vHide?'显示中文':'隐藏中文(自测)')+'</button> <span id="vcnt" style="font-size:13px;color:#64748b"></span></div>';sub.vocab.forEach((g,gi)=>{const ws=g[1].split('\n').map(l=>l.split('|'));h+='<details><summary>'+esc(g[0])+' <span class="tag">'+ws.length+' 词</span></summary><table><tr><th style="width:50px">会了</th><th>单词</th><th>释义</th></tr>'+ws.map(w=>'<tr><td><input type="checkbox" data-w="'+esc(w[0])+'" '+(wset.has(w[0])?'checked':'')+'></td><td><b style="color:inherit">'+esc(w[0])+'</b> <button class="btn noprint" style="padding:0 6px" data-sp="'+esc(w[0])+'">🔊</button></td><td class="'+(vHide?'hide':'')+'">'+esc(w[1])+'</td></tr>').join('')+'</table></details>'})}
+    h+='<h3 class="noprint">🃏 速记问答</h3><div class="card noprint"><div class="qa" id="qa">点击“抽一题”开始</div><div style="margin-top:8px"><button class="btn fill" id="qn">抽一题</button> <button class="btn" id="qr">显示答案</button></div></div>';
+    h+='<h3>📝 速记问答清单</h3><table><tr><th>问题</th><th>答案</th></tr>'+sub.qa.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td></tr>').join('')+'</table>';
+  }
+  if(!q){
+    h+='<h3 class="noprint">✏️ 章节练习(选择题)</h3><div class="card noprint" id="pbox"></div>';
+    h+='<h3>🎯 中考复习清单</h3><div class="card">'+CK[cur].map((t,i)=>'<label style="display:block;margin:4px 0"><input type="checkbox" data-ck="'+i+'" '+(ckSet.has(key(cur,i))?'checked':'')+'> '+esc(t)+'</label>').join('')+'</div>';
+  }
+  $('view').innerHTML=h;progress();
+  if(!q){renderPractice();if(S[cur].vocab)vcount()}
+  if(!q){
+    $('qn').onclick=()=>{qaCur=sub.qa[Math.floor(Math.random()*sub.qa.length)];qaShow=false;$('qa').textContent=qaCur[0]};
+    $('qr').onclick=()=>{if(qaCur){qaShow=true;$('qa').innerHTML='<div style="color:#64748b;font-size:14px">'+esc(qaCur[0])+'</div><div style="margin-top:8px"><b>'+esc(qaCur[1])+'</b></div>'}};
+    $('qa').onclick=()=>$('qr').click();
+  }
+}
+let wset=new Set(store.get('jzWords',[])),vHide=false;
+function vcount(){const el=$('vcnt');if(!el)return;let n=0;S[cur].vocab.forEach(g=>g[1].split('\n').forEach(l=>{n++}));el.textContent='已会 '+wset.size+' / '+n+' 词'}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-sp]');if(s){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.dataset.sp);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(x){}}const hb=e.target.closest('#vhide');if(hb){vHide=!vHide;const open=[...document.querySelectorAll('#view details')].map(d=>d.open);render();document.querySelectorAll('#view details').forEach((d,i)=>d.open=open[i])}});
+$('view').addEventListener('change',e=>{const c=e.target.closest('input[data-w]');if(!c)return;c.checked?wset.add(c.dataset.w):wset.delete(c.dataset.w);store.set('jzWords',[...wset]);vcount()});
+let ckSet=new Set(store.get('jzCheck',[]));
+let pScore={};
+function renderPractice(){
+  const qs=P[cur];$('pbox').innerHTML=qs.map((x,i)=>'<div style="margin:10px 0"><b style="color:inherit">'+(i+1)+'. '+esc(x[0])+'</b>'+x[1].map((o,oi)=>'<button class="btn" style="display:block;width:100%;text-align:left;margin:4px 0" data-pi="'+i+'" data-po="'+oi+'">'+String.fromCharCode(65+oi)+'. '+esc(o)+'</button>').join('')+'<div id="pf'+i+'" style="font-size:13px;color:#64748b"></div></div>').join('')+'<div id="psum" style="font-weight:700"></div><button class="btn fill" id="pre">重做本科练习</button>';
+  pScore={ok:0,n:0};$('pre').onclick=renderPractice;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-pi]');if(!b||b.disabled)return;
+  const i=+b.dataset.pi,o=+b.dataset.po,x=P[cur][i],ok=o===x[2];
+  document.querySelectorAll('[data-pi="'+i+'"]').forEach((bb,k)=>{bb.disabled=true;if(k===x[2])bb.style.background='#bbf7d0';});
+  if(!ok)b.style.background='#fecaca';
+  $('pf'+i).innerHTML=(ok?'✅ 正确':'❌ 正确答案 '+String.fromCharCode(65+x[2]))+' — '+esc(x[3]);
+  pScore.n++;if(ok)pScore.ok++;
+  const st=store.get('jzPractice',{});const k=cur;st[k]=st[k]||{ok:0,all:0};st[k].all++;if(ok)st[k].ok++;store.set('jzPractice',st);
+  if(pScore.n===P[cur].length)$('psum').textContent='本次得分:'+pScore.ok+' / '+P[cur].length+'  (累计答对率 '+Math.round(st[k].ok/st[k].all*100)+'%)';
+});
+$('view').addEventListener('change',e=>{const c=e.target.closest('input[data-ck]');if(!c)return;const k=key(cur,+c.dataset.ck);c.checked?ckSet.add(k):ckSet.delete(k);store.set('jzCheck',[...ckSet])});
+$('view').addEventListener('change',e=>{const c=e.target.closest('input[data-d]');if(!c)return;const k=key(cur,+c.dataset.d);c.checked?done.add(k):done.delete(k);store.set('jzDone',[...done]);progress()});
+$('tabs').innerHTML=SUBJ.map(s=>'<button data-s="'+s+'">'+s+'</button>').join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;$('q').value='';markTabs();render();window.scrollTo(0,0)});
+function markTabs(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===cur))}
+$('q').oninput=render;
+$('expand').onclick=()=>document.querySelectorAll('#view details').forEach(d=>d.open=true);
+$('collapse').onclick=()=>document.querySelectorAll('#view details').forEach(d=>d.open=false);
+$('pr').onclick=()=>{document.querySelectorAll('#view details').forEach(d=>d.open=true);window.print()};
+/* 备份 */
+$('bkx').onclick=()=>{const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^jz/.test(k))data[k]=localStorage.getItem(k)}
+  const b=new Blob([JSON.stringify({app:'chuzhong-notes',version:1,exported:new Date().toISOString(),data})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='chuzhong-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()};
+$('bki').onclick=()=>$('bkf').click();
+$('bkf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o.app!=='chuzhong-notes')throw 0;if(!confirm('导入会覆盖同名记录,确定吗?'))return;Object.entries(o.data).forEach(([k,v])=>localStorage.setItem(k,v));location.reload()}catch(x){alert('不是有效的备份文件')}};r.readAsText(f)};
+markTabs();render();
+</script>
+</body>
+</html>

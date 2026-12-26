@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人工智能(AI)学习资料</title>
+<style>
+:root{--main:#6d28d9;--dark:#2e1065;--bg:#f5f3fa;--card:#fff;--text:#1f1b2e;--muted:#6b6785;--code:#16122b;--border:#e0dbf0;--ok:#15803d;--warn:#d97706}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+aside{position:fixed;top:0;left:0;width:250px;height:100vh;overflow:auto;background:var(--dark);color:#ddd6fe;padding:18px 0}
+aside h1{font-size:18px;margin:0 20px 12px;color:#fff}
+aside input{margin:0 16px 10px;width:calc(100% - 32px);padding:7px 10px;border-radius:6px;border:0}
+aside a{display:block;padding:7px 20px;color:#ddd6fe;text-decoration:none;font-size:14px;border-left:3px solid transparent}
+aside a:hover,aside a.active{background:#4c1d95;border-left-color:#c4b5fd;color:#fff}
+main{margin-left:250px;padding:30px 48px;max-width:1100px}
+header.hero{background:linear-gradient(135deg,#7c3aed,#2e1065);color:#fff;border-radius:12px;padding:34px 36px;margin-bottom:28px}
+header.hero h1{margin:0 0 8px;font-size:32px}
+section{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 30px;margin-bottom:24px}
+h2{color:var(--dark);margin-top:0;border-bottom:2px solid var(--main);padding-bottom:8px}
+h3{color:var(--main);margin-top:26px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#efeafd}
+pre{background:var(--code);color:#e8e4f7;padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.55}
+code{font-family:Consolas,monospace;background:#efeafd;padding:1px 5px;border-radius:4px;font-size:13px}
+pre code{background:none;padding:0}
+.tip,.warn{padding:10px 14px;border-radius:6px;margin:12px 0;font-size:14px}
+.tip{background:#e7f6ec;border-left:4px solid var(--ok)}
+.warn{background:#fff4e0;border-left:4px solid var(--warn)}
+details{border:1px solid var(--border);border-radius:6px;padding:8px 14px;margin:8px 0;background:#faf9fe}
+summary{cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.box{border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:#faf9fe}
+.box b{color:var(--dark)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.flow span{background:#efeafd;border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:14px}
+.flow i{color:var(--main);font-style:normal;font-weight:bold}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:800px){aside{display:none}main{margin:0;padding:16px}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>🤖 AI 学习资料</h1>
+  <input id="q" placeholder="搜索章节…">
+  <nav id="nav"></nav>
+</aside>
+<main>
+<header class="hero">
+  <h1>人工智能(AI)学习资料</h1>
+  <div>从基本概念到大模型应用:AI · 机器学习 · 深度学习 · Transformer · 大语言模型 · Prompt · RAG · Agent · 安全与伦理</div>
+</header>
+
+<section id="intro">
+<h2>1. AI 是什么</h2>
+<p><b>人工智能(Artificial Intelligence)</b>是让机器表现出类似人类智能行为的技术,例如感知、理解语言、学习、推理、决策与创造。</p>
+<h3>概念层级</h3>
+<div class="flow"><span>人工智能 AI</span><i>⊃</i><span>机器学习 ML</span><i>⊃</i><span>深度学习 DL</span><i>⊃</i><span>大语言模型 LLM / 生成式 AI</span></div>
+<table>
+<tr><th>层级</th><th>含义</th><th>例子</th></tr>
+<tr><td>AI</td><td>广义目标:让机器“智能”</td><td>规则专家系统、搜索算法、机器人</td></tr>
+<tr><td>机器学习</td><td>从数据中学习规律,而非手写规则</td><td>垃圾邮件分类、房价预测</td></tr>
+<tr><td>深度学习</td><td>使用多层神经网络学习</td><td>图像识别、语音识别</td></tr>
+<tr><td>生成式 AI</td><td>能生成文本、图像、音频、代码</td><td>ChatGPT、Claude、Midjourney</td></tr>
+</table>
+<h3>AI 的分类</h3>
+<ul>
+<li><b>弱人工智能(ANI)</b>:只擅长特定任务——今天所有的 AI 都属于此类</li>
+<li><b>通用人工智能(AGI)</b>:在广泛任务上达到或超过人类——尚未实现,定义也有争议</li>
+<li><b>超级智能(ASI)</b>:远超人类——理论讨论阶段</li>
+</ul>
+</section>
+
+<section id="history">
+<h2>2. 发展简史</h2>
+<table>
+<tr><th>时间</th><th>事件</th></tr>
+<tr><td>1950</td><td>图灵发表《计算机器与智能》,提出“图灵测试”</td></tr>
+<tr><td>1956</td><td>达特茅斯会议,“人工智能”一词诞生</td></tr>
+<tr><td>1960s–80s</td><td>符号主义、专家系统;两次“AI 寒冬”</td></tr>
+<tr><td>1997</td><td>IBM 深蓝战胜国际象棋世界冠军卡斯帕罗夫</td></tr>
+<tr><td>2012</td><td>AlexNet 在 ImageNet 夺冠,深度学习爆发(数据 + GPU + 算法)</td></tr>
+<tr><td>2016</td><td>AlphaGo 战胜李世石</td></tr>
+<tr><td>2017</td><td>Google 发表《Attention Is All You Need》,提出 Transformer</td></tr>
+<tr><td>2018–2020</td><td>BERT、GPT-2、GPT-3,预训练大模型兴起</td></tr>
+<tr><td>2022</td><td>Stable Diffusion、ChatGPT 发布,生成式 AI 走向大众</td></tr>
+<tr><td>2023–至今</td><td>多模态模型、开源大模型、AI Agent、推理模型、编程助手快速发展</td></tr>
+</table>
+</section>
+
+<section id="ml">
+<h2>3. 机器学习基础</h2>
+<h3>三大学习范式</h3>
+<div class="grid">
+<div class="box"><b>监督学习</b><br>有“标准答案”(标签)。分类(猫/狗)、回归(预测房价)。</div>
+<div class="box"><b>无监督学习</b><br>无标签,发现结构。聚类、降维、异常检测。</div>
+<div class="box"><b>强化学习</b><br>通过与环境交互获得奖励来学习。游戏、机器人、RLHF。</div>
+<div class="box"><b>自监督学习</b><br>从数据本身构造标签(如预测下一个词),大模型预训练的核心。</div>
+</div>
+<h3>典型流程</h3>
+<div class="flow"><span>问题定义</span><i>→</i><span>数据收集/清洗</span><i>→</i><span>特征工程</span><i>→</i><span>选择模型</span><i>→</i><span>训练</span><i>→</i><span>评估</span><i>→</i><span>部署</span><i>→</i><span>监控迭代</span></div>
+<h3>常见算法</h3>
+<table>
+<tr><th>算法</th><th>类型</th><th>适用</th></tr>
+<tr><td>线性/逻辑回归</td><td>监督</td><td>基线模型、可解释性强</td></tr>
+<tr><td>决策树 / 随机森林 / XGBoost</td><td>监督</td><td>表格数据,效果通常很强</td></tr>
+<tr><td>SVM、KNN</td><td>监督</td><td>中小规模数据</td></tr>
+<tr><td>K-Means</td><td>无监督</td><td>用户分群</td></tr>
+<tr><td>PCA</td><td>无监督</td><td>降维、可视化</td></tr>
+<tr><td>神经网络</td><td>多种</td><td>图像、语音、文本</td></tr>
+</table>
+<h3>关键概念</h3>
+<ul>
+<li><b>训练集 / 验证集 / 测试集</b>:训练学参数,验证调超参,测试做最终评估(不可提前使用)</li>
+<li><b>过拟合</b>:训练集很好、新数据很差——处理:更多数据、正则化、早停、Dropout、简化模型</li>
+<li><b>欠拟合</b>:模型太简单,训练集也学不好</li>
+<li><b>偏差-方差权衡</b>:偏差高→欠拟合;方差高→过拟合</li>
+<li><b>损失函数</b>:衡量预测与真实的差距;<b>梯度下降</b>:沿损失下降方向更新参数</li>
+</ul>
+<h3>评估指标</h3>
+<table>
+<tr><th>指标</th><th>公式 / 含义</th></tr>
+<tr><td>准确率 Accuracy</td><td>(TP+TN)/全部;类别不平衡时会误导</td></tr>
+<tr><td>精确率 Precision</td><td>TP/(TP+FP):预测为正的里有多少是真的</td></tr>
+<tr><td>召回率 Recall</td><td>TP/(TP+FN):真的正例有多少被找出来</td></tr>
+<tr><td>F1</td><td>精确率与召回率的调和平均</td></tr>
+<tr><td>AUC</td><td>ROC 曲线下面积,衡量排序能力</td></tr>
+<tr><td>MSE / MAE / R²</td><td>回归任务常用</td></tr>
+</table>
+<pre><code># scikit-learn 最小示例
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+
+X, y = load_iris(return_X_y=True)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_tr, y_tr)
+print(accuracy_score(y_te, model.predict(X_te)))</code></pre>
+</section>
+
+<section id="dl">
+<h2>4. 深度学习</h2>
+<p><b>神经网络</b>由多层“神经元”组成,每层做 <code>输出 = 激活函数(权重 × 输入 + 偏置)</code>。通过<b>反向传播</b>计算梯度,再用优化器(SGD、Adam)更新权重。</p>
+<h3>常见网络结构</h3>
+<table>
+<tr><th>结构</th><th>擅长</th><th>说明</th></tr>
+<tr><td>MLP(全连接)</td><td>表格、基础分类</td><td>最基本结构</td></tr>
+<tr><td>CNN 卷积网络</td><td>图像、视频</td><td>局部卷积核提取空间特征</td></tr>
+<tr><td>RNN / LSTM / GRU</td><td>序列(旧方案)</td><td>逐步处理,难并行,长依赖弱</td></tr>
+<tr><td>Transformer</td><td>文本、图像、音频、多模态</td><td>自注意力,可并行,现代大模型基础</td></tr>
+<tr><td>GAN / VAE / 扩散模型</td><td>图像生成</td><td>扩散模型为当前主流</td></tr>
+</table>
+<h3>常用激活函数</h3>
+<p>ReLU(最常用)、Sigmoid(二分类输出)、Softmax(多分类概率)、GELU/SwiGLU(Transformer 常用)。</p>
+<pre><code># PyTorch 最小训练循环
+import torch, torch.nn as nn
+
+model = nn.Sequential(nn.Linear(4, 16), nn.ReLU(), nn.Linear(16, 3))
+opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+loss_fn = nn.CrossEntropyLoss()
+
+for epoch in range(100):
+    logits = model(X_train)          # 前向
+    loss = loss_fn(logits, y_train)  # 损失
+    opt.zero_grad()
+    loss.backward()                  # 反向传播
+    opt.step()                       # 更新参数</code></pre>
+<div class="tip">主流框架:<b>PyTorch</b>(研究与工业首选)、TensorFlow/Keras、JAX。硬件:GPU / TPU,训练大模型需要多卡集群。</div>
+</section>
+
+<section id="transformer">
+<h2>5. Transformer 与大语言模型</h2>
+<h3>核心思想:自注意力(Self-Attention)</h3>
+<p>每个词会“关注”句子里的其他词,按相关度加权汇总信息。公式:</p>
+<pre><code>Attention(Q, K, V) = softmax( Q·Kᵀ / √d ) · V
+Q = 查询, K = 键, V = 值(都由输入线性变换得到)</code></pre>
+<h3>LLM 如何工作</h3>
+<div class="flow"><span>文本</span><i>→</i><span>分词 Token</span><i>→</i><span>嵌入 Embedding</span><i>→</i><span>N 层 Transformer</span><i>→</i><span>预测下一个 Token 的概率</span><i>→</i><span>采样输出</span></div>
+<ul>
+<li><b>Token</b>:模型处理的最小单位,可以是词、子词、字符(中文通常 1 个汉字约 1–2 个 token)</li>
+<li><b>Embedding</b>:把 token 映射成向量,语义相近的向量距离近</li>
+<li><b>上下文窗口(Context Window)</b>:一次能处理的最大 token 数(输入 + 输出)</li>
+<li><b>自回归生成</b>:每次预测下一个 token,再把它接回输入继续预测</li>
+<li><b>Temperature</b>:越低越确定,越高越有创造性;<b>Top-p / Top-k</b>控制采样范围</li>
+</ul>
+<h3>训练三阶段</h3>
+<table>
+<tr><th>阶段</th><th>做什么</th></tr>
+<tr><td>预训练 Pre-training</td><td>在海量文本上自监督学习“预测下一个词”,获得通用语言与知识</td></tr>
+<tr><td>指令微调 SFT</td><td>用“指令-回答”示例教模型遵循指令</td></tr>
+<tr><td>对齐 RLHF / DPO 等</td><td>用人类偏好或规则反馈,让回答更有用、诚实、无害</td></tr>
+</table>
+<h3>模型家族与类型</h3>
+<ul>
+<li><b>闭源/API 模型</b>:如 Claude、GPT、Gemini 系列</li>
+<li><b>开源/开放权重模型</b>:如 Llama、Qwen、DeepSeek、Mistral 等,可本地部署、微调</li>
+<li><b>多模态模型</b>:同时理解文字、图像、音频、视频</li>
+<li><b>推理模型</b>:先“思考”再回答,适合数学、代码、复杂规划</li>
+</ul>
+<div class="warn">LLM 的本质是基于统计规律生成内容,可能产生<b>幻觉(Hallucination)</b>——看似合理但错误的信息。重要事实必须核实。</div>
+</section>
+
+<section id="prompt">
+<h2>6. 提示词工程(Prompt Engineering)</h2>
+<h3>写好提示词的要素</h3>
+<table>
+<tr><th>要素</th><th>说明</th></tr>
+<tr><td>角色</td><td>你是一名资深数据分析师</td></tr>
+<tr><td>任务</td><td>明确要做什么,动词具体</td></tr>
+<tr><td>背景</td><td>受众、目的、已知信息</td></tr>
+<tr><td>约束</td><td>字数、风格、不要做什么</td></tr>
+<tr><td>格式</td><td>表格 / JSON / 要点列表</td></tr>
+<tr><td>示例</td><td>给 1–3 个输入输出样例(Few-shot)</td></tr>
+</table>
+<h3>对比示例</h3>
+<pre><code>❌ 差:帮我写个总结
+
+✅ 好:
+你是一名产品经理。请把下面的会议记录总结给不参会的老板看。
+要求:
+1. 不超过 150 字
+2. 先写结论,再列 3 条待办(含负责人和截止日期)
+3. 不确定的信息标注“待确认”
+
+会议记录:
+"""
+...
+"""</code></pre>
+<h3>常用技巧</h3>
+<ul>
+<li><b>Few-shot</b>:给示例,模型更容易照着格式输出</li>
+<li><b>Chain-of-Thought</b>:让模型分步骤推理(“请一步一步分析”)</li>
+<li><b>分隔符</b>:用三引号、XML 标签区分指令与数据,减少混淆</li>
+<li><b>要求给出依据 / 不确定时说不知道</b>:降低幻觉</li>
+<li><b>迭代</b>:先出草稿,再让模型自我检查、按反馈修改</li>
+<li><b>拆分复杂任务</b>:多步 Prompt 链比一个巨大 Prompt 更稳定</li>
+</ul>
+<div class="tip">Prompt 是“给一个聪明但不了解你情况的新同事布置任务”。你写得越清楚,结果越好。</div>
+</section>
+
+<section id="app">
+<h2>7. 大模型应用开发</h2>
+<h3>调用 API(通用结构)</h3>
+<pre><code># 以 Anthropic Python SDK 为例(其他厂商结构类似)
+import anthropic
+client = anthropic.Anthropic()   # 读取环境变量 ANTHROPIC_API_KEY
+
+resp = client.messages.create(
+    model="claude-sonnet-5-6",
+    max_tokens=1000,
+    system="你是一名耐心的 AI 导师。",
+    messages=[{"role": "user", "content": "用比喻解释什么是梯度下降"}],
+)
+print(resp.content[0].text)</code></pre>
+<div class="warn">API Key 不要写进代码或提交到 Git,使用环境变量或密钥管理服务。</div>
+<h3>RAG(检索增强生成)</h3>
+<p>让模型在回答前先去“查资料”,解决知识过时、私有数据、幻觉问题。</p>
+<div class="flow"><span>文档切块</span><i>→</i><span>向量化</span><i>→</i><span>存入向量库</span><i>→</i><span>用户提问</span><i>→</i><span>检索相关片段</span><i>→</i><span>拼入 Prompt</span><i>→</i><span>LLM 回答(附引用)</span></div>
+<ul>
+<li>向量库:Chroma、FAISS、Milvus、pgvector、Pinecone 等</li>
+<li>关键调优:切块大小、混合检索(关键词 + 向量)、重排序(rerank)、引用来源</li>
+</ul>
+<h3>Function Calling / 工具调用</h3>
+<p>模型输出“要调用哪个工具、什么参数”,由程序真正执行(查数据库、搜索、发邮件),再把结果还给模型。</p>
+<pre><code>tools = [{
+  "name": "get_weather",
+  "description": "查询城市天气",
+  "input_schema": {"type":"object",
+                   "properties":{"city":{"type":"string"}},
+                   "required":["city"]}
+}]
+# 模型返回 tool_use → 你执行函数 → 把结果以 tool_result 回传 → 模型生成最终回答</code></pre>
+<h3>AI Agent(智能体)</h3>
+<p>Agent = LLM + 工具 + 记忆 + 循环(规划→行动→观察→再规划)直到完成目标。</p>
+<div class="flow"><span>目标</span><i>→</i><span>思考/规划</span><i>→</i><span>调用工具</span><i>→</i><span>观察结果</span><i>→</i><span>是否完成?否则继续</span></div>
+<ul>
+<li>协议与生态:<b>MCP(Model Context Protocol)</b>统一模型与外部工具/数据源的连接方式</li>
+<li>设计原则:从简单开始(单次调用 → 工作流 → Agent);给 Agent 明确边界、权限最小化、关键操作需人工确认</li>
+</ul>
+<h3>微调 vs RAG vs Prompt</h3>
+<table>
+<tr><th>方案</th><th>适合</th><th>成本</th></tr>
+<tr><td>Prompt 优化</td><td>先试这个,多数问题能解决</td><td>最低</td></tr>
+<tr><td>RAG</td><td>需要最新 / 私有知识</td><td>中</td></tr>
+<tr><td>微调(LoRA 等)</td><td>固定风格、格式、领域行为</td><td>较高</td></tr>
+<tr><td>从头预训练</td><td>只有大型机构需要</td><td>极高</td></tr>
+</table>
+<h3>评估</h3>
+<p>准备一批有代表性的测试用例(评测集),每次改 Prompt / 模型后跑一遍,对比指标;可用人工评分、规则校验或“LLM 作裁判”。没有评估,就无法判断是否真的变好。</p>
+</section>
+
+<section id="tools">
+<h2>8. 常见 AI 应用与工具</h2>
+<table>
+<tr><th>领域</th><th>应用</th></tr>
+<tr><td>文本</td><td>写作、翻译、摘要、客服、知识问答</td></tr>
+<tr><td>代码</td><td>补全、解释、重构、测试、代码审查、Agent 编程</td></tr>
+<tr><td>图像</td><td>文生图、图像编辑、识别、OCR</td></tr>
+<tr><td>音频/视频</td><td>语音识别、语音合成、视频生成</td></tr>
+<tr><td>数据分析</td><td>自然语言查询数据、自动生成图表与报告</td></tr>
+<tr><td>行业</td><td>医疗影像、金融风控、智能制造、自动驾驶、推荐系统、科学研究</td></tr>
+</table>
+<h3>工作中使用 AI 的好习惯</h3>
+<ul>
+<li>把 AI 当“助理”:它出草稿,你负责判断与决定</li>
+<li>先给清晰背景,再提需求;结果不好就补充信息而不是只说“重来”</li>
+<li>核对关键事实、数字、引用与代码</li>
+<li>不要把公司机密、客户隐私、密钥贴给未经批准的服务</li>
+</ul>
+</section>
+
+<section id="safety">
+<h2>9. 安全、伦理与局限</h2>
+<table>
+<tr><th>风险</th><th>说明与对策</th></tr>
+<tr><td>幻觉</td><td>编造事实/引用。对策:RAG、要求引用、人工核查</td></tr>
+<tr><td>偏见与歧视</td><td>训练数据中的偏见被放大。对策:多样数据、公平性测试</td></tr>
+<tr><td>隐私与版权</td><td>训练数据、输出内容的合规。对策:数据脱敏、遵循法规与许可</td></tr>
+<tr><td>提示词注入</td><td>外部内容里夹带恶意指令劫持模型。对策:隔离不可信内容、最小权限、输出校验</td></tr>
+<tr><td>越狱与滥用</td><td>诱导模型输出有害内容。对策:安全对齐、内容过滤、监控</td></tr>
+<tr><td>深度伪造</td><td>伪造音视频。对策:水印、来源认证、媒体素养</td></tr>
+<tr><td>过度依赖</td><td>削弱判断力。对策:保持人在回路(human-in-the-loop)</td></tr>
+<tr><td>能耗与就业影响</td><td>训练/推理耗能;岗位结构变化。需要社会层面的讨论</td></tr>
+</table>
+<h3>负责任 AI 的原则</h3>
+<p>公平、透明、可解释、隐私保护、安全可靠、问责。各地有相关监管,如欧盟《AI 法案》、中国生成式人工智能相关管理办法。使用前请了解所在地区和行业的合规要求。</p>
+</section>
+
+<section id="path">
+<h2>10. 学习路线</h2>
+<table>
+<tr><th>阶段</th><th>内容</th><th>时间(参考)</th></tr>
+<tr><td>0. 基础</td><td>Python、NumPy/Pandas、基础数学(线性代数、概率统计、微积分)</td><td>3–6 周</td></tr>
+<tr><td>1. 机器学习</td><td>scikit-learn、特征工程、评估指标、Kaggle 入门赛</td><td>4–6 周</td></tr>
+<tr><td>2. 深度学习</td><td>PyTorch、CNN、Transformer 原理</td><td>4–8 周</td></tr>
+<tr><td>3. 大模型应用</td><td>Prompt、API、RAG、工具调用、Agent、评估</td><td>4–6 周</td></tr>
+<tr><td>4. 进阶</td><td>微调(LoRA)、推理优化、部署、MLOps、论文阅读</td><td>持续</td></tr>
+</table>
+<h3>不同角色的侧重</h3>
+<div class="grid">
+<div class="box"><b>使用者 / 业务人员</b><br>Prompt 技巧、工具选型、数据与合规意识</div>
+<div class="box"><b>应用开发者</b><br>API、RAG、Agent、评估、工程化</div>
+<div class="box"><b>算法工程师</b><br>数学、深度学习、训练与微调、分布式</div>
+<div class="box"><b>产品 / 管理</b><br>场景识别、成本与风险、ROI、组织落地</div>
+</div>
+<h3>推荐资源</h3>
+<ul>
+<li>吴恩达《Machine Learning Specialization》、《Deep Learning Specialization》(Coursera)</li>
+<li>李沐《动手学深度学习》(d2l.ai,中文免费)</li>
+<li>Andrej Karpathy 的 “Neural Networks: Zero to Hero” 与 LLM 介绍视频</li>
+<li>Hugging Face 课程与模型库(huggingface.co)</li>
+<li>Anthropic / OpenAI / Google 官方文档与 Prompt 指南</li>
+<li>Kaggle(数据集与练习)、Papers with Code、arXiv(论文)</li>
+<li>李宏毅《机器学习》(中文课程)</li>
+</ul>
+<h3>入门小项目</h3>
+<ol>
+<li>用 scikit-learn 预测泰坦尼克号生存</li>
+<li>用 PyTorch 做 MNIST 手写数字识别</li>
+<li>做一个“上传 PDF 就能问答”的 RAG 应用</li>
+<li>做一个带工具调用的个人助手(查天气、读日历、写笔记)</li>
+</ol>
+</section>
+
+<section id="glossary">
+<h2>11. 术语表</h2>
+<table>
+<tr><th>术语</th><th>解释</th></tr>
+<tr><td>Token</td><td>文本切分后的最小处理单位</td></tr>
+<tr><td>Embedding</td><td>文本/图像的向量表示</td></tr>
+<tr><td>Context Window</td><td>模型一次可处理的最大 token 数</td></tr>
+<tr><td>Temperature</td><td>控制输出随机性的参数</td></tr>
+<tr><td>Fine-tuning</td><td>在特定数据上继续训练模型</td></tr>
+<tr><td>LoRA</td><td>低成本微调:只训练少量附加参数</td></tr>
+<tr><td>RLHF</td><td>基于人类反馈的强化学习</td></tr>
+<tr><td>RAG</td><td>检索增强生成</td></tr>
+<tr><td>Agent</td><td>能自主规划并调用工具完成任务的系统</td></tr>
+<tr><td>MCP</td><td>模型上下文协议,连接模型与外部工具/数据</td></tr>
+<tr><td>Hallucination</td><td>模型生成看似合理但不真实的内容</td></tr>
+<tr><td>Multimodal</td><td>多模态,处理文本、图像、音频等多种输入</td></tr>
+<tr><td>Quantization</td><td>量化:降低数值精度以减小模型体积、加快推理</td></tr>
+<tr><td>Inference</td><td>推理:使用训练好的模型做预测</td></tr>
+<tr><td>Benchmark</td><td>基准测试,用于比较模型能力</td></tr>
+</table>
+</section>
+
+<section id="quiz">
+<h2>12. 自测题</h2>
+<details><summary>Q1. AI、机器学习、深度学习的关系?</summary>AI 是最大范畴;机器学习是实现 AI 的一类方法(从数据中学习);深度学习是机器学习中使用多层神经网络的子集。</details>
+<details><summary>Q2. 什么是过拟合?如何缓解?</summary>模型在训练集表现好,但在新数据上差。可增加数据、正则化、Dropout、早停、简化模型、交叉验证。</details>
+<details><summary>Q3. 数据严重不平衡(99% 负例)时,为什么准确率不可靠?</summary>全部预测为负也有 99% 准确率却毫无用处。应看精确率、召回率、F1、AUC 等。</details>
+<details><summary>Q4. Transformer 为什么取代 RNN?</summary>自注意力可并行计算、训练更快,对长距离依赖建模更好,也更容易扩展到大规模。</details>
+<details><summary>Q5. LLM 为什么会产生幻觉?</summary>它训练的目标是生成“概率上合理”的下一个 token,而不是保证事实正确;缺乏知识时仍倾向于给出流畅的回答。可用 RAG、引用、校验缓解。</details>
+<details><summary>Q6. 什么情况下用 RAG,什么情况下微调?</summary>知识需要实时更新、来自私有文档、要求可溯源 → RAG;需要稳定的风格、格式或特定领域行为 → 微调。两者可结合。</details>
+<details><summary>Q7. 什么是提示词注入?怎么防?</summary>外部不可信内容(网页、邮件)里夹带指令,试图控制模型。防御:区分系统指令与数据、工具最小权限、输出校验、敏感操作人工确认。</details>
+<details><summary>Q8. Agent 和普通聊天机器人的区别?</summary>Agent 能自主规划多步任务、调用外部工具并根据结果迭代;普通聊天机器人通常只做单轮或多轮问答。</details>
+</section>
+
+<footer>由 Claude 生成 · AI 领域发展很快,具体模型、产品与法规请以最新官方资料为准</footer>
+</main>
+
+<script>
+const secs=[...document.querySelectorAll('main section')];
+const nav=document.getElementById('nav');
+secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2').textContent;nav.appendChild(a)});
+document.getElementById('q').addEventListener('input',e=>{
+  const v=e.target.value.trim().toLowerCase();
+  secs.forEach((s,i)=>{const hit=!v||s.textContent.toLowerCase().includes(v);s.style.display=hit?'':'none';nav.children[i].style.display=hit?'':'none'});
+});
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){[...nav.children].forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

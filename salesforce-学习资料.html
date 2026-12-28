@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salesforce 学习资料</title>
+<style>
+:root{--blue:#0176d3;--dark:#032d60;--bg:#f4f6f9;--card:#fff;--text:#1b2733;--muted:#5c6b7a;--code:#0f1b2d;--border:#dde3ea;--ok:#2e844a;--warn:#fe9339}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+aside{position:fixed;top:0;left:0;width:250px;height:100vh;overflow:auto;background:var(--dark);color:#cfe3f7;padding:18px 0}
+aside h1{font-size:18px;margin:0 20px 12px;color:#fff}
+aside input{margin:0 16px 10px;width:calc(100% - 32px);padding:7px 10px;border-radius:6px;border:0}
+aside a{display:block;padding:7px 20px;color:#cfe3f7;text-decoration:none;font-size:14px;border-left:3px solid transparent}
+aside a:hover,aside a.active{background:#0a3f7d;border-left-color:#4bc0ff;color:#fff}
+main{margin-left:250px;padding:30px 48px;max-width:1100px}
+header.hero{background:linear-gradient(135deg,#0176d3,#032d60);color:#fff;border-radius:12px;padding:34px 36px;margin-bottom:28px}
+header.hero h1{margin:0 0 8px;font-size:32px}
+section{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px 30px;margin-bottom:24px}
+h2{color:var(--dark);margin-top:0;border-bottom:2px solid var(--blue);padding-bottom:8px}
+h3{color:var(--blue);margin-top:26px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#eaf3fc}
+pre{background:var(--code);color:#e6edf5;padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.55}
+code{font-family:Consolas,monospace;background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:13px}
+pre code{background:none;padding:0}
+.tip,.warn{padding:10px 14px;border-radius:6px;margin:12px 0;font-size:14px}
+.tip{background:#e8f6ec;border-left:4px solid var(--ok)}
+.warn{background:#fff3e6;border-left:4px solid var(--warn)}
+details{border:1px solid var(--border);border-radius:6px;padding:8px 14px;margin:8px 0;background:#fafcfe}
+summary{cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.box{border:1px solid var(--border);border-radius:8px;padding:12px 16px;background:#f9fbfd}
+.box b{color:var(--dark)}
+.k{color:#7fd1ff}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:800px){aside{display:none}main{margin:0;padding:16px}}
+@media(max-width:800px){html{-webkit-text-size-adjust:100%}img,svg,video,canvas{max-width:100%;height:auto}table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}input,select,textarea{font-size:16px!important;max-width:100%;min-width:0!important}input[type=search],input[type=text]{width:100%}button,.btn,summary{min-height:36px}header{padding:10px 12px!important}#tabs,.tabs{overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}.wrap{padding:12px!important}section{padding:16px!important}nav h1{margin-right:6px!important}pre{max-width:100%}}#mnav{display:none}@media(max-width:850px){aside,#side{display:block!important;position:fixed!important;top:0;left:0;bottom:0;height:100vh;width:78vw!important;max-width:300px;transform:translateX(-105%);transition:transform .25s;z-index:200;box-shadow:2px 0 12px #0005}body.nav-open aside,body.nav-open #side{transform:none}body.nav-open::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:#0006;z-index:190}main{margin-left:0!important;padding-top:56px!important}#mnav{display:flex;position:fixed;top:8px;left:8px;z-index:150;width:42px;height:42px;align-items:center;justify-content:center;border:0;border-radius:50%;background:#111827;color:#fff;font-size:22px;box-shadow:0 2px 8px #0005;padding:0}}</style>
+</head>
+<body><button id='mnav' aria-label='menu'>☰</button>
+<aside>
+  <h1>☁ Salesforce</h1>
+  <input id="q" placeholder="搜索章节…">
+  <nav id="nav"></nav>
+</aside>
+<main>
+<header class="hero">
+  <h1>Salesforce 学习资料</h1>
+  <div>从零基础到开发/管理员进阶:概念 · 数据模型 · 安全 · 自动化 · Apex · SOQL · LWC · 集成 · 认证路线</div>
+</header>
+
+<section id="intro">
+<h2>1. Salesforce 是什么</h2>
+<p>Salesforce 是全球领先的云端 <b>CRM(客户关系管理)</b>平台,采用 SaaS + PaaS 模式。核心理念:所有客户数据放在一处,销售、服务、营销共享同一视图。底层平台称为 <b>Lightning Platform</b>(原 Force.com),允许用点击(声明式)和代码(编程式)两种方式定制。</p>
+<h3>主要产品云</h3>
+<div class="grid">
+<div class="box"><b>Sales Cloud</b><br>线索、客户、商机、报价、预测</div>
+<div class="box"><b>Service Cloud</b><br>案例(Case)、知识库、omni-channel、现场服务</div>
+<div class="box"><b>Marketing Cloud</b><br>邮件/旅程、受众、营销自动化</div>
+<div class="box"><b>Commerce Cloud</b><br>B2B/B2C 电商</div>
+<div class="box"><b>Experience Cloud</b><br>客户/合作伙伴门户、社区站点</div>
+<div class="box"><b>Data Cloud / Agentforce</b><br>统一客户数据与 AI 智能体</div>
+</div>
+<h3>声明式 vs 编程式</h3>
+<table>
+<tr><th>方式</th><th>工具</th><th>适用</th></tr>
+<tr><td>声明式(点击)</td><td>Object Manager、Flow、验证规则、页面布局、权限集</td><td>能点击解决就不写代码</td></tr>
+<tr><td>编程式(代码)</td><td>Apex、Lightning Web Components、Visualforce、REST/SOAP API</td><td>复杂逻辑、定制 UI、集成</td></tr>
+</table>
+<div class="tip">原则:<b>Clicks, not code</b>——优先使用声明式工具,不够再写代码。</div>
+</section>
+
+<section id="setup">
+<h2>2. 环境准备</h2>
+<ol>
+<li>注册免费 <b>Developer Edition</b> org:<code>developer.salesforce.com/signup</code></li>
+<li>学习平台 <b>Trailhead</b>:<code>trailhead.salesforce.com</code>(有 Trailhead Playground 可练习)</li>
+<li>开发工具:<b>VS Code + Salesforce Extension Pack</b>、<b>Salesforce CLI (<code>sf</code>)</li>
+<li>浏览器里可用 <b>Developer Console</b> 快速运行 Apex / SOQL</li>
+</ol>
+<pre><code># 安装 CLI 后
+sf org login web --alias mydev
+sf project generate --name myproject
+sf project deploy start --target-org mydev
+sf apex run --file scripts/hello.apex --target-org mydev</code></pre>
+<div class="warn">不要在生产 org 里直接试验。使用 Developer org / Sandbox。</div>
+</section>
+
+<section id="model">
+<h2>3. 数据模型</h2>
+<h3>对象(Object)、字段、记录</h3>
+<ul>
+<li><b>标准对象</b>:Account(客户)、Contact(联系人)、Lead(线索)、Opportunity(商机)、Case(案例)、Campaign、Product2、User</li>
+<li><b>自定义对象</b>:API 名称以 <code>__c</code> 结尾,如 <code>Invoice__c</code>;自定义字段同理 <code>Amount__c</code></li>
+<li>每条记录有 18 位大小写敏感 <b>Id</b>(15 位版本大小写敏感,18 位不敏感)</li>
+</ul>
+<h3>关系类型</h3>
+<table>
+<tr><th>类型</th><th>说明</th><th>要点</th></tr>
+<tr><td>Lookup</td><td>松耦合的一对多</td><td>子记录可独立存在;可为空</td></tr>
+<tr><td>Master-Detail</td><td>强耦合父子</td><td>级联删除;可用汇总字段(Roll-up Summary);子记录继承父记录的共享与所有者</td></tr>
+<tr><td>Many-to-Many</td><td>用“交叉对象”(junction)实现两个 Master-Detail</td><td>如 学生-课程</td></tr>
+<tr><td>Hierarchical</td><td>仅 User 对象,自关联</td><td>如经理关系</td></tr>
+<tr><td>External Lookup</td><td>关联外部对象</td><td>Salesforce Connect</td></tr>
+</table>
+<h3>典型标准对象关系</h3>
+<pre><code>Account 1──* Contact
+Account 1──* Opportunity
+Opportunity *──* Contact   (OpportunityContactRole)
+Opportunity *──* Product2  (OpportunityLineItem / PricebookEntry)
+Account 1──* Case
+Lead --(转换)--> Account + Contact + Opportunity</code></pre>
+<h3>字段类型速览</h3>
+<p>Text、Text Area (Long/Rich)、Number、Currency、Percent、Date、DateTime、Checkbox、Picklist、Multi-Select Picklist、Email、Phone、URL、Formula(公式,只读计算)、Roll-up Summary、Geolocation、Auto Number。</p>
+<h3>Record Type 与 Page Layout</h3>
+<p><b>Record Type</b> 让同一对象有不同业务流程(不同选项列表值);<b>Page Layout</b> / <b>Lightning Record Page</b> 控制显示哪些字段和组件。</p>
+</section>
+
+<section id="security">
+<h2>4. 安全与共享模型</h2>
+<p>Salesforce 的访问控制是<b>分层</b>的,从严到松:</p>
+<ol>
+<li><b>组织级</b>:登录 IP、登录时间、MFA</li>
+<li><b>对象级</b>:Profile / Permission Set(CRUD:创建、读、改、删)</li>
+<li><b>字段级</b>:Field-Level Security (FLS)</li>
+<li><b>记录级</b>:决定能看到哪些行</li>
+</ol>
+<h3>记录级共享(从严到松)</h3>
+<table>
+<tr><th>机制</th><th>作用</th></tr>
+<tr><td>OWD (Org-Wide Defaults)</td><td>设定最严格的基础访问:Private / Public Read Only / Public Read/Write / Controlled by Parent</td></tr>
+<tr><td>Role Hierarchy</td><td>上级角色可看下级的记录</td></tr>
+<tr><td>Sharing Rules</td><td>基于所有者或条件向角色/组开放访问</td></tr>
+<tr><td>Manual Sharing</td><td>记录所有者手动共享</td></tr>
+<tr><td>Teams / Territory</td><td>客户团队、商机团队、区域管理</td></tr>
+<tr><td>Apex Managed Sharing</td><td>代码控制共享</td></tr>
+</table>
+<div class="tip">口诀:OWD 先收紧,再通过 Role、Sharing Rule 向外<b>放宽</b>。无法用共享规则把权限变得比 OWD 更严。</div>
+<h3>Profile vs Permission Set</h3>
+<p>每个用户只有<b>一个</b> Profile,但可有<b>多个</b> Permission Set(Group)。最佳实践:Profile 保持最小权限,用 Permission Set 叠加权限。</p>
+</section>
+
+<section id="automation">
+<h2>5. 声明式自动化</h2>
+<h3>Flow(推荐)</h3>
+<table>
+<tr><th>类型</th><th>触发</th></tr>
+<tr><td>Record-Triggered Flow</td><td>记录创建/更新/删除(Before-Save 快速字段更新;After-Save 可建/改其他记录、调用动作)</td></tr>
+<tr><td>Screen Flow</td><td>用户交互向导</td></tr>
+<tr><td>Scheduled-Triggered Flow</td><td>按计划批处理</td></tr>
+<tr><td>Autolaunched Flow</td><td>被其他流程/Apex/API 调用</td></tr>
+<tr><td>Platform Event-Triggered</td><td>平台事件</td></tr>
+</table>
+<div class="warn">Workflow Rule 与 Process Builder 已进入退役阶段,新需求一律使用 Flow。</div>
+<h3>其他声明式工具</h3>
+<ul>
+<li><b>Validation Rule</b>:公式返回 TRUE 时阻止保存并提示错误</li>
+<li><b>Formula Field</b>:动态计算字段</li>
+<li><b>Approval Process</b>:审批流程</li>
+<li><b>Email Alerts / Tasks / Field Updates</b></li>
+</ul>
+<pre><code>// 验证规则示例:关闭赢单的商机必须填写金额
+AND(
+  ISPICKVAL(StageName, "Closed Won"),
+  ISBLANK(Amount)
+)</code></pre>
+<h3>保存顺序(Order of Execution,简化)</h3>
+<ol>
+<li>系统验证(必填、格式)</li>
+<li>Before-Save Flow</li>
+<li>Before Trigger</li>
+<li>自定义验证规则</li>
+<li>保存到数据库(未提交)</li>
+<li>After Trigger</li>
+<li>Assignment / Auto-response / Workflow Rules</li>
+<li>After-Save Flow</li>
+<li>Roll-up 汇总、共享计算</li>
+<li>提交事务(Commit),执行 Post-commit 逻辑(邮件、异步)</li>
+</ol>
+</section>
+
+<section id="soql">
+<h2>6. SOQL 与 SOSL</h2>
+<p><b>SOQL</b>(Salesforce Object Query Language)类似 SQL 的 SELECT,但<b>没有 JOIN</b>,通过关系字段遍历。</p>
+<pre><code>-- 基础查询
+SELECT Id, Name, Industry FROM Account WHERE Industry = 'Technology' ORDER BY Name LIMIT 10
+
+-- 子到父(点号):最多 5 层
+SELECT Id, LastName, Account.Name, Account.Owner.Name FROM Contact
+
+-- 父到子(子查询):关系名为复数
+SELECT Id, Name, (SELECT Id, LastName FROM Contacts) FROM Account
+
+-- 聚合
+SELECT StageName, COUNT(Id), SUM(Amount) FROM Opportunity
+GROUP BY StageName HAVING SUM(Amount) &gt; 100000
+
+-- 日期字面量与绑定变量(Apex 中用 :var)
+SELECT Id FROM Opportunity WHERE CloseDate = THIS_QUARTER
+
+-- 半连接 / 反连接
+SELECT Id FROM Account WHERE Id IN (SELECT AccountId FROM Opportunity WHERE IsWon = true)</code></pre>
+<h3>SOSL(全文搜索)</h3>
+<pre><code>FIND {Acme*} IN NAME FIELDS RETURNING Account(Id, Name), Contact(Id, Name)</code></pre>
+<table>
+<tr><th>对比</th><th>SOQL</th><th>SOSL</th></tr>
+<tr><td>对象范围</td><td>单个对象(及关联)</td><td>可跨多个对象</td></tr>
+<tr><td>用途</td><td>精确结构化查询</td><td>文本关键词搜索</td></tr>
+<tr><td>返回</td><td>记录列表</td><td>列表的列表</td></tr>
+</table>
+</section>
+
+<section id="apex">
+<h2>7. Apex 编程</h2>
+<p>Apex 是类 Java 的强类型、云端运行的语言,面向数据库操作。主要用于<b>触发器(Trigger)</b>、类、批处理、REST 服务。</p>
+<h3>基础语法</h3>
+<pre><code>String name = 'Acme';
+Integer n = 5;
+List&lt;Account&gt; accs = new List&lt;Account&gt;();
+Set&lt;Id&gt; ids = new Set&lt;Id&gt;();
+Map&lt;Id, Account&gt; accMap = new Map&lt;Id, Account&gt;([SELECT Id, Name FROM Account LIMIT 5]);
+
+for (Account a : accMap.values()) {
+    System.debug(a.Name);
+}
+
+Account a = new Account(Name = 'Test');
+insert a;          // DML:insert / update / upsert / delete / undelete
+a.Phone = '123';
+update a;</code></pre>
+<h3>Trigger 最佳实践</h3>
+<ul>
+<li>一个对象一个 Trigger,逻辑放到 Handler 类</li>
+<li><b>Bulkify</b>:永远处理集合,不要在循环里放 SOQL / DML</li>
+<li>使用 <code>Trigger.new</code>、<code>Trigger.old</code>、<code>Trigger.newMap</code>、<code>Trigger.isBefore/isAfter</code></li>
+</ul>
+<pre><code>trigger AccountTrigger on Account (before insert, before update) {
+    AccountTriggerHandler.run(Trigger.new, Trigger.oldMap, Trigger.operationType);
+}
+
+public with sharing class AccountTriggerHandler {
+    public static void run(List&lt;Account&gt; newList, Map&lt;Id,Account&gt; oldMap, System.TriggerOperation op) {
+        for (Account a : newList) {
+            if (String.isBlank(a.Description)) {
+                a.Description = 'Created on ' + Date.today();
+            }
+        }
+    }
+}</code></pre>
+<h3>反例 vs 正例(Governor Limits)</h3>
+<pre><code>// ❌ 循环内查询 —— 超过 100 次 SOQL 就报错
+for (Contact c : contacts) {
+    Account a = [SELECT Id, Name FROM Account WHERE Id = :c.AccountId];
+}
+
+// ✅ 批量查询
+Set&lt;Id&gt; accIds = new Set&lt;Id&gt;();
+for (Contact c : contacts) accIds.add(c.AccountId);
+Map&lt;Id, Account&gt; accs = new Map&lt;Id, Account&gt;([SELECT Id, Name FROM Account WHERE Id IN :accIds]);</code></pre>
+<h3>Governor Limits(同步事务常见限制)</h3>
+<table>
+<tr><th>资源</th><th>限制</th></tr>
+<tr><td>SOQL 查询次数</td><td>100(异步 200)</td></tr>
+<tr><td>SOQL 返回行数</td><td>50,000</td></tr>
+<tr><td>DML 语句次数</td><td>150</td></tr>
+<tr><td>DML 处理行数</td><td>10,000</td></tr>
+<tr><td>CPU 时间</td><td>10,000 ms(异步 60,000 ms)</td></tr>
+<tr><td>Heap 大小</td><td>6 MB(异步 12 MB)</td></tr>
+<tr><td>Callout 次数</td><td>100</td></tr>
+</table>
+<h3>异步 Apex</h3>
+<table>
+<tr><th>方式</th><th>适用</th></tr>
+<tr><td><code>@future</code></td><td>简单异步、callout(不能链式、参数需原始类型)</td></tr>
+<tr><td>Queueable</td><td>可传复杂对象、可链式</td></tr>
+<tr><td>Batch Apex</td><td>海量数据(每批默认 200 条)</td></tr>
+<tr><td>Schedulable</td><td>定时执行</td></tr>
+</table>
+<pre><code>public class MyBatch implements Database.Batchable&lt;SObject&gt; {
+    public Database.QueryLocator start(Database.BatchableContext bc) {
+        return Database.getQueryLocator('SELECT Id, Name FROM Account');
+    }
+    public void execute(Database.BatchableContext bc, List&lt;Account&gt; scope) {
+        // 处理一批
+    }
+    public void finish(Database.BatchableContext bc) {}
+}
+// Database.executeBatch(new MyBatch(), 200);</code></pre>
+<h3>测试</h3>
+<p>部署到生产要求 <b>整体代码覆盖率 ≥ 75%</b>(建议每个类追求 90%+,并且要有断言)。</p>
+<pre><code>@isTest
+private class AccountTriggerTest {
+    @isTest static void testDefaultDescription() {
+        Account a = new Account(Name = 'T');
+        Test.startTest();
+        insert a;
+        Test.stopTest();
+        a = [SELECT Description FROM Account WHERE Id = :a.Id];
+        System.assertNotEquals(null, a.Description, 'Description should be set');
+    }
+}</code></pre>
+<div class="tip">测试默认看不到组织数据(除非 <code>@isTest(SeeAllData=true)</code>,不推荐),应在测试里自己造数据(Test Data Factory)。</div>
+<h3>安全编码</h3>
+<ul>
+<li><code>with sharing</code> 遵守共享规则;<code>inherited sharing</code> 继承调用者</li>
+<li>CRUD/FLS:<code>WITH USER_MODE</code>、<code>Security.stripInaccessible()</code></li>
+<li>防 SOQL 注入:使用绑定变量或 <code>String.escapeSingleQuotes()</code></li>
+</ul>
+<pre><code>List&lt;Account&gt; list = [SELECT Id, Name FROM Account WHERE Name = :input WITH USER_MODE];</code></pre>
+</section>
+
+<section id="lwc">
+<h2>8. Lightning Web Components (LWC)</h2>
+<p>基于标准 Web Components(HTML + JS + CSS)的现代 UI 框架。每个组件一个文件夹,包含 <code>.html</code>、<code>.js</code>、<code>.css</code>、<code>.js-meta.xml</code>。</p>
+<h3>示例:显示客户列表</h3>
+<pre><code>// accountList.html
+&lt;template&gt;
+  &lt;lightning-card title="Accounts" icon-name="standard:account"&gt;
+    &lt;template if:true={accounts.data}&gt;
+      &lt;ul class="slds-m-around_medium"&gt;
+        &lt;template for:each={accounts.data} for:item="acc"&gt;
+          &lt;li key={acc.Id}&gt;{acc.Name}&lt;/li&gt;
+        &lt;/template&gt;
+      &lt;/ul&gt;
+    &lt;/template&gt;
+    &lt;template if:true={accounts.error}&gt;出错了&lt;/template&gt;
+  &lt;/lightning-card&gt;
+&lt;/template&gt;
+
+// accountList.js
+import { LightningElement, wire } from 'lwc';
+import getAccounts from '@salesforce/apex/AccountController.getAccounts';
+
+export default class AccountList extends LightningElement {
+  @wire(getAccounts) accounts;
+}
+
+// AccountController.cls
+public with sharing class AccountController {
+  @AuraEnabled(cacheable=true)
+  public static List&lt;Account&gt; getAccounts() {
+    return [SELECT Id, Name FROM Account WITH USER_MODE LIMIT 20];
+  }
+}</code></pre>
+<h3>核心装饰器与概念</h3>
+<table>
+<tr><th>概念</th><th>说明</th></tr>
+<tr><td><code>@api</code></td><td>公开属性/方法,供父组件使用</td></tr>
+<tr><td><code>@wire</code></td><td>响应式读取数据(Apex、LDS 适配器)</td></tr>
+<tr><td><code>@track</code></td><td>深度跟踪对象/数组变化(现多数场景已不需要)</td></tr>
+<tr><td>事件</td><td>子→父使用 <code>CustomEvent</code>;跨组件使用 Lightning Message Service (LMS)</td></tr>
+<tr><td>Lightning Data Service</td><td><code>lightning-record-form</code> 等,免写 Apex 即可 CRUD</td></tr>
+<tr><td>SLDS</td><td>Salesforce Lightning Design System 样式库</td></tr>
+</table>
+<pre><code>// 子组件派发事件
+this.dispatchEvent(new CustomEvent('select', { detail: { id: this.recordId } }));
+// 父组件
+&lt;c-child onselect={handleSelect}&gt;&lt;/c-child&gt;</code></pre>
+</section>
+
+<section id="integration">
+<h2>9. 集成与 API</h2>
+<table>
+<tr><th>API</th><th>用途</th></tr>
+<tr><td>REST API</td><td>最常用,JSON,轻量</td></tr>
+<tr><td>SOAP API</td><td>传统企业集成,WSDL</td></tr>
+<tr><td>Bulk API 2.0</td><td>大量数据导入导出</td></tr>
+<tr><td>Composite API</td><td>一次请求多个子操作</td></tr>
+<tr><td>Streaming / Platform Events / CDC</td><td>事件驱动、变更数据捕获</td></tr>
+<tr><td>GraphQL API / UI API</td><td>前端灵活取数</td></tr>
+<tr><td>Named Credential + External Credential</td><td>Apex 出站调用时安全管理认证信息</td></tr>
+</table>
+<h3>REST 调用示例</h3>
+<pre><code># 获取 Token(OAuth 2.0 Client Credentials 示例)
+curl -X POST https://MyDomain.my.salesforce.com/services/oauth2/token \
+  -d grant_type=client_credentials -d client_id=XXX -d client_secret=YYY
+
+# 查询
+curl "https://MyDomain.my.salesforce.com/services/data/v61.0/query?q=SELECT+Id,Name+FROM+Account+LIMIT+5" \
+  -H "Authorization: Bearer $TOKEN"
+
+# 创建记录
+curl -X POST https://MyDomain.my.salesforce.com/services/data/v61.0/sobjects/Account \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"Name":"Acme"}'</code></pre>
+<h3>Apex 出站 Callout</h3>
+<pre><code>HttpRequest req = new HttpRequest();
+req.setEndpoint('callout:My_Named_Credential/api/items');
+req.setMethod('GET');
+HttpResponse res = new Http().send(req);
+if (res.getStatusCode() == 200) {
+    Map&lt;String,Object&gt; body = (Map&lt;String,Object&gt;) JSON.deserializeUntyped(res.getBody());
+}</code></pre>
+<h3>自定义 Apex REST</h3>
+<pre><code>@RestResource(urlMapping='/Invoice/*')
+global with sharing class InvoiceService {
+    @HttpGet
+    global static Account doGet() {
+        String id = RestContext.request.requestURI.substringAfterLast('/');
+        return [SELECT Id, Name FROM Account WHERE Id = :id];
+    }
+}</code></pre>
+<div class="tip">OAuth 流程选择:Web Server(用户授权)、JWT Bearer(服务器到服务器)、Client Credentials、Device Flow。</div>
+</section>
+
+<section id="admin">
+<h2>10. 管理员日常</h2>
+<ul>
+<li><b>报表与仪表板</b>:Tabular / Summary / Matrix / Joined;Dashboard 来源于报表</li>
+<li><b>数据导入</b>:Data Import Wizard(小量)、Data Loader / <code>sf data</code>(大量)</li>
+<li><b>外部 Id</b>:用于 upsert 与集成匹配</li>
+<li><b>去重</b>:Duplicate Rules + Matching Rules</li>
+<li><b>环境与发布</b>:Sandbox(Developer / Developer Pro / Partial / Full)→ Change Set 或 DevOps Center / Git + CI</li>
+<li><b>元数据</b>:Metadata API、SFDX 源格式、Unlocked Package</li>
+<li><b>Lightning App Builder</b>:拖拽页面、动态表单、动态操作</li>
+</ul>
+<h3>Sandbox 类型</h3>
+<table>
+<tr><th>类型</th><th>数据</th><th>用途</th></tr>
+<tr><td>Developer</td><td>仅元数据</td><td>开发与单元测试</td></tr>
+<tr><td>Developer Pro</td><td>仅元数据(更大存储)</td><td>开发 / QA</td></tr>
+<tr><td>Partial Copy</td><td>元数据 + 部分数据</td><td>UAT、集成测试</td></tr>
+<tr><td>Full</td><td>完整拷贝</td><td>性能测试、预生产</td></tr>
+</table>
+</section>
+
+<section id="path">
+<h2>11. 学习路线</h2>
+<table>
+<tr><th>阶段</th><th>内容</th><th>时间(参考)</th></tr>
+<tr><td>第 1 周</td><td>Trailhead:Cloud Basics、Data Modeling、Lightning Experience、Security</td><td>10–15 h</td></tr>
+<tr><td>第 2–3 周</td><td>Flow、验证规则、报表仪表板、用户管理</td><td>20 h</td></tr>
+<tr><td>第 4–6 周</td><td>Apex Basics、SOQL/SOSL、Trigger、测试</td><td>30 h</td></tr>
+<tr><td>第 7–9 周</td><td>LWC、SLDS、事件、与 Apex 交互</td><td>30 h</td></tr>
+<tr><td>第 10–12 周</td><td>集成、Async Apex、DevOps、项目实战</td><td>30 h</td></tr>
+</table>
+<h3>推荐资源</h3>
+<ul>
+<li>Trailhead(官方,免费,有徽章)</li>
+<li>Salesforce Developer 文档:<code>developer.salesforce.com/docs</code></li>
+<li>Salesforce Help:<code>help.salesforce.com</code></li>
+<li>Trailblazer Community 社区提问</li>
+<li>YouTube / B 站:Salesforce Apex / LWC 系列教程</li>
+</ul>
+<h3>常见认证</h3>
+<table>
+<tr><th>认证</th><th>方向</th></tr>
+<tr><td>Salesforce Certified Administrator</td><td>入门必考</td></tr>
+<tr><td>Platform App Builder</td><td>声明式应用开发</td></tr>
+<tr><td>Platform Developer I / II</td><td>Apex、LWC 开发</td></tr>
+<tr><td>JavaScript Developer I</td><td>前端 / LWC</td></tr>
+<tr><td>Integration Architect / Data Architect / Sharing &amp; Visibility Architect</td><td>架构师方向</td></tr>
+<tr><td>Sales / Service Cloud Consultant</td><td>顾问方向</td></tr>
+</table>
+</section>
+
+<section id="cheat">
+<h2>12. 速查表</h2>
+<h3>常用 Apex 片段</h3>
+<pre><code>// 日志
+System.debug(LoggingLevel.INFO, 'msg');
+
+// 安全 DML + 部分成功
+Database.SaveResult[] results = Database.insert(records, false);
+for (Database.SaveResult r : results) {
+    if (!r.isSuccess()) { System.debug(r.getErrors()[0].getMessage()); }
+}
+
+// 动态描述
+Schema.DescribeSObjectResult d = Account.SObjectType.getDescribe();
+Boolean canCreate = d.isCreateable();
+
+// 自定义设置 / 自定义元数据
+My_Setting__mdt cfg = My_Setting__mdt.getInstance('Default');
+
+// 异步
+System.enqueueJob(new MyQueueable());
+System.scheduleBatch(new MyBatch(), 'job', 5);</code></pre>
+<h3>常用 CLI</h3>
+<pre><code>sf org list
+sf org open -o mydev
+sf data query -q "SELECT Id, Name FROM Account LIMIT 5" -o mydev
+sf apex run test --test-level RunLocalTests --result-format human -o mydev
+sf project retrieve start -m ApexClass
+sf project deploy start --source-dir force-app --dry-run</code></pre>
+<h3>常见错误</h3>
+<table>
+<tr><th>错误</th><th>原因 / 解决</th></tr>
+<tr><td>Too many SOQL queries: 101</td><td>循环里写了 SOQL,改为批量</td></tr>
+<tr><td>Too many DML statements: 151</td><td>循环里 DML,收集后统一执行</td></tr>
+<tr><td>MIXED_DML_OPERATION</td><td>同一事务混用 Setup 与非 Setup 对象,拆分到 @future / Queueable</td></tr>
+<tr><td>UNABLE_TO_LOCK_ROW</td><td>并发更新同一记录,重试或缩小批次</td></tr>
+<tr><td>You have uncommitted work pending</td><td>DML 之后再 callout,调整顺序或异步</td></tr>
+<tr><td>FIELD_CUSTOM_VALIDATION_EXCEPTION</td><td>被验证规则拦截</td></tr>
+<tr><td>Attempt to de-reference a null object</td><td>空指针,使用 <code>?.</code> 安全导航</td></tr>
+</table>
+</section>
+
+<section id="quiz">
+<h2>13. 自测题</h2>
+<details><summary>Q1. Lookup 与 Master-Detail 的主要区别?</summary>Master-Detail 强依赖:子记录必须有父、级联删除、可建 Roll-up Summary、继承父记录共享设置;Lookup 松耦合,可为空,独立存在。</details>
+<details><summary>Q2. OWD 设成 Private,怎样让销售经理看到下属的记录?</summary>Role Hierarchy(开启“使用层级授权”)——上级角色自动可访问下级拥有的记录。</details>
+<details><summary>Q3. 为什么 Trigger 里不能在 for 循环内写 SOQL?</summary>同步事务 SOQL 限制 100 次;批量触发(最多 200 条)时会超限。应先收集 Id,再一次查询并放入 Map。</details>
+<details><summary>Q4. @wire 与命令式调用 Apex 的差别?</summary>@wire 响应式、自动缓存、要求 <code>cacheable=true</code>(只读);命令式调用在需要 DML 或按事件触发时使用。</details>
+<details><summary>Q5. Before-Save Flow 与 After-Save Flow 如何选择?</summary>只更新触发记录自身字段 → Before-Save(最快,不占额外 DML);需要创建/更新其他记录或发起动作 → After-Save。</details>
+<details><summary>Q6. 部署到生产的 Apex 覆盖率要求?</summary>整体 ≥ 75%,且所有触发器至少有一定覆盖;测试必须通过。</details>
+<details><summary>Q7. Profile 与 Permission Set 怎么搭配?</summary>Profile 给最小基础权限;Permission Set / Group 按职能叠加,更易维护。</details>
+<details><summary>Q8. Apex 如何安全调用外部服务?</summary>用 Named Credential(+External Credential),避免硬编码密钥;并在 Remote Site / 凭据中配置端点。</details>
+</section>
+
+<footer>由 Claude 生成 · 版本信息以 Salesforce 官方文档(release notes)为准 · 每年 3 次大版本(Spring / Summer / Winter)</footer>
+</main>
+
+<script>
+const secs=[...document.querySelectorAll('main section')];
+const nav=document.getElementById('nav');
+secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2').textContent;nav.appendChild(a)});
+document.getElementById('q').addEventListener('input',e=>{
+  const v=e.target.value.trim().toLowerCase();
+  secs.forEach((s,i)=>{const hit=!v||s.textContent.toLowerCase().includes(v);s.style.display=hit?'':'none';nav.children[i].style.display=hit?'':'none'});
+});
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){[...nav.children].forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+<script>(function(){var b=document.getElementById('mnav');if(!b)return;b.onclick=function(e){e.stopPropagation();document.body.classList.toggle('nav-open')};document.addEventListener('click',function(e){var c=document.body.classList;if(!c.contains('nav-open'))return;var s=document.querySelector('aside,#side');if(!s.contains(e.target)||e.target.closest('a'))c.remove('nav-open')})})();</script></body>
+</html>

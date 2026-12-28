@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>命令速查 Shell / Docker / K8s</title>
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--card:#f2f2f7;--code:#e5e5ea;--acc:#0a66d8;--mut:#6b6b70}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--card:#1c1c1e;--code:#2c2c2e;--acc:#6cb2ff;--mut:#9a9aa0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,"Hiragino Sans","PingFang SC",sans-serif}
+header{position:sticky;top:0;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--code);z-index:9}
+input{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--code);border-radius:10px;background:var(--card);color:var(--fg)}
+nav{display:flex;gap:8px;margin-top:8px}
+nav button{flex:1;padding:8px;border:0;border-radius:8px;background:var(--card);color:var(--fg);font-size:14px}
+nav button.on{background:var(--acc);color:#fff}
+main{padding:8px 12px 60px}
+section{display:none}section.on{display:block}
+h2{font-size:16px;margin:18px 0 6px;color:var(--acc)}
+.c{background:var(--card);border-radius:10px;padding:8px 10px;margin:6px 0}
+.c code{display:block;background:var(--code);padding:6px 8px;border-radius:6px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.c span{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.c em{display:block;font-style:normal;font-size:13px;margin-top:5px;padding:4px 8px;border-left:3px solid var(--acc);background:var(--bg)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<input id="q" type="search" placeholder="搜索命令 / 说明 (如 logs, 端口, 删除)">
+<nav><button data-t="sh" class="on">Shell</button><button data-t="dk">Docker</button><button data-t="k8">K8s</button><button data-t="rx">正则</button><button data-t="jv">Java</button></nav>
+</header>
+<main>
+
+<section id="sh" class="on">
+<h2>文件 / 目录</h2>
+<div class="c"><code>ls -lah</code><span>详细列表(含隐藏文件)</span></div>
+<div class="c"><code>cd - ; pwd</code><span>回到上一目录 / 当前路径</span></div>
+<div class="c"><code>cp -r src dst ; mv a b ; rm -rf dir</code><span>复制 / 移动 / 删除(rm -rf 慎用)</span></div>
+<div class="c"><code>mkdir -p a/b/c ; touch f</code><span>多级建目录 / 建空文件</span></div>
+<div class="c"><code>find . -name "*.log" -mtime -1</code><span>找 1 天内修改的 log</span></div>
+<div class="c"><code>du -sh * | sort -h ; df -h</code><span>目录大小 / 磁盘使用</span></div>
+<div class="c"><code>chmod 755 f ; chown user:grp f</code><span>权限 / 属主</span></div>
+<div class="c"><code>tar czf a.tgz dir ; tar xzf a.tgz -C /tmp</code><span>压缩 / 解压</span></div>
+<h2>查看 / 搜索文本</h2>
+<div class="c"><code>tail -f app.log</code><span>实时跟踪日志</span></div>
+<div class="c"><code>tail -n 200 f ; head -n 20 f</code><span>末尾 / 开头 N 行</span></div>
+<div class="c"><code>less +F f</code><span>翻页查看,Ctrl+C 退出跟踪,/ 搜索,q 退出</span></div>
+<div class="c"><code>grep -rn "ERROR" .</code><span>递归搜索并显示行号</span></div>
+<div class="c"><code>grep -C 3 -i "timeout" f</code><span>忽略大小写,前后各 3 行</span></div>
+<div class="c"><code>grep -v "^#" f | grep -v "^$"</code><span>去掉注释和空行</span></div>
+<div class="c"><code>awk '{print $1,$3}' f</code><span>取第 1、3 列</span></div>
+<div class="c"><code>sed -i 's/old/new/g' f</code><span>原地替换</span></div>
+<div class="c"><code>sort f | uniq -c | sort -rn | head</code><span>统计出现次数 Top</span></div>
+<div class="c"><code>wc -l f</code><span>行数</span></div>
+<h2>进程 / 系统</h2>
+<div class="c"><code>ps aux | grep xxx</code><span>查进程</span></div>
+<div class="c"><code>top ; htop</code><span>CPU / 内存</span></div>
+<div class="c"><code>kill PID ; kill -9 PID ; pkill -f name</code><span>结束进程(-9 强制)</span></div>
+<div class="c"><code>free -h ; uptime ; uname -a</code><span>内存 / 负载 / 内核</span></div>
+<div class="c"><code>systemctl status|start|stop|restart|enable xxx</code><span>服务管理</span></div>
+<div class="c"><code>journalctl -u xxx -f --since "1 hour ago"</code><span>服务日志</span></div>
+<div class="c"><code>nohup cmd > out.log 2>&1 &</code><span>后台运行</span></div>
+<div class="c"><code>crontab -l ; crontab -e</code><span>定时任务(分 时 日 月 周)</span></div>
+<h2>网络</h2>
+<div class="c"><code>ss -tlnp ; netstat -tlnp</code><span>监听端口及进程</span></div>
+<div class="c"><code>lsof -i :8080</code><span>谁占用了端口</span></div>
+<div class="c"><code>curl -I https://host ; curl -v -X POST -d '{}' -H 'Content-Type: application/json' URL</code><span>看响应头 / 发 POST</span></div>
+<div class="c"><code>ping host ; traceroute host ; nslookup host</code><span>连通性 / 路由 / DNS</span></div>
+<div class="c"><code>nc -zv host 443</code><span>测端口是否通</span></div>
+<div class="c"><code>ssh -p 22 user@host ; scp f user@host:/path</code><span>登录 / 拷贝</span></div>
+<div class="c"><code>ssh -L 8080:localhost:80 user@host</code><span>本地端口转发</span></div>
+<div class="c"><code>iptables -L -n ; firewall-cmd --list-all</code><span>防火墙规则</span></div>
+<h2>nslookup / DNS</h2>
+<div class="c"><code>nslookup host</code><span>查询域名对应的 IP</span></div>
+<div class="c"><code>nslookup host 8.8.8.8</code><span>指定 DNS 服务器查询</span></div>
+<div class="c"><code>nslookup -type=MX domain</code><span>查 MX 记录(还有 A / AAAA / CNAME / TXT / NS)</span></div>
+<div class="c"><code>nslookup 10.0.0.1</code><span>反向解析(IP 查域名)</span></div>
+<div class="c"><code>nslookup -debug host</code><span>显示详细应答</span></div>
+<div class="c"><code>dig host +short ; dig @DNS host</code><span>dig 更详细(如已安装)</span></div>
+<h2>scp</h2>
+<div class="c"><code>scp f user@host:/path/</code><span>本地 → 远程</span></div>
+<div class="c"><code>scp user@host:/path/f ./</code><span>远程 → 本地</span></div>
+<div class="c"><code>scp -r dir user@host:/path/</code><span>拷贝目录</span></div>
+<div class="c"><code>scp -P 2222 f user@host:/path/</code><span>指定端口(scp 是大写 P,ssh 是小写 p)</span></div>
+<div class="c"><code>scp -i key.pem f user@host:/path/</code><span>指定私钥</span></div>
+<div class="c"><code>scp user1@h1:/p/f user2@h2:/p/</code><span>远程到远程(经本机中转)</span></div>
+<div class="c"><code>scp -C f user@host:/path/</code><span>压缩传输</span></div>
+<div class="c"><code>rsync -avz --progress src/ user@host:/dst/</code><span>增量同步,可断点续传(替代方案)</span></div>
+<h2>less 操作</h2>
+<div class="c"><code>less f ; cmd | less</code><span>打开文件 / 查看命令输出</span></div>
+<div class="c"><code>空格 / f   b   d   u</code><span>下一页 / 上一页 / 下半页 / 上半页</span></div>
+<div class="c"><code>j / ↓ / Enter   k / ↑</code><span>下一行 / 上一行</span></div>
+<div class="c"><code>g   G   50g</code><span>文件开头 / 末尾 / 跳到第 50 行</span></div>
+<div class="c"><code>/word   ?word</code><span>向下 / 向上搜索</span></div>
+<div class="c"><code>n   N</code><span>下一个 / 上一个匹配</span></div>
+<div class="c"><code>&amp;word</code><span>只显示包含 word 的行(&amp; 后回车清除)</span></div>
+<div class="c"><code>F</code><span>实时跟踪(类似 tail -f),Ctrl+C 退出跟踪</span></div>
+<div class="c"><code>-N   -S   -i</code><span>显示行号 / 不换行 / 搜索忽略大小写(再按一次取消)</span></div>
+<div class="c"><code>m + 字母 ; ' + 字母</code><span>设置书签 / 跳到书签</span></div>
+<div class="c"><code>v</code><span>用编辑器打开当前文件</span></div>
+<div class="c"><code>h   q</code><span>帮助 / 退出</span></div>
+<div class="c"><code>less -R f</code><span>保留颜色输出</span></div>
+<h2>vi / vim 操作</h2>
+<div class="c"><code>vi f ; vi +50 f ; vi +/word f</code><span>打开 / 跳到第 50 行 / 跳到匹配处</span></div>
+<div class="c"><code>i   a   o   O   I   A</code><span>进入插入模式:光标前 / 光标后 / 下方新行 / 上方新行 / 行首 / 行尾</span></div>
+<div class="c"><code>Esc</code><span>回到普通模式</span></div>
+<div class="c"><code>:w   :q   :wq   ZZ</code><span>保存 / 退出 / 保存并退出 / 同上</span></div>
+<div class="c"><code>:q!   :w!   :w newname</code><span>不保存强制退出 / 强制保存 / 另存</span></div>
+<div class="c"><code>:wq!   :x</code><span>强制保存退出 / 有改动才保存退出</span></div>
+<div class="c"><code>h j k l   w b e   0 ^ $</code><span>左下上右 / 词移动 / 行首 首字符 行尾</span></div>
+<div class="c"><code>gg   G   :50   50G</code><span>文件开头 / 末尾 / 跳到第 50 行</span></div>
+<div class="c"><code>Ctrl+f   Ctrl+b   Ctrl+d   Ctrl+u</code><span>下一页 / 上一页 / 下半页 / 上半页</span></div>
+<div class="c"><code>x   dd   5dd   dw   D</code><span>删字符 / 删行 / 删 5 行 / 删词 / 删到行尾</span></div>
+<div class="c"><code>yy   5yy   p   P</code><span>复制行 / 复制 5 行 / 粘贴到后 / 粘贴到前</span></div>
+<div class="c"><code>u   Ctrl+r   .</code><span>撤销 / 重做 / 重复上次操作</span></div>
+<div class="c"><code>cw   cc   C   r   R</code><span>改词 / 改行 / 改到行尾 / 替换字符 / 替换模式</span></div>
+<div class="c"><code>/word   ?word   n   N</code><span>向下 / 向上搜索 / 下一个 / 上一个</span></div>
+<div class="c"><code>:%s/old/new/g</code><span>全文替换(加 c 逐个确认:/gc)</span></div>
+<div class="c"><code>:10,20s/old/new/g</code><span>只替换 10~20 行</span></div>
+<div class="c"><code>:set nu   :set nonu</code><span>显示 / 隐藏行号</span></div>
+<div class="c"><code>:set paste</code><span>粘贴多行前开启,避免缩进错乱(粘完 :set nopaste)</span></div>
+<div class="c"><code>:noh</code><span>取消搜索高亮</span></div>
+<div class="c"><code>v   V   Ctrl+v</code><span>字符选择 / 行选择 / 块选择(之后可 d y &gt; &lt; 操作)</span></div>
+<div class="c"><code>:r otherfile   :r !cmd</code><span>插入文件内容 / 命令输出</span></div>
+<div class="c"><code>:!cmd</code><span>在 vi 里执行 shell 命令</span></div>
+<div class="c"><code>:e!</code><span>放弃修改并重新读取文件</span></div>
+<div class="c"><code>:%d   gg dG</code><span>清空全文</span></div>
+<div class="c"><code>:sp f   :vsp f   Ctrl+w w</code><span>横向 / 纵向分屏 / 切换窗口</span></div>
+<div class="c"><code>vi 提示 swap file 存在</code><span>按 R 恢复 / D 删除 swap / Q 退出;确认没有别人在编辑后删掉 .f.swp</span></div>
+<h2>其他</h2>
+<div class="c"><code>history | grep xxx ; !!</code><span>历史命令 / 重复上条</span></div>
+<div class="c"><code>export VAR=1 ; env | grep VAR</code><span>环境变量</span></div>
+<div class="c"><code>for i in {1..5}; do echo $i; done</code><span>循环</span></div>
+<div class="c"><code>cmd1 && cmd2 ; cmd1 || cmd2 ; cmd1 | cmd2</code><span>成功才执行 / 失败才执行 / 管道</span></div>
+<div class="c"><code>date "+%F %T" ; date -d "yesterday" +%F</code><span>日期格式</span></div>
+</section>
+
+<section id="dk">
+<h2>容器</h2>
+<div class="c"><code>docker ps ; docker ps -a</code><span>运行中 / 全部容器</span></div>
+<div class="c"><code>docker run -d --name web -p 8080:80 -v /data:/data -e KEY=val nginx</code><span>后台启动,映射端口、挂载、环境变量</span></div>
+<div class="c"><code>docker run -it --rm ubuntu bash</code><span>交互式临时容器,退出即删</span></div>
+<div class="c"><code>docker start|stop|restart|rm web</code><span>启动 / 停止 / 重启 / 删除</span></div>
+<div class="c"><code>docker rm -f $(docker ps -aq)</code><span>删除所有容器(慎用)</span></div>
+<div class="c"><code>docker exec -it web bash</code><span>进入容器(没有 bash 用 sh)</span></div>
+<div class="c"><code>docker logs -f --tail 200 web</code><span>实时日志,最后 200 行</span></div>
+<div class="c"><code>docker logs --since 1h web</code><span>最近 1 小时日志</span></div>
+<div class="c"><code>docker inspect web</code><span>详细信息(IP、挂载、环境变量)</span></div>
+<div class="c"><code>docker stats ; docker top web</code><span>资源占用 / 进程</span></div>
+<div class="c"><code>docker cp web:/path/f ./ ; docker cp f web:/path/</code><span>容器与主机互拷文件</span></div>
+<div class="c"><code>docker port web</code><span>端口映射</span></div>
+<div class="c"><code>docker update --restart unless-stopped web</code><span>修改重启策略</span></div>
+<h2>镜像</h2>
+<div class="c"><code>docker images ; docker pull img:tag</code><span>列出 / 拉取</span></div>
+<div class="c"><code>docker build -t name:tag .</code><span>用当前目录 Dockerfile 构建</span></div>
+<div class="c"><code>docker tag a:1 reg/a:1 ; docker push reg/a:1</code><span>打标签 / 推送</span></div>
+<div class="c"><code>docker rmi img</code><span>删除镜像</span></div>
+<div class="c"><code>docker save -o a.tar img ; docker load -i a.tar</code><span>导出 / 导入镜像(离线环境)</span></div>
+<div class="c"><code>docker history img</code><span>镜像分层</span></div>
+<h2>清理</h2>
+<div class="c"><code>docker system df</code><span>占用空间</span></div>
+<div class="c"><code>docker system prune -a --volumes</code><span>清理未使用的所有资源(慎用)</span></div>
+<div class="c"><code>docker container prune ; docker image prune ; docker volume prune</code><span>分别清理</span></div>
+<h2>网络 / 卷</h2>
+<div class="c"><code>docker network ls ; docker network create net1</code><span>网络列表 / 创建</span></div>
+<div class="c"><code>docker network inspect net1</code><span>查看网络内的容器</span></div>
+<div class="c"><code>docker volume ls ; docker volume create v1</code><span>卷列表 / 创建</span></div>
+<h2>Compose</h2>
+<div class="c"><code>docker compose up -d</code><span>后台启动(旧版: docker-compose)</span></div>
+<div class="c"><code>docker compose down ; docker compose down -v</code><span>停止删除(-v 连卷一起删)</span></div>
+<div class="c"><code>docker compose ps ; docker compose logs -f svc</code><span>状态 / 日志</span></div>
+<div class="c"><code>docker compose restart svc ; docker compose pull</code><span>重启服务 / 拉新镜像</span></div>
+<div class="c"><code>docker compose exec svc sh</code><span>进入服务容器</span></div>
+<div class="c"><code>docker compose up -d --build --force-recreate</code><span>重新构建并重建</span></div>
+</section>
+
+<section id="k8">
+<h2>基础 / 上下文</h2>
+<div class="c"><code>kubectl config get-contexts</code><span>集群上下文列表</span></div>
+<div class="c"><code>kubectl config use-context NAME</code><span>切换集群</span></div>
+<div class="c"><code>kubectl config set-context --current --namespace=NS</code><span>设置默认 namespace</span></div>
+<div class="c"><code>kubectl get ns ; kubectl cluster-info</code><span>命名空间 / 集群信息</span></div>
+<h2>查看资源</h2>
+<div class="c"><code>kubectl get pods -n NS -o wide</code><span>Pod 列表(含节点、IP)</span></div>
+<div class="c"><code>kubectl get pods -A</code><span>所有 namespace</span></div>
+<div class="c"><code>kubectl get all -n NS</code><span>常用资源一览</span></div>
+<div class="c"><code>kubectl get deploy,svc,ing,cm,secret,pvc -n NS</code><span>多种资源</span></div>
+<div class="c"><code>kubectl get pod X -o yaml</code><span>YAML 输出(也可 -o json / -o jsonpath)</span></div>
+<div class="c"><code>kubectl get pods -l app=web</code><span>按标签筛选</span></div>
+<div class="c"><code>kubectl get pods -w</code><span>持续观察变化</span></div>
+<div class="c"><code>kubectl get pods --field-selector=status.phase!=Running -A</code><span>找出非 Running 的 Pod</span></div>
+<div class="c"><code>kubectl get nodes ; kubectl top nodes ; kubectl top pods -n NS</code><span>节点 / 资源占用(需 metrics-server)</span></div>
+<div class="c"><code>kubectl get events -n NS --sort-by=.lastTimestamp</code><span>最近事件(排错很有用)</span></div>
+<h2>排错</h2>
+<div class="c"><code>kubectl describe pod X -n NS</code><span>详情和 Events(看 Pending / CrashLoop 原因)</span></div>
+<div class="c"><code>kubectl logs X -n NS -f --tail=200</code><span>实时日志</span></div>
+<div class="c"><code>kubectl logs X -c CONTAINER</code><span>多容器 Pod 指定容器</span></div>
+<div class="c"><code>kubectl logs X --previous</code><span>上一次崩溃容器的日志</span></div>
+<div class="c"><code>kubectl exec -it X -n NS -- sh</code><span>进入容器</span></div>
+<div class="c"><code>kubectl port-forward pod/X 8080:80</code><span>本地端口转发(也可 svc/NAME)</span></div>
+<div class="c"><code>kubectl cp NS/X:/path/f ./f</code><span>拷贝文件</span></div>
+<div class="c"><code>kubectl run tmp --rm -it --image=busybox -- sh</code><span>临时调试 Pod</span></div>
+<div class="c"><code>kubectl debug -it X --image=busybox --target=CONTAINER</code><span>临时调试容器</span></div>
+<h2>查看 Pod 设置信息</h2>
+<div class="c"><code>kubectl describe pod X -n NS</code><span>综合信息:镜像、端口、环境变量、挂载、资源限制、探针、Events</span></div>
+<div class="c"><code>kubectl get pod X -n NS -o yaml</code><span>完整配置 YAML(含 status)</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.spec.containers[*].image}'</code><span>镜像</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.status.podIP}{"\n"}{.spec.nodeName}{"\n"}'</code><span>Pod IP / 所在节点</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.spec.containers[*].name}'</code><span>容器名列表(多容器时用)</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.spec.containers[0].resources}'</code><span>CPU / 内存 requests 和 limits</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.spec.containers[0].env}'</code><span>环境变量(配置)</span></div>
+<div class="c"><code>kubectl exec X -n NS -- env</code><span>容器内实际环境变量</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.spec.volumes}'</code><span>卷定义(ConfigMap / Secret / PVC)</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.spec.containers[0].volumeMounts}'</code><span>挂载路径</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.spec.serviceAccountName}'</code><span>ServiceAccount</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.status.phase} {.status.qosClass}'</code><span>状态 / QoS 等级</span></div>
+<div class="c"><code>kubectl get pod X --show-labels</code><span>标签</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.metadata.ownerReferences[*].name}'</code><span>上级(ReplicaSet / StatefulSet 等)</span></div>
+<div class="c"><code>kubectl get pod X -o custom-columns=NAME:.metadata.name,IMG:.spec.containers[*].image,NODE:.spec.nodeName</code><span>自定义列显示</span></div>
+<div class="c"><code>kubectl get pods -n NS -o wide</code><span>一览:IP、节点、就绪状态</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.status.containerStatuses[*].restartCount}'</code><span>重启次数</span></div>
+<div class="c"><code>kubectl get pod X -o jsonpath='{.status.containerStatuses[0].lastState}'</code><span>上次终止原因(如 OOMKilled)</span></div>
+<div class="c"><code>kubectl get deploy NAME -n NS -o yaml</code><span>Pod 的模板配置要在 Deployment 里看和改</span></div>
+<div class="c"><code>kubectl top pod X -n NS --containers</code><span>当前 CPU / 内存使用</span></div>
+<div class="c"><code>kubectl get pod X -o yaml | grep -A5 -i probe</code><span>探针配置(liveness / readiness)</span></div>
+<h2>进入 Pod</h2>
+<div class="c"><code>kubectl exec -it X -n NS -- bash</code><span>进入 Pod(bash)</span></div>
+<div class="c"><code>kubectl exec -it X -n NS -- sh</code><span>没有 bash 时用 sh</span></div>
+<div class="c"><code>kubectl exec -it X -n NS -c CONTAINER -- sh</code><span>多容器 Pod 指定容器</span></div>
+<div class="c"><code>kubectl exec X -n NS -- ls /app</code><span>不进入,直接执行单条命令</span></div>
+<div class="c"><code>kubectl exec X -n NS -- cat /path/f</code><span>查看容器内文件</span></div>
+<div class="c"><code>kubectl exec -it deploy/NAME -n NS -- sh</code><span>按 Deployment 名进入(自动选一个 Pod)</span></div>
+<div class="c"><code>kubectl exec -it X -n NS -- env | grep KEY</code><span>查环境变量</span></div>
+<div class="c"><code>kubectl exec -it X -- sh -c 'cmd1 && cmd2'</code><span>执行带管道 / 多条命令</span></div>
+<div class="c"><code>kubectl exec -it X -n NS -- su - USER</code><span>以其他用户进入(需有权限)</span></div>
+<div class="c"><code>kubectl debug -it X -n NS --image=busybox --target=CONTAINER</code><span>容器没有 shell 时,挂调试容器进入</span></div>
+<div class="c"><code>kubectl debug X -it --copy-to=X-debug --container=CONTAINER -- sh</code><span>复制一个 Pod 来调试,不影响原 Pod</span></div>
+<div class="c"><code>kubectl cp NS/X:/path/f ./f ; kubectl cp ./f NS/X:/path/f</code><span>拷出 / 拷入文件(容器内需有 tar)</span></div>
+<div class="c"><code>exit 或 Ctrl+D</code><span>退出 Pod 的 shell</span></div>
+<div class="c"><code>Unable to use a TTY / executable file not found</code><span>报错时:换 sh、去掉 -t、或确认容器名和镜像里有该 shell</span></div>
+<h2>部署 / 变更</h2>
+<div class="c"><code>kubectl apply -f file.yaml</code><span>创建或更新</span></div>
+<div class="c"><code>kubectl delete -f file.yaml ; kubectl delete pod X</code><span>删除(Pod 由 Deployment 管理时会自动重建)</span></div>
+<div class="c"><code>kubectl delete pod X --grace-period=0 --force</code><span>强制删除卡住的 Pod</span></div>
+<div class="c"><code>kubectl edit deploy NAME</code><span>在线编辑</span></div>
+<div class="c"><code>kubectl scale deploy NAME --replicas=3</code><span>扩缩容</span></div>
+<div class="c"><code>kubectl set image deploy/NAME c=img:tag</code><span>更新镜像</span></div>
+<div class="c"><code>kubectl rollout status deploy/NAME</code><span>发布进度</span></div>
+<div class="c"><code>kubectl rollout restart deploy/NAME</code><span>滚动重启</span></div>
+<div class="c"><code>kubectl rollout history deploy/NAME ; kubectl rollout undo deploy/NAME</code><span>历史 / 回滚</span></div>
+<div class="c"><code>kubectl label pod X k=v ; kubectl annotate pod X k=v</code><span>标签 / 注解</span></div>
+<div class="c"><code>kubectl create job --from=cronjob/NAME manual-1</code><span>手动触发 CronJob</span></div>
+<div class="c"><code>kubectl patch cronjob NAME -p '{"spec":{"suspend":true}}'</code><span>暂停 CronJob</span></div>
+<h2>配置 / 其他</h2>
+<div class="c"><code>kubectl get secret S -o jsonpath='{.data.KEY}' | base64 -d</code><span>解码 Secret</span></div>
+<div class="c"><code>kubectl create cm NAME --from-file=f</code><span>创建 ConfigMap</span></div>
+<div class="c"><code>kubectl cordon|uncordon|drain NODE --ignore-daemonsets</code><span>节点 禁止调度 / 恢复 / 排空</span></div>
+<div class="c"><code>kubectl api-resources ; kubectl explain pod.spec</code><span>资源类型 / 字段说明</span></div>
+<div class="c"><code>kubectl auth can-i create pods -n NS</code><span>权限检查</span></div>
+<div class="c"><code>alias k=kubectl</code><span>常用简写;get 的缩写: po svc deploy ns cm pvc ing</span></div>
+</section>
+
+<section id="rx">
+<h2>1. 先理解:正则是什么</h2>
+<div class="c"><code>abc</code><span>普通字符按字面匹配。正则就是"普通字符 + 特殊符号"组成的搜索模式,用来描述一类文字的规律</span><em>例: cat 对 "concatenate" → 匹配中间的 cat</em></div>
+<div class="c"><code>\.  \*  \?  \(  \[  \\</code><span>特殊符号想当普通字符用,前面加 \ 转义</span><em>例: a\.b 匹配 "a.b",不匹配 "axb";不转义的 a.b 两个都匹配</em></div>
+<h2>2. 匹配单个字符</h2>
+<div class="c"><code>.</code><span>任意一个字符(默认不含换行)</span><em>例: a.c → abc ✓  a1c ✓  a-c ✓  ac ✗(中间必须有 1 个字符)</em></div>
+<div class="c"><code>[abc]</code><span>a、b、c 中任意一个</span><em>例: gr[ae]y → gray ✓  grey ✓  groy ✗</em></div>
+<div class="c"><code>[a-z]  [A-Z]  [0-9]  [a-zA-Z0-9_]</code><span>范围</span><em>例: [A-Z][a-z]+ → Tokyo ✓  tokyo ✗(首字母必须大写)</em></div>
+<div class="c"><code>[^abc]</code><span>除 a、b、c 以外的任意字符(^ 在 [] 开头表示"取反")</span><em>例: [^0-9]+ 对 "ab12cd" → 匹配 "ab" 和 "cd"</em></div>
+<div class="c"><code>\d   \D</code><span>数字 / 非数字(等于 [0-9] / [^0-9])</span><em>例: \d\d\d 对 "No.123" → 123</em></div>
+<div class="c"><code>\w   \W</code><span>字母数字下划线 / 其他</span><em>例: \w+ 对 "hello_world!" → hello_world(! 不属于 \w)</em></div>
+<div class="c"><code>\s   \S</code><span>空白(空格、Tab、换行)/ 非空白</span><em>例: a\sb → "a b" ✓  "ab" ✗</em></div>
+<div class="c"><code>[[:digit:]]  [[:alpha:]]  [[:space:]]</code><span>POSIX 写法,grep / sed / awk 里更通用(不支持 \d 时用)</span><em>例: echo "id=42" | grep -oE '[[:digit:]]+' → 42</em></div>
+<h2>3. 次数(量词)</h2>
+<div class="c"><code>*</code><span>前一个出现 0 次或多次</span><em>例: ab*c → ac ✓  abc ✓  abbbc ✓</em></div>
+<div class="c"><code>+</code><span>1 次或多次</span><em>例: ab+c → abc ✓  abbc ✓  ac ✗</em></div>
+<div class="c"><code>?</code><span>0 次或 1 次(可有可无)</span><em>例: colou?r → color ✓  colour ✓</em></div>
+<div class="c"><code>{3}  {2,4}  {2,}</code><span>正好 3 次 / 2~4 次 / 至少 2 次</span><em>例: \d{4} 对 "2026-12" → 2026;  \d{2,4} 对 "12345" → 1234(尽量多取)</em></div>
+<div class="c"><code>.*   .*?   +?</code><span>贪婪(尽量多)/ 懒惰(尽量少)</span><em>例: 对 &lt;a&gt;&lt;b&gt;:  &lt;.*&gt; → 整串 &lt;a&gt;&lt;b&gt;;  &lt;.*?&gt; → 只有 &lt;a&gt;</em></div>
+<h2>4. 位置(锚点)</h2>
+<div class="c"><code>^   $</code><span>行首 / 行尾</span><em>例: ^ERROR → "ERROR: x" ✓  "an ERROR" ✗;  \.log$ → "a.log" ✓  "a.log.bak" ✗</em></div>
+<div class="c"><code>\b   \B</code><span>单词边界 / 非边界</span><em>例: \bcat\b → "a cat sat" ✓  "category" ✗  "bobcat" ✗</em></div>
+<div class="c"><code>^$</code><span>空行</span><em>例: grep -c '^$' f → 统计空行数</em></div>
+<h2>5. 分组 / 或 / 引用</h2>
+<div class="c"><code>cat|dog</code><span>"或":cat 或 dog</span><em>例: 对 "hotdog" → 匹配 dog;  ^(cat|dog)$ 只匹配整行是 cat 或 dog</em></div>
+<div class="c"><code>(ab)+</code><span>分组,把 ab 当整体重复</span><em>例: 对 "ababab" → 整串匹配;  ab+ 只会匹配 "ab"(+ 只管 b)</em></div>
+<div class="c"><code>(?:ab)+</code><span>只分组、不捕获(不占编号)</span><em>例: (?:https?|ftp)://(\S+) 对 "https://a.com/x" → 第 1 组是 a.com/x</em></div>
+<div class="c"><code>(\d+)-(\d+)</code><span>捕获组,按左括号顺序编号 1、2…</span><em>例: 对 "03-1234" → 第 1 组 03,第 2 组 1234</em></div>
+<div class="c"><code>\1   $1</code><span>引用第 1 组(匹配时用 \1,替换时 sed 用 \1、多数语言用 $1)</span><em>例: (\w)\1 对 "book" → oo(连续重复字母);  echo "03-1234" | sed -E 's/(.*)-(.*)/\2-\1/' → 1234-03</em></div>
+<div class="c"><code>(?&lt;year&gt;\d{4})</code><span>命名捕获组(Python 写 (?P&lt;year&gt;…))</span><em>例: (?&lt;year&gt;\d{4})-(?&lt;m&gt;\d{2}) 对 "2026-12" → year=2026, m=12</em></div>
+<h2>6. 环视(只看不吃)</h2>
+<div class="c"><code>foo(?=bar)</code><span>后面是 bar 才匹配 foo(正向先行)</span><em>例: 对 "foobar foobaz" → 只匹配第一个 foo</em></div>
+<div class="c"><code>foo(?!bar)</code><span>后面不是 bar 才匹配 foo</span><em>例: 对 "foobar foobaz" → 只匹配第二个 foo</em></div>
+<div class="c"><code>(?&lt;=\$)\d+</code><span>前面是 $ 才匹配数字(正向后行),结果不含 $</span><em>例: 对 "$100 and 50" → 100</em></div>
+<div class="c"><code>(?&lt;![$\d])\d+</code><span>前面不是 $ 也不是数字(否定后行)</span><em>例: 对 "$100 and 50" → 50。写成 (?&lt;!\$)\d+ 会取到 "00",因为 100 中间的 0 前面不是 $</em></div>
+<div class="c"><code>grep -P 才支持</code><span>环视、\d、懒惰量词属于 PCRE;grep -E 不支持,要用 -P</span><em>例: grep -oP '(?&lt;=id=)\d+' f → 对 "id=42" 输出 42</em></div>
+<h2>7. 修饰符(flags)</h2>
+<div class="c"><code>i</code><span>忽略大小写(grep -i)</span><em>例: grep -i error f → Error ✓  ERROR ✓  error ✓</em></div>
+<div class="c"><code>g</code><span>全局,匹配所有(不加则只处理第一个)</span><em>例: echo "a a a" | sed 's/a/b/g' → b b b;  不加 g → b a a</em></div>
+<div class="c"><code>m</code><span>多行,^ $ 匹配每一行的行首行尾</span><em>例: 文本 "a\nb" 用 ^b → 加 m 才能匹配第 2 行的 b</em></div>
+<div class="c"><code>s</code><span>让 . 也匹配换行</span><em>例: a.b 对 "a\nb" → 加 s 才能匹配</em></div>
+<h2>8. 常用例子(可直接套用)</h2>
+<div class="c"><code>^\d{4}-\d{2}-\d{2}$</code><span>日期</span><em>例: 2026-12-25 ✓  2026-1-5 ✗</em></div>
+<div class="c"><code>\d{1,3}(\.\d{1,3}){3}</code><span>IPv4(宽松,不校验 ≤255)</span><em>例: 192.168.1.10 ✓  999.999.999.999 也会 ✓(不严格)</em></div>
+<div class="c"><code>[\w.+-]+@[\w-]+(\.[\w-]+)+</code><span>邮箱(够日常用)</span><em>例: abc.d@rakuten.com ✓  abc@com ✗</em></div>
+<div class="c"><code>^\d{2}:\d{2}:\d{2}</code><span>以时间开头的日志行</span><em>例: "12:34:56 start" ✓  "start 12:34:56" ✗</em></div>
+<div class="c"><code>^0\d{1,4}-\d{1,4}-\d{4}$</code><span>日本固定电话</span><em>例: 03-1234-5678 ✓  06-1234-5678 ✓  090-1234-5678 也会 ✓</em></div>
+<div class="c"><code>^0[789]0-?\d{4}-?\d{4}$</code><span>日本手机</span><em>例: 090-1234-5678 ✓  09012345678 ✓  080-12345-678 ✗</em></div>
+<div class="c"><code>^\d{3}-?\d{4}$</code><span>日本邮编</span><em>例: 123-4567 ✓  1234567 ✓  12-34567 ✗</em></div>
+<div class="c"><code>^\s+|\s+$</code><span>行首行尾空白(用来 trim)</span><em>例: echo "  hi  " | sed -E 's/^\s+|\s+$//g' → hi</em></div>
+<div class="c"><code>^(?!.*password).*$</code><span>不包含 password 的行(PCRE)</span><em>例: grep -P '^(?!.*password).*$' f → "user=a" ✓  "password=1" ✗</em></div>
+<div class="c"><code>"([^"]*)"</code><span>引号里的内容(取第 1 组)</span><em>例: 对 name="Tom" age="20" → 第 1 组依次是 Tom、20</em></div>
+<div class="c"><code>\b(ERROR|WARN)\b</code><span>日志里的 ERROR 或 WARN</span><em>例: "2026-12-25 WARN disk" ✓  "ERRORS found" ✗</em></div>
+<h2>9. 在命令行里用</h2>
+<div class="c"><code>grep -E "ERROR|WARN" f</code><span>-E 扩展正则,| + ? () {} 不用转义</span><em>例: 输出含 ERROR 或 WARN 的所有行</em></div>
+<div class="c"><code>grep -P "\d{4}-\d{2}" f</code><span>-P 用 PCRE(支持 \d、环视)</span><em>例: 输出含 "2026-12" 这类内容的行</em></div>
+<div class="c"><code>grep -oE "[0-9]+(\.[0-9]+){3}" f</code><span>-o 只输出匹配的部分(提取 IP)</span><em>例: 行 "from 10.0.0.1 to 10.0.0.2" → 输出两行 10.0.0.1 和 10.0.0.2</em></div>
+<div class="c"><code>grep -E "^.{80,}$" f</code><span>找出 80 字符以上的行</span><em>例: 只输出超长的行,可检查格式</em></div>
+<div class="c"><code>sed -E 's/([0-9]+)-([0-9]+)/\2-\1/' f</code><span>-E 扩展正则,\1 \2 引用捕获组</span><em>例: "03-1234" → "1234-03"</em></div>
+<div class="c"><code>sed -E 's/^[ \t]+|[ \t]+$//g' f</code><span>去掉行首行尾空白</span><em>例: "   hi   " → "hi"</em></div>
+<div class="c"><code>awk '/ERROR/ {print $1}' f</code><span>awk 里 /…/ 就是正则</span><em>例: 行 "2026-12-25 ERROR x" → 输出 2026-12-25</em></div>
+<div class="c"><code>awk '$3 ~ /^5[0-9][0-9]$/' f</code><span>第 3 列匹配 5xx(!~ 表示不匹配)</span><em>例: access.log 第 3 列是 500 / 502 / 503 的行被输出</em></div>
+<div class="c"><code>vi 里: :%s/\v(\d+)-(\d+)/\2-\1/g</code><span>\v 开启"非转义"模式,写法更接近通用正则</span><em>例: 全文把 "03-1234" 换成 "1234-03"</em></div>
+<div class="c"><code>less 里: /pattern   &amp;pattern</code><span>搜索 / 只显示匹配行,也支持正则</span><em>例: 在 less 中输入 &amp;ERROR|WARN 回车 → 只显示这两类行</em></div>
+<h2>10. 不同工具的差别</h2>
+<div class="c"><code>基本(grep / sed 默认 BRE)</code><span>+ ? | ( ) { } 要写成 \+ \? \| \( \) \{ \},不方便。加 -E 就和一般写法一样</span><em>例: grep 'a\+b' f 等价于 grep -E 'a+b' f</em></div>
+<div class="c"><code>\d 不能用?</code><span>grep -E / sed / awk 不认 \d,用 [0-9] 或 [[:digit:]];grep -P 才认</span><em>例: grep -E '\d' 可能匹配不到数字;改成 grep -E '[0-9]' 就对了</em></div>
+<div class="c"><code>shell 通配符 ≠ 正则</code><span>ls *.log 的 * 是通配符(任意字符串),正则里的"任意字符串"是 .*</span><em>例: ls *.log ↔ ls | grep '.*\.log$'</em></div>
+<div class="c"><code>shell 里的引号</code><span>正则用单引号包起来,避免 $ ! \ 被 shell 先处理</span><em>例: grep 'a$' f 查以 a 结尾的行;grep "a$" f 在多数 shell 里也行,但 "a$b" 的 $b 会被展开成空</em></div>
+<h2>11. 学习建议</h2>
+<div class="c"><code>练习顺序</code><span>① . [] \d 单字符 → ② * + ? {} 次数 → ③ ^ $ \b 位置 → ④ () | 分组 → ⑤ 环视</span><em>例: 先写 \d+ 提取数字,再改成 ^\d{4}-\d{2}-\d{2}$ 校验日期</em></div>
+<div class="c"><code>在线练习</code><span>regex101.com(选 PCRE,右侧会逐步解释每一部分);regexr.com;regexone.com(分关卡教程)</span><em>例: 把上面任意一个正则和例子粘进 regex101 测试</em></div>
+<div class="c"><code>写法技巧</code><span>从最简单的开始,一边测试一边加;能用 [^"]* 就别用 .*;太复杂就拆成两步(多次 grep)</span><em>例: grep ERROR f | grep -v timeout 比一个大正则好读</em></div>
+<div class="c"><code>常见坑 1:忘了转义 .</code><span>. 会匹配任意字符</span><em>例: 1.2 会匹配 "1x2";要匹配版本号 1.2 写 1\.2</em></div>
+<div class="c"><code>常见坑 2:.* 太贪婪</code><span>会一直吃到最后一个匹配</span><em>例: "(.*)" 对 "a" and "b" → 整串;改成 "([^"]*)" 得到 "a" 和 "b" 两个</em></div>
+<div class="c"><code>常见坑 3:没加 ^ $</code><span>只匹配了字符串的一部分</span><em>例: \d{3} 对 "1234" 也 ✓;^\d{3}$ 才会 ✗</em></div>
+</section>
+
+<section id="jv">
+<h2>Maven 常用命令</h2>
+<div class="c"><code>mvn clean package</code><span>清理并打包(target/ 下生成 jar)</span><em>例: 生成 target/common-1.0.0.jar</em></div>
+<div class="c"><code>mvn clean install</code><span>打包并安装到本地仓库 ~/.m2,本机其他项目即可引用</span><em>例: 先 install 共通库,再在业务项目里引用测试</em></div>
+<div class="c"><code>mvn clean deploy</code><span>发布到远程仓库(Nexus 等),需配置 distributionManagement 和认证</span><em>例: 版本 1.0.0 发布后不可覆盖,SNAPSHOT 可反复发布</em></div>
+<div class="c"><code>mvn test ; mvn -Dtest=FooTest test ; mvn -Dtest=FooTest#bar test</code><span>全部测试 / 指定类 / 指定方法</span><em>例: mvn -Dtest=DateUtilTest#parse test</em></div>
+<div class="c"><code>mvn clean install -DskipTests</code><span>跳过测试运行(仍编译测试代码)</span><em>例: -Dmaven.test.skip=true 连测试代码也不编译</em></div>
+<div class="c"><code>mvn -U clean install</code><span>强制更新 SNAPSHOT 和失败缓存的依赖</span><em>例: 依赖下载失败过一次后,不加 -U 会一直报缓存的错</em></div>
+<div class="c"><code>mvn -o clean install</code><span>离线模式,只用本地仓库</span><em>例: 没网或内网仓库连不上时使用</em></div>
+<div class="c"><code>mvn dependency:tree</code><span>依赖树,看谁引入了谁</span><em>例: mvn dependency:tree -Dincludes=org.slf4j 只看 slf4j 相关</em></div>
+<div class="c"><code>mvn dependency:analyze</code><span>找出"用了没声明"和"声明了没用"的依赖</span><em>例: 清理共通库里多余的依赖</em></div>
+<div class="c"><code>mvn help:effective-pom</code><span>展开继承后的最终 POM</span><em>例: 看父 POM 到底给你设了什么版本和插件</em></div>
+<div class="c"><code>mvn versions:set -DnewVersion=1.1.0</code><span>批量改多模块版本号(versions-maven-plugin)</span><em>例: 改完确认无误再 versions:commit,反悔用 versions:revert</em></div>
+<div class="c"><code>mvn -pl moduleA -am clean install</code><span>多模块只构建指定模块及其依赖的模块(-am)</span><em>例: -pl moduleA -amd 则连依赖它的模块一起</em></div>
+<div class="c"><code>mvn spring-boot:run</code><span>启动 Spring Boot 应用(业务项目用)</span><em>例: mvn spring-boot:run -Dspring-boot.run.profiles=dev</em></div>
+<div class="c"><code>mvn -X ...</code><span>输出调试日志,排查构建问题</span><em>例: 插件或依赖报错看不懂时加 -X</em></div>
+<div class="c"><code>mvn -v</code><span>查看 Maven 和 JDK 版本</span><em>例: 确认构建用的是 Java 17 而不是 8</em></div>
+<h2>POM 片段</h2>
+<div class="c"><code>&lt;groupId&gt;com.company.common&lt;/groupId&gt;
+&lt;artifactId&gt;company-common&lt;/artifactId&gt;
+&lt;version&gt;1.0.0-SNAPSHOT&lt;/version&gt;
+&lt;packaging&gt;jar&lt;/packaging&gt;</code><span>坐标:三个值唯一确定一个部品</span><em>例: 使用方凭这三个值引用你的库</em></div>
+<div class="c"><code>&lt;properties&gt;
+  &lt;java.version&gt;17&lt;/java.version&gt;
+  &lt;maven.compiler.release&gt;17&lt;/maven.compiler.release&gt;
+  &lt;project.build.sourceEncoding&gt;UTF-8&lt;/project.build.sourceEncoding&gt;
+&lt;/properties&gt;</code><span>Java 版本和编码</span><em>例: 不写编码,日语注释在不同环境可能乱码</em></div>
+<div class="c"><code>&lt;parent&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+  &lt;version&gt;3.3.0&lt;/version&gt;
+&lt;/parent&gt;</code><span>继承 Boot 父 POM(统一管理依赖版本)</span><em>例: 之后引 spring-boot-starter-web 不用写版本</em></div>
+<div class="c"><code>&lt;dependencyManagement&gt;
+ &lt;dependencies&gt;
+  &lt;dependency&gt;
+   &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+   &lt;artifactId&gt;spring-boot-dependencies&lt;/artifactId&gt;
+   &lt;version&gt;3.3.0&lt;/version&gt;
+   &lt;type&gt;pom&lt;/type&gt;
+   &lt;scope&gt;import&lt;/scope&gt;
+  &lt;/dependency&gt;
+ &lt;/dependencies&gt;
+&lt;/dependencyManagement&gt;</code><span>已有公司父 POM 时,用 BOM 导入代替继承</span><em>例: 一个 POM 只能有一个 parent,BOM 导入不占用</em></div>
+<div class="c"><code>&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-starter&lt;/artifactId&gt;
+&lt;/dependency&gt;</code><span>普通依赖(scope 默认 compile,会传递给使用方)</span><em>例: starter 本体只引 spring-boot-starter,不要引 web</em></div>
+<div class="c"><code>&lt;scope&gt;provided&lt;/scope&gt;</code><span>编译时需要,运行时由使用方提供(不传递)</span><em>例: servlet-api、lombok</em></div>
+<div class="c"><code>&lt;optional&gt;true&lt;/optional&gt;</code><span>可选依赖,不会传递给使用方</span><em>例: 共通库里可选的 spring-web 功能</em></div>
+<div class="c"><code>&lt;scope&gt;test&lt;/scope&gt;</code><span>只用于测试</span><em>例: spring-boot-starter-test 必须是 test</em></div>
+<div class="c"><code>&lt;exclusions&gt;
+  &lt;exclusion&gt;
+    &lt;groupId&gt;commons-logging&lt;/groupId&gt;
+    &lt;artifactId&gt;commons-logging&lt;/artifactId&gt;
+  &lt;/exclusion&gt;
+&lt;/exclusions&gt;</code><span>排除传递依赖(解决冲突)</span><em>例: 写在 &lt;dependency&gt; 内部,排除它带进来的某个库</em></div>
+<div class="c"><code>&lt;dependency&gt;
+  &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+  &lt;artifactId&gt;spring-boot-configuration-processor&lt;/artifactId&gt;
+  &lt;optional&gt;true&lt;/optional&gt;
+&lt;/dependency&gt;</code><span>生成配置项元数据,让 IDE 补全 application.yml</span><em>例: 配合 @ConfigurationProperties 使用</em></div>
+<div class="c"><code>&lt;distributionManagement&gt;
+  &lt;repository&gt;
+    &lt;id&gt;company-releases&lt;/id&gt;
+    &lt;url&gt;https://nexus.example.com/repository/releases/&lt;/url&gt;
+  &lt;/repository&gt;
+  &lt;snapshotRepository&gt;
+    &lt;id&gt;company-snapshots&lt;/id&gt;
+    &lt;url&gt;https://nexus.example.com/repository/snapshots/&lt;/url&gt;
+  &lt;/snapshotRepository&gt;
+&lt;/distributionManagement&gt;</code><span>发布地址。id 要和 ~/.m2/settings.xml 里的 server id 一致</span><em>例: URL 为示例,换成公司实际地址</em></div>
+<div class="c"><code>&lt;server&gt;
+  &lt;id&gt;company-releases&lt;/id&gt;
+  &lt;username&gt;USER&lt;/username&gt;
+  &lt;password&gt;PASS&lt;/password&gt;
+&lt;/server&gt;</code><span>settings.xml 里的认证(放在 &lt;servers&gt; 中)</span><em>例: 不要把密码提交到 Git,POM 里也不要写</em></div>
+<div class="c"><code>&lt;plugin&gt;
+  &lt;artifactId&gt;maven-source-plugin&lt;/artifactId&gt;
+  &lt;executions&gt;&lt;execution&gt;
+    &lt;goals&gt;&lt;goal&gt;jar-no-fork&lt;/goal&gt;&lt;/goals&gt;
+  &lt;/execution&gt;&lt;/executions&gt;
+&lt;/plugin&gt;</code><span>同时发布源码 jar(使用方 IDE 里能看到源码)</span><em>例: Javadoc 同理,用 maven-javadoc-plugin</em></div>
+<div class="c"><code>spring-boot-maven-plugin</code><span>共通库不要用它的 repackage;它只用于可执行应用</span><em>例: 库加了它,jar 内容变成 BOOT-INF 结构,别的项目引用不到类</em></div>
+<h2>Spring Boot 基础</h2>
+<div class="c"><code>@Component  @Service  @Repository  @Configuration</code><span>注册 Bean 的注解</span><em>例: @Service public class MailService { }</em></div>
+<div class="c"><code>@Bean</code><span>在 @Configuration 类里用方法声明 Bean</span><em>例: @Bean public MailService mailService() { return new MailService(); }</em></div>
+<div class="c"><code>@Autowired / 构造器注入</code><span>推荐构造器注入(便于测试,字段可 final)</span><em>例: public Foo(Bar bar) { this.bar = bar; }</em></div>
+<div class="c"><code>@Value("${app.name:default}")</code><span>注入单个配置值,冒号后为默认值</span><em>例: 配置多时改用 @ConfigurationProperties</em></div>
+<div class="c"><code>@ConfigurationProperties(prefix = "company.mail")</code><span>把一组配置绑定到类</span><em>例: company.mail.host=smtp.example.com 绑定到 host 字段</em></div>
+<div class="c"><code>@EnableConfigurationProperties(MailProperties.class)</code><span>在配置类上启用上面的绑定类</span><em>例: 与 @ConfigurationProperties 成对使用</em></div>
+<div class="c"><code>@Profile("dev")  /  --spring.profiles.active=prod</code><span>按环境切换配置</span><em>例: application-prod.yml 在 prod 环境加载</em></div>
+<div class="c"><code>@Transactional(rollbackFor = Exception.class)</code><span>事务。默认只回滚运行时异常</span><em>例: 同一个类里方法自调用,事务不生效(没经过代理)</em></div>
+<div class="c"><code>@Aspect + @Around("execution(* com.company..service.*.*(..))")</code><span>AOP,用于统一日志、耗时、审计</span><em>例: 在 @Around 里记录方法名和耗时,再 pjp.proceed()</em></div>
+<div class="c"><code>@RestControllerAdvice + @ExceptionHandler</code><span>统一异常处理</span><em>例: @ExceptionHandler(BizException.class) 返回统一的错误 JSON</em></div>
+<div class="c"><code>@Valid  @NotNull  @Size  @Pattern</code><span>Bean Validation 参数校验</span><em>例: @Pattern(regexp="^\\d{3}-?\\d{4}$") 校验邮编</em></div>
+<h2>自动配置 / starter(共通部品核心)</h2>
+<div class="c"><code>company-common-spring-boot-starter/
+ ├ pom.xml
+ └ src/main/
+   ├ java/.../CommonAutoConfiguration.java
+   ├ java/.../CommonProperties.java
+   └ resources/META-INF/spring/
+     org.springframework.boot.autoconfigure.AutoConfiguration.imports</code><span>starter 目录骨架</span><em>例: 命名习惯:第三方用 xxx-spring-boot-starter</em></div>
+<div class="c"><code>@AutoConfiguration
+@EnableConfigurationProperties(CommonProperties.class)
+public class CommonAutoConfiguration {
+  @Bean
+  @ConditionalOnMissingBean
+  public MailService mailService(CommonProperties p) {
+    return new MailService(p);
+  }
+}</code><span>自动配置类。@ConditionalOnMissingBean 让使用方自己定义同类型 Bean 时覆盖默认</span><em>例: 使用方什么都不写就用默认实现</em></div>
+<div class="c"><code>com.company.common.CommonAutoConfiguration</code><span>写在 imports 文件里,每行一个类名(Boot 2.7 及以上)</span><em>例: 旧版 Boot 改用 META-INF/spring.factories 的 EnableAutoConfiguration</em></div>
+<div class="c"><code>@ConfigurationProperties(prefix = "company.common")
+public class CommonProperties {
+  private boolean enabled = true;
+  private String host;
+  // getter / setter
+}</code><span>配置类(给默认值,使用方只改需要的)</span><em>例: company.common.host=smtp.example.com</em></div>
+<div class="c"><code>@ConditionalOnProperty(prefix="company.common", name="enabled", havingValue="true", matchIfMissing=true)</code><span>按配置开关整个功能</span><em>例: 使用方设 enabled=false 即可关闭</em></div>
+<div class="c"><code>@ConditionalOnClass(DataSource.class)</code><span>类路径上有指定类才生效</span><em>例: 有 JDBC 才装配数据库相关 Bean</em></div>
+<div class="c"><code>@ConditionalOnMissingBean  @ConditionalOnBean  @ConditionalOnWebApplication</code><span>其他常用条件</span><em>例: 只在 Web 应用中注册 Filter</em></div>
+<div class="c"><code>使用方: pom 引入依赖即可</code><span>不需要 @ComponentScan 你的包,自动配置会被 Boot 加载</span><em>例: 在业务项目 pom 加 company-common-spring-boot-starter 后启动即生效</em></div>
+<h2>测试</h2>
+<div class="c"><code>@Test void foo() { assertEquals(1, x); }</code><span>JUnit 5(org.junit.jupiter)</span><em>例: assertThrows(IllegalArgumentException.class, () -&gt; f(null))</em></div>
+<div class="c"><code>@ExtendWith(MockitoExtension.class)
+@Mock Dep dep;  @InjectMocks Target t;</code><span>Mockito 单元测试,不启动 Spring</span><em>例: when(dep.get()).thenReturn("x")</em></div>
+<div class="c"><code>@SpringBootTest</code><span>启动完整上下文的集成测试(慢,少用)</span><em>例: 只验证组装是否正确时使用</em></div>
+<div class="c"><code>@WebMvcTest(Controller.class) + MockMvc</code><span>只测 Web 层</span><em>例: mockMvc.perform(get("/a")).andExpect(status().isOk())</em></div>
+<div class="c"><code>new ApplicationContextRunner()
+  .withConfiguration(AutoConfigurations.of(CommonAutoConfiguration.class))
+  .withPropertyValues("company.common.host=h")
+  .run(ctx -&gt; assertThat(ctx).hasSingleBean(MailService.class));</code><span>测试自动配置(starter 必写)</span><em>例: 再加一个用例验证用户自定义 Bean 时默认的不生效</em></div>
+<div class="c"><code>jacoco-maven-plugin</code><span>覆盖率,报告在 target/site/jacoco/index.html</span><em>例: 共通库建议要求高于业务代码</em></div>
+<h2>共通部品的设计规矩</h2>
+<div class="c"><code>公开类要少</code><span>内部实现放 internal 包,不承诺兼容</span><em>例: com.company.common.internal.*</em></div>
+<div class="c"><code>先问清需求</code><span>谁用、几个系统用、多久改一次</span><em>例: 只有 1 个系统用的功能,先别抽成共通</em></div>
+<div class="c"><code>版本号规则</code><span>主.次.修订:不兼容改动升主版本,新功能升次版本,Bug 修复升修订</span><em>例: 1.2.3 → 加功能 1.3.0 → 破坏兼容 2.0.0</em></div>
+<div class="c"><code>破坏兼容的改动</code><span>删除或改签名、改异常类型、改默认行为、改配置项名</span><em>例: 要改配置名,旧名保留一段时间并标 @Deprecated</em></div>
+<div class="c"><code>日志</code><span>只依赖 slf4j-api,不引入 logback 或 log4j2 的实现</span><em>例: private static final Logger log = LoggerFactory.getLogger(Foo.class);</em></div>
+<div class="c"><code>依赖越少越好</code><span>不强加版本给使用方;可选功能用 optional</span><em>例: 用 mvn dependency:analyze 清理</em></div>
+<div class="c"><code>文档</code><span>Javadoc(公开 API 必写)、README(引入方法、配置项一览、最小示例)、CHANGELOG</span><em>例: README 第一段给 pom 依赖片段,第二段给 application.yml 配置示例</em></div>
+<h2>常见问题</h2>
+<div class="c"><code>NoSuchMethodError / ClassNotFoundException</code><span>多半是依赖版本冲突,同一个库有多个版本</span><em>例: mvn dependency:tree 找出冲突,用 dependencyManagement 统一版本</em></div>
+<div class="c"><code>Could not resolve dependencies</code><span>仓库连不上、认证失败、缓存了失败记录</span><em>例: 检查 settings.xml 的 mirror 和 server;加 -U 重试</em></div>
+<div class="c"><code>No qualifying bean of type</code><span>Bean 没注册:没扫描到、自动配置没生效、imports 文件路径或文件名写错</span><em>例: 先确认 imports 文件在 META-INF/spring/ 下且 jar 里真的有</em></div>
+<div class="c"><code>unsupported class file major version</code><span>JDK 版本和编译目标不一致</span><em>例: mvn -v 看 JDK;统一 java.version</em></div>
+<div class="c"><code>unmappable character for encoding</code><span>源码编码问题</span><em>例: 设 project.build.sourceEncoding=UTF-8</em></div>
+<div class="c"><code>Return code is: 409 / 400, ReasonPhrase: Conflict / Bad Request</code><span>deploy 时往 release 仓库发布了已存在的同版本</span><em>例: 正式版不能覆盖,升版本号再发</em></div>
+</section>
+
+</main>
+<script>
+const q=document.getElementById('q'),btns=document.querySelectorAll('nav button'),secs=document.querySelectorAll('section');
+function show(id){secs.forEach(s=>s.classList.toggle('on',s.id===id));btns.forEach(b=>b.classList.toggle('on',b.dataset.t===id));filter()}
+btns.forEach(b=>b.onclick=()=>{show(b.dataset.t);localStorage.t=b.dataset.t});
+function filter(){const v=q.value.toLowerCase().trim();
+ document.querySelectorAll('section').forEach(s=>{
+  if(v){s.classList.add('on')}else{s.classList.toggle('on',document.querySelector('nav .on').dataset.t===s.id)}
+  s.querySelectorAll('.c').forEach(c=>c.classList.toggle('hide',v&&!c.textContent.toLowerCase().includes(v)));
+ })}
+q.oninput=filter;
+if(localStorage.t)show(localStorage.t);
+</script>
+</body>
+</html>

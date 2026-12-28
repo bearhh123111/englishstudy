@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习资料导航</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f7fa; margin: 0; color: #222; }
+  header { padding: 40px 20px 10px; text-align: center; }
+  h1 { margin: 0 0 6px; font-size: 28px; }
+  p.sub { margin: 0; color: #666; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px; }
+  h2 { font-size: 18px; margin: 28px 0 10px; color: #444; border-left: 4px solid #4a7cff; padding-left: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  a.card { display: block; background: #fff; padding: 16px; border-radius: 10px; text-decoration: none; color: #222;
+           box-shadow: 0 1px 4px rgba(0,0,0,.08); transition: transform .15s, box-shadow .15s; }
+  a.card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.15); color: #4a7cff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>学习资料导航</h1>
+  <p class="sub">点击卡片进入对应学习页面</p>
+</header>
+<main>
+  <h2>基础教育</h2>
+  <div class="grid">
+    <a class="card" href="小学学习中心.html">小学学习中心</a>
+    <a class="card" href="初中-学习笔记.html">初中 学习笔记</a>
+    <a class="card" href="高中-学习笔记.html">高中 学习笔记</a>
+  </div>
+
+  <h2>英语考试</h2>
+  <div class="grid">
+    <a class="card" href="英语四级-单词学习资料.html">英语四级 单词学习资料</a>
+    <a class="card" href="英语六级-词汇与备考资料.html">英语六级 词汇与备考资料</a>
+    <a class="card" href="TOEIC-学习中心.html">TOEIC 学习中心</a>
+    <a class="card" href="英検-級別学習資料.html">英検 級別学習資料</a>
+  </div>
+
+  <h2>技术</h2>
+  <div class="grid">
+    <a class="card" href="AI-学习资料.html">AI 学习资料</a>
+    <a class="card" href="salesforce-学习资料.html">Salesforce 学习资料</a>
+  </div>
+</main>
+</body>
+</html>
